@@ -1,12 +1,16 @@
 name: Build ISO
 
 # Builds the ReviveAero live ISO with live-build in a Debian trixie container.
-# Manual runs ("Run workflow") upload the ISO as a workflow artifact; pushing a
-# tag like v0.5.0 also attaches it to a GitHub Release (must be under 2 GiB).
+# Manual runs ("Run workflow") and pushes to the "iso" branch upload the ISO
+# as a workflow artifact; pushing a tag like v0.5.0 also attaches it to a
+# GitHub Release (must be under 2 GiB).
 
 on:
   workflow_dispatch:
   push:
+    # pushing the "iso" branch builds a test ISO (artifact only);
+    # pushing a v* tag also publishes a release
+    branches: [iso]
     tags: ['v*']
 
 permissions:
