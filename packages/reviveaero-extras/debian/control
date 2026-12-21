@@ -1,0 +1,17 @@
+Source: reviveaero-extras
+Section: misc
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-extras
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Recommends: konsole
+Description: ReviveAero extras: Konsole scheme, Firefox theme, effects toggle
+ Konsole color scheme, Firefox theme, smooth fade defaults and the
+ reviveaero-effects command that switches reduced effects on and off.

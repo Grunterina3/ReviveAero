@@ -1,0 +1,52 @@
+# --- ReviveAero (local .debs dropped into config/packages.chroot by CI) ---
+reviveaero-desktop
+reviveaero-calamares-settings
+
+# --- Plasma 6 on Wayland, kept lean so the ISO stays under 2 GiB ---------
+plasma-desktop
+plasma-workspace
+kwin-wayland
+sddm
+sddm-theme-breeze
+plasma-nm
+plasma-pa
+powerdevil
+bluedevil
+kscreen
+kde-config-sddm
+xdg-desktop-portal-kde
+qt-style-kvantum
+
+# --- Everyday apps ---------------------------------------------------------
+dolphin
+konsole
+kate
+ark
+gwenview
+okular
+spectacle
+firefox-esr
+plasma-discover
+
+# --- Installer -------------------------------------------------------------
+calamares
+
+# --- Boot visuals ----------------------------------------------------------
+plymouth
+plymouth-label
+
+# --- Hardware & base -------------------------------------------------------
+live-boot
+live-config
+live-config-systemd
+firmware-linux-free
+firmware-misc-nonfree
+network-manager
+pipewire-audio
+wireplumber
+mesa-vulkan-drivers
+libgl1-mesa-dri
+spice-vdagent
+qemu-guest-agent
+sudo
+locales

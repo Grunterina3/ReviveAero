@@ -1,0 +1,15 @@
+Source: reviveaero-sddm-theme
+Section: kde
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-sddm-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, sddm (>= 0.21), qml6-module-qtquick-controls, qml6-module-qtmultimedia
+Description: ReviveAero SDDM login theme
+ Glass login panel over a sky-and-water background, with startup chime.

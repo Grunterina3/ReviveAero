@@ -1,0 +1,23 @@
+#!/usr/bin/make -f
+# Logos are kept as SVG sources (the preferred form for modification) and
+# rendered to PNG at build time.
+SIZES := 16 22 24 32 48 64 128 256 512
+
+%:
+	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	set -e; for s in $(SIZES); do \
+	  if [ $$s -le 48 ]; then src=_design/logo/reviveaero-droplet.svg; \
+	  else src=_design/logo/reviveaero-emblem.svg; fi; \
+	  mkdir -p build/hicolor/$${s}x$${s}/apps; \
+	  rsvg-convert -w $$s -h $$s $$src -o build/hicolor/$${s}x$${s}/apps/reviveaero.png; \
+	done
+	mkdir -p build/hicolor/scalable/apps build/hicolor/symbolic/apps
+	cp _design/logo/reviveaero-emblem.svg build/hicolor/scalable/apps/reviveaero.svg
+	cp _design/logo/reviveaero-symbolic.svg build/hicolor/symbolic/apps/reviveaero-symbolic.svg
+	rsvg-convert -w 1000 _design/logo/reviveaero-wordmark.svg -o build/reviveaero-wordmark.png
+
+override_dh_auto_clean:
+	rm -rf build

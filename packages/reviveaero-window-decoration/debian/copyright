@@ -1,0 +1,12 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: reviveaero-window-decoration
+Source: https://github.com/OWNER/reviveaero
+
+Files: *
+Copyright: 2026 ReviveAero contributors
+License: CC-BY-SA-4.0
+
+License: CC-BY-SA-4.0
+ Creative Commons Attribution-ShareAlike 4.0 International.
+ The full legal code is in LICENSES/CC-BY-SA-4.0.txt in the source
+ and at https://creativecommons.org/licenses/by-sa/4.0/legalcode

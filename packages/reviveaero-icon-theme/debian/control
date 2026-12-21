@@ -1,0 +1,16 @@
+Source: reviveaero-icon-theme
+Section: misc
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-icon-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, hicolor-icon-theme, breeze-icon-theme
+Description: ReviveAero glossy icon theme
+ Skeuomorphic, saturated icons with reflections and soft shadows. Falls
+ back to Breeze for icons not yet drawn.

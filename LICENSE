@@ -1,0 +1,8 @@
+ReviveAero is distributed under two licenses:
+
+  * Code, scripts, QML and Debian packaging: GPL-3.0-or-later
+    (LICENSES/GPL-3.0-or-later.txt)
+  * Artwork, icons, wallpapers, sounds and theme files: CC-BY-SA-4.0
+    (LICENSES/CC-BY-SA-4.0.txt)
+
+Each package's debian/copyright states which files fall under which license.

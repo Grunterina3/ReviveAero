@@ -1,0 +1,5 @@
+# Expected while components are still scaffolds (phase 1). Remove each line
+# as the package it covers gets real content.
+empty-binary-package
+# Placeholder maintainer address until the GitHub repo exists.
+bogus-mail-host

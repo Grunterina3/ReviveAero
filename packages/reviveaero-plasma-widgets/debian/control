@@ -1,0 +1,16 @@
+Source: reviveaero-plasma-widgets
+Section: kde
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-plasma-widgets
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, plasma-workspace (>= 4:6.3)
+Description: ReviveAero glass desktop widgets
+ Glass clock, weather, calendar and system monitor widgets, plus the
+ animated bubbles wallpaper plugin used on the lock screen.

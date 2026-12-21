@@ -1,0 +1,15 @@
+Source: reviveaero-cursor-theme
+Section: misc
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-cursor-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: ReviveAero glass cursor theme
+ Glassy aqua pointer set with an animated busy spinner.

@@ -1,0 +1,16 @@
+Source: reviveaero-wallpapers
+Section: misc
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-wallpapers
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: original sky, water and bubble wallpapers
+ Original wallpapers: skies, green hills, water droplets, bubbles,
+ bokeh, lens flares, fish and auroras, in several resolutions.

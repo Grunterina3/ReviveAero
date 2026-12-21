@@ -1,0 +1,15 @@
+Source: reviveaero-gtk-theme
+Section: gnome
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-gtk-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, gtk2-engines-pixbuf | gtk2-engines-murrine
+Description: ReviveAero GTK 3/4 theme
+ Matching glossy theme for GTK 3 and GTK 4 applications such as Firefox.

@@ -1,0 +1,8 @@
+#!/bin/sh
+# Live-image tweaks that don't belong in a .deb (phase 5 fills this in).
+set -e
+# Make the GRUB and Plymouth themes active inside the image.
+if command -v plymouth-set-default-theme >/dev/null 2>&1 && \
+   [ -d /usr/share/plymouth/themes/reviveaero ]; then
+    plymouth-set-default-theme reviveaero
+fi

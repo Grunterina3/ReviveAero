@@ -1,0 +1,16 @@
+Source: reviveaero-welcome
+Section: utils
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-welcome
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, python3, python3-pyside6.qtquick
+Description: ReviveAero welcome app
+ First-run app to pick a wallpaper, toggle reduced effects and learn the
+ basics.

@@ -1,0 +1,16 @@
+Source: reviveaero-sound-theme
+Section: sound
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-sound-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: glassy, watery chimes for system events
+ Original glassy, watery chimes for startup, login, notifications and
+ errors, following the freedesktop sound theme specification.

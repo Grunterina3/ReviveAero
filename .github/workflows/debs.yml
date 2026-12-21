@@ -1,0 +1,40 @@
+name: Build packages
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+  workflow_call:
+
+jobs:
+  debs:
+    runs-on: ubuntu-24.04
+    container: debian:trixie
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build tools
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends \
+            build-essential debhelper dpkg-dev lintian python3 librsvg2-bin
+
+      - name: Build all ReviveAero packages
+        run: LINTIAN=1 tools/build-debs.sh
+
+      - name: Check every package installs and removes cleanly
+        # Installs into this container (no Plasma here, so dependencies are
+        # resolved from Debian), then purges and checks nothing is left behind.
+        run: |
+          apt-get install -y ./out/debs/*.deb
+          dpkg -l 'reviveaero-*' | grep '^ii'
+          apt-get purge -y 'reviveaero-*'
+          if dpkg -l 'reviveaero-*' 2>/dev/null | grep -q '^ii'; then exit 1; fi
+          ! find /usr/share /etc -path '*reviveaero*' -print | grep .
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviveaero-debs
+          path: out/debs/*.deb
+          retention-days: 14

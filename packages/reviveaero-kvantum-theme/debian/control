@@ -1,0 +1,16 @@
+Source: reviveaero-kvantum-theme
+Section: kde
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-kvantum-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, qt-style-kvantum
+Description: ReviveAero Kvantum theme for Qt applications
+ Glossy gradient buttons, aqua progress bars and glass menus for Qt 6
+ applications, with a reduced-effects (opaque) variant.

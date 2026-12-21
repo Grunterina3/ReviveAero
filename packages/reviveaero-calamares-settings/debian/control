@@ -1,0 +1,16 @@
+Source: reviveaero-calamares-settings
+Section: admin
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-calamares-settings
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, calamares, reviveaero-branding
+Description: ReviveAero installer branding and settings
+ Calamares branding (slideshow, colors, logo) and module settings for
+ installing ReviveAero.

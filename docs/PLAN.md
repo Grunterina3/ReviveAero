@@ -1,0 +1,141 @@
+# ReviveAero — build plan
+
+A Debian 13 ("trixie") live ISO with a complete Frutiger Aero identity — glass, water, sky and
+optimism — from power-on to desktop. Every visual piece is original or openly licensed and ships as
+its own `.deb`, so it installs and removes cleanly on any Debian 13 Plasma system, not just the ISO.
+
+## Target platform (verified December 2026)
+
+| Piece | Version in Debian 13 | What it means for us |
+|---|---|---|
+| Plasma | 6.3.6 (stays 6.3 for the life of trixie) | Theme formats are frozen; no surprise API changes |
+| Qt / KDE Frameworks | 6.8.2 / 6.13 | Plasmoids, SDDM theme and welcome app target Qt 6 QML |
+| Kvantum | 1.1.4 (`qt-style-kvantum`, Qt 5 + Qt 6) | Glossy Qt widgets without writing a C++ style |
+| Session | Plasma on Wayland | KWin blur/contrast effects behind panels and glass |
+| Installer | Calamares 3.3 | Our branding + settings replace `calamares-settings-debian` |
+
+## Architecture
+
+```
+reviveaero/
+├── design/                 single source of truth
+│   ├── tokens.json         colors, gradients, glass tints, radii, motion
+│   ├── logo/               emblem, droplet, symbolic, wordmark (SVG, generated)
+│   └── styleboard/         direction mocks (not shipped)
+├── packages/               one native Debian source package per component
+│   └── reviveaero-*/debian/
+├── tools/                  generators and build scripts
+├── live-build/             live-build config for the ISO
+├── .github/workflows/      debs → ISO → QEMU screenshot pipeline
+└── docs/                   plan, asset provenance, contributor notes
+```
+
+**Design tokens drive everything.** Colors and gradients are defined once in `design/tokens.json`;
+generator scripts (added per phase) emit the KDE color scheme, GTK CSS, Kvantum SVG, Konsole scheme,
+GRUB/Plymouth/SDDM colors and the Firefox theme manifest. Changing an aqua shade is a one-line edit.
+
+**Sources stay sources.** Artwork is committed as SVG (plus generator scripts for anything procedural:
+wallpapers, sounds, icons) and rendered to PNG/OGG during the package build. That keeps the repo
+small, reproducible and in the "preferred form for modification" Debian expects.
+
+**Packages are independent.** `reviveaero-desktop` is a metapackage that depends on every component
+and ships the `/etc/xdg` defaults that select them. Each component also works alone (e.g. install only
+`reviveaero-icon-theme` on stock Debian). Maintainer scripts only touch what they own and undo it on
+removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
+
+## Packages
+
+| Package | Contents | Phase |
+|---|---|---|
+| `reviveaero-branding` | Emblem, droplet, wordmark, hicolor app icons, tokens | 1 ✅ |
+| `reviveaero-plasma-theme` | Plasma desktop theme (glass panels, glossy taskbar, orb launcher), color scheme, global theme + panel layout | 2 |
+| `reviveaero-window-decoration` | Aurorae glass title bars, shine band, glowing buttons, aqua window glow | 2 |
+| `reviveaero-kvantum-theme` | Glossy buttons, aqua progress bars with shine, glass menus; opaque "Lite" variant | 2 |
+| `reviveaero-gtk-theme` | GTK 3 + GTK 4 CSS matching Kvantum | 2 |
+| `reviveaero-icon-theme` | Glossy skeuomorphic icons, inherits Breeze for gaps | 3 |
+| `reviveaero-cursor-theme` | Glass aqua pointers, animated busy spinner (xcursor) | 3 |
+| `reviveaero-wallpapers` | ≥ 8 originals: sky, hills, droplets, bubbles, bokeh, lens flare, fish, aurora | 3 |
+| `reviveaero-sound-theme` | Synthesized glassy/watery chimes, freedesktop sound theme | 3 |
+| `reviveaero-grub-theme` | GRUB menu with glowing orb | 4 |
+| `reviveaero-plymouth-theme` | Script-module splash: orb glow + soft light sweep | 4 |
+| `reviveaero-sddm-theme` | Glass login panel over sky and water; startup chime | 4 |
+| `reviveaero-plasma-widgets` | Glass clock, weather, calendar, system monitor; bubbles wallpaper plugin | 4 |
+| `reviveaero-welcome` | First-run app (PySide6 + QML): wallpaper, effects level, tour | 4 |
+| `reviveaero-extras` | Konsole scheme, Firefox theme, `reviveaero-effects` toggle, fade defaults | 4 |
+| `reviveaero-calamares-settings` | Installer branding, slideshow and module config | 5 |
+| `reviveaero-desktop` | Metapackage + `/etc/xdg` defaults | 2–5 |
+
+## How each brief item maps to Plasma 6 reality
+
+- **Glass panels and blur** — Plasma desktop theme SVGs with `mask-*` elements so KWin's Blur and
+  Background Contrast effects apply behind panels, popups and the launcher.
+- **Round orb launcher** — Kickoff with the emblem as its icon; the panel theme gives it a raised glass
+  socket that protrudes above the taskbar.
+- **Glass title bars, glowing buttons** — Aurorae (SVG-based KWin decoration). It is slower than the
+  C++ Breeze decoration; if it measures poorly on integrated graphics in phase 6, fallback is a small
+  C++ KDecoration plugin.
+- **Window glow** — The decoration's shadow element tinted aqua for the active window.
+- **Smooth fades** — KWin's Fade, Glide and Scale effects with tuned durations in `kwinrc` defaults.
+- **Bubble screensaver** — Plasma 6 has no classic screensaver. Idle → lock screen, and the lock
+  screen will use our animated **Bubbles** wallpaper plugin. Same plugin is selectable on the desktop.
+- **Startup / login sounds** — Startup chime plays when the SDDM greeter appears (QtMultimedia in the
+  theme); login chime via Plasma's login notification event; notifications and errors via the
+  freedesktop sound theme selected in `kdeglobals`.
+- **Firefox theme** — A static theme `.xpi`. Firefox ESR only loads unsigned add-ons if signature
+  checks are relaxed, so the plan is to get it signed through addons.mozilla.org (static themes are
+  signed automatically); fallback is shipping colors via an enterprise `policies.json`.
+- **GTK 4 apps** — libadwaita apps mostly ignore GTK themes (they accept accent colors only). Plain
+  GTK 4 and all GTK 3 apps (incl. Firefox) are covered; few libadwaita apps ship on this ISO.
+
+## "Reduced effects" toggle
+
+One switch, three places to flip it: the welcome app, a System Settings entry, and the command
+`reviveaero-effects on|off|auto`. Reduced mode:
+
+- turns off KWin Blur, Background Contrast and the window glow
+- sets the animation speed factor to instant (`AnimationDurationFactor=0`)
+- swaps Kvantum to the opaque **ReviveAero Lite** variant and the Plasma theme to its opaque set
+- stops the progress-bar shine animation and the animated lock screen bubbles
+
+`auto` (the default on first login) picks reduced mode when the GPU renderer is software
+(`llvmpipe`) — which is what a plain QEMU VM uses — or when a low-power profile is detected.
+
+## ISO build and test pipeline (GitHub Actions)
+
+1. **`debs.yml`** — on every push: builds all packages in a `debian:trixie` container, runs lintian,
+   installs and purges them to prove clean removal, uploads the `.deb`s.
+2. **`iso.yml`** — manual or on a `v*` tag: drops the `.deb`s into `live-build/config/packages.chroot`,
+   runs `lb build` in a privileged trixie container, fails if the ISO is ≥ 2 GiB, uploads it as an
+   artifact; on tags also attaches it to a GitHub Release.
+3. **`qemu-test.yml`** — boots the ISO with KVM in BIOS and UEFI mode, captures screenshots through
+   QMP at each stage (GRUB → Plymouth → SDDM → desktop) and uploads them for phase-6 review.
+
+**Size budget:** GitHub release assets must be under 2 GiB per file, so the package list uses
+`--apt-recommends false` and a curated Plasma set rather than `task-kde-desktop`. Target ≈ 1.6 GiB.
+
+## Licensing
+
+- Code, scripts, QML, packaging: **GPL-3.0-or-later**
+- Artwork, icons, wallpapers, sounds, themes: **CC-BY-SA-4.0**
+- Fonts are not bundled: `fonts-open-sans` and `fonts-noto-core` come from Debian.
+- No Microsoft or Apple artwork, logos, sounds, or trade dress. `docs/ASSETS.md` records how every
+  asset was made (generator script, or hand-drawn SVG) so provenance is auditable.
+
+## Phases
+
+1. **Plan and repo structure** — this document, tokens, logo, style board, packaging pipeline ✅
+2. **Plasma, window and app themes** — desktop theme, colors, Aurorae, Kvantum, GTK
+3. **Icons, cursors, wallpapers, sounds**
+4. **Boot, login and widgets** — GRUB, Plymouth, SDDM, plasmoids, welcome app, extras
+5. **live-build config and ISO** — Calamares branding, first green ISO build
+6. **QEMU boot, screenshots, fixes**
+
+Phases 2–4 are previewed as rendered mocks generated from the actual theme files where possible.
+The first real Plasma screenshots arrive with the phase 5 ISO and phase 6 boot tests.
+
+## Open items
+
+- Real maintainer name/email and repository URL (placeholders: `maintainers@reviveaero.invalid`,
+  `github.com/OWNER/reviveaero`).
+- Whether to rebrand `/etc/os-release` (via `dpkg-divert`, as Debian derivatives do) or keep it as
+  Debian and add `/etc/reviveaero-release`. Decision in phase 5.

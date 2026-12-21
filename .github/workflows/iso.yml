@@ -1,0 +1,78 @@
+name: Build ISO
+
+# Draft from phase 1, finalised in phase 5.
+# Manual runs upload the ISO as a workflow artifact; pushing a tag like
+# v0.1.0 also publishes it as a GitHub Release asset (must be < 2 GiB).
+
+on:
+  workflow_dispatch:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  debs:
+    uses: ./.github/workflows/debs.yml
+
+  iso:
+    needs: debs
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Free runner disk space
+        run: |
+          sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc /opt/hostedtoolcache/CodeQL
+          sudo docker image prune --all --force
+          df -h /
+
+      - uses: actions/download-artifact@v4
+        with:
+          name: reviveaero-debs
+          path: live-build/config/packages.chroot
+
+      - name: Build ISO with live-build (Debian trixie, privileged container)
+        run: |
+          docker run --rm --privileged -v "$PWD:/src" -w /src/live-build debian:trixie bash -euxc '
+            apt-get update
+            apt-get install -y --no-install-recommends live-build debootstrap \
+              squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools ca-certificates
+            lb config
+            lb build
+            ls -la *.iso
+          '
+
+      - name: Check size and checksum
+        id: iso
+        run: |
+          ISO=$(ls live-build/*.iso | head -1)
+          SIZE=$(stat -c %s "$ISO")
+          echo "ISO: $ISO ($((SIZE / 1048576)) MiB)"
+          if [ "$SIZE" -ge 2147483648 ]; then
+            echo "::error::ISO is $((SIZE / 1048576)) MiB; GitHub release assets must be under 2 GiB"
+            exit 1
+          fi
+          NAME="reviveaero-${GITHUB_REF_NAME//\//-}-amd64.iso"
+          mv "$ISO" "$NAME"
+          sha256sum "$NAME" > "$NAME.sha256"
+          echo "name=$NAME" >> "$GITHUB_OUTPUT"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: reviveaero-iso
+          path: |
+            ${{ steps.iso.outputs.name }}
+            ${{ steps.iso.outputs.name }}.sha256
+          retention-days: 7
+          compression-level: 0
+
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/v')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: |
+            ${{ steps.iso.outputs.name }}
+            ${{ steps.iso.outputs.name }}.sha256

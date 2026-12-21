@@ -1,0 +1,18 @@
+Source: reviveaero-plasma-theme
+Section: kde
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-plasma-theme
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, plasma-workspace (>= 4:6.3), reviveaero-branding
+Recommends: reviveaero-wallpapers
+Description: ReviveAero glass Plasma theme, colors and global theme
+ Translucent blurred Plasma panels with a glossy taskbar and orb launcher,
+ the ReviveAero color scheme and a Plasma global theme (look-and-feel)
+ that ties all ReviveAero components together.

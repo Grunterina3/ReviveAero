@@ -1,0 +1,16 @@
+Source: reviveaero-branding
+Section: misc
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-branding
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}
+Description: ReviveAero logos and distribution identity
+ Glass-orb emblem, droplet mark and wordmark in SVG and PNG, plus the
+ os-release identity used by the rest of the system.

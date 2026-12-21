@@ -1,0 +1,16 @@
+Source: reviveaero-window-decoration
+Section: kde
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-window-decoration
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, kwin-common
+Description: ReviveAero glass window decorations for KWin
+ Aurorae decoration with glass title bars, a shine band, glowing
+ close/minimize/maximize buttons and an aqua window glow.

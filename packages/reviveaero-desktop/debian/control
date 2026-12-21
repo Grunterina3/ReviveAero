@@ -1,0 +1,33 @@
+Source: reviveaero-desktop
+Section: metapackages
+Priority: optional
+Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
+Build-Depends: debhelper-compat (= 13)
+Standards-Version: 4.7.2
+Homepage: https://github.com/OWNER/reviveaero
+Rules-Requires-Root: no
+
+Package: reviveaero-desktop
+Architecture: all
+Multi-Arch: foreign
+Depends: ${misc:Depends}, reviveaero-branding (>= ${binary:Version}),
+ reviveaero-plasma-theme (>= ${binary:Version}),
+ reviveaero-window-decoration (>= ${binary:Version}),
+ reviveaero-kvantum-theme (>= ${binary:Version}),
+ reviveaero-gtk-theme (>= ${binary:Version}),
+ reviveaero-icon-theme (>= ${binary:Version}),
+ reviveaero-cursor-theme (>= ${binary:Version}),
+ reviveaero-wallpapers (>= ${binary:Version}),
+ reviveaero-sound-theme (>= ${binary:Version}),
+ reviveaero-grub-theme (>= ${binary:Version}),
+ reviveaero-plymouth-theme (>= ${binary:Version}),
+ reviveaero-sddm-theme (>= ${binary:Version}),
+ reviveaero-plasma-widgets (>= ${binary:Version}),
+ reviveaero-welcome (>= ${binary:Version}),
+ reviveaero-extras (>= ${binary:Version}),
+ fonts-open-sans, fonts-noto-core, plasma-desktop, kwin-wayland, sddm
+Recommends: reviveaero-calamares-settings
+Description: ReviveAero desktop (metapackage and defaults)
+ Installs every ReviveAero component and the system-wide defaults in
+ /etc/xdg that select them. Removing this package returns new users to
+ stock Plasma defaults; installed components can be removed one by one.
