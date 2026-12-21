@@ -10,6 +10,7 @@ Rules-Requires-Root: no
 Package: reviveaero-gtk-theme
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}, gtk2-engines-pixbuf | gtk2-engines-murrine
+Depends: ${misc:Depends}
 Description: ReviveAero GTK 3/4 theme
  Matching glossy theme for GTK 3 and GTK 4 applications such as Firefox.
+ Layers ReviveAero styling over GTK's built-in theme.

@@ -1,0 +1,16 @@
+{
+  "KPlugin": {
+    "Id": "ReviveAero",
+    "Name": "ReviveAero",
+    "Description": "Glass panels over sky and water",
+    "Authors": [
+      {
+        "Name": "ReviveAero contributors"
+      }
+    ],
+    "License": "CC-BY-SA-4.0",
+    "Version": "0.2.0",
+    "Website": "https://github.com/OWNER/reviveaero"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

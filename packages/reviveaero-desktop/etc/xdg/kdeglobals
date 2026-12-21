@@ -1,0 +1,13 @@
+# ReviveAero system defaults. Users' own settings in ~/.config always win.
+# The look-and-feel package carries the full set (fonts, KWin effects,
+# decoration, panel layout); these keys make the choice explicit for tools
+# that read kdeglobals before Plasma applies look-and-feel defaults.
+[KDE]
+LookAndFeelPackage=org.reviveaero.desktop
+widgetStyle=kvantum
+
+[General]
+ColorScheme=ReviveAero
+
+[Icons]
+Theme=breeze

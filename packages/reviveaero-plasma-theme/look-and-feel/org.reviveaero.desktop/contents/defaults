@@ -1,0 +1,45 @@
+[kdeglobals][General]
+ColorScheme=ReviveAero
+font=Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+menuFont=Open Sans,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+toolBarFont=Open Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+smallestReadableFont=Open Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+fixed=Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
+
+[kdeglobals][KDE]
+widgetStyle=kvantum
+AnimationDurationFactor=0.85
+
+[kdeglobals][WM]
+activeFont=Open Sans,10,-1,5,600,0,0,0,0,0,0,0,0,0,0,1
+
+[plasmarc][Theme]
+name=ReviveAero
+
+[kwinrc][org.kde.kdecoration2]
+library=org.kde.kwin.aurorae
+theme=__aurorae__svg__ReviveAero
+BorderSize=Normal
+ButtonsOnLeft=M
+ButtonsOnRight=IAX
+
+[kwinrc][Plugins]
+blurEnabled=true
+contrastEnabled=true
+glideEnabled=true
+fadeEnabled=true
+scaleEnabled=false
+fadingpopupsEnabled=true
+
+[kwinrc][Effect-blur]
+BlurStrength=8
+NoiseStrength=0
+
+[kwinrc][Effect-glide]
+Duration=220
+
+[kwinrc][WindowSwitcher]
+LayoutName=org.kde.breeze.desktop
+
+[kwinrc][DesktopSwitcher]
+LayoutName=org.kde.breeze.desktop

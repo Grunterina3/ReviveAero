@@ -4,17 +4,17 @@ A Debian 13 live distribution with a complete Frutiger Aero look — glass, wate
 from the boot menu to the desktop. KDE Plasma 6 on Wayland, Calamares installer, and every visual
 piece packaged as its own removable `.deb`.
 
-![Style board](design/styleboard/styleboard.png)
+![Desktop preview](docs/previews/desktop-full.png)
 
-*Phase 1 direction mock — not a screenshot.*
+*Phase 2 preview rendered from the theme files (QtSvg + real Kvantum), not yet a Plasma screenshot.*
 
 ## Status
 
 | Phase | | |
 |---|---|---|
 | 1 | Plan and repo structure | ✅ done |
-| 2 | Plasma, window and app themes | next |
-| 3 | Icons, cursors, wallpapers, sounds | |
+| 2 | Plasma, window and app themes | ✅ done |
+| 3 | Icons, cursors, wallpapers, sounds | next |
 | 4 | Boot, login and widgets | |
 | 5 | live-build config and ISO | |
 | 6 | QEMU boot tests and fixes | |
@@ -41,6 +41,7 @@ cd live-build && lb config && lb build
 ## Regenerating artwork
 
 ```sh
+tools/gen-all.sh          # every theme, from design/tokens.json
 python3 tools/make-logo.py design/logo
 python3 tools/make-styleboard.py design/tokens.json design/logo/reviveaero-emblem.svg design/styleboard/styleboard.svg
 ```

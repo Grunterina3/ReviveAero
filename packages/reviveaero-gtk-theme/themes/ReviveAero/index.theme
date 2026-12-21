@@ -1,0 +1,10 @@
+[Desktop Entry]
+Type=X-GNOME-Metatheme
+Name=ReviveAero
+Comment=Glossy Frutiger Aero theme for GTK 3 and 4
+Encoding=UTF-8
+
+[X-GNOME-Metatheme]
+GtkTheme=ReviveAero
+IconTheme=ReviveAero
+CursorTheme=ReviveAero

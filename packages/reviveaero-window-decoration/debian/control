@@ -10,7 +10,9 @@ Rules-Requires-Root: no
 Package: reviveaero-window-decoration
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}, kwin-common
+Depends: ${misc:Depends}, kwin-style-aurorae | kwin-common
 Description: ReviveAero glass window decorations for KWin
- Aurorae decoration with glass title bars, a shine band, glowing
- close/minimize/maximize buttons and an aqua window glow.
+ Aurorae decoration with blurred glass title bars, an aqua glow around
+ the active window and rounded-rectangle caption buttons that glow on
+ hover. Includes ReviveAero Lite, a near-opaque variant for reduced
+ effects.

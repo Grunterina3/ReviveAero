@@ -1,0 +1,45 @@
+#!/bin/sh
+# ReviveAero: seed per-user theme settings once, at first Plasma login.
+#
+# Kvantum and GTK keep their theme choice in the user's own config, and Debian
+# packages may not write to /etc/skel, so this runs from XDG autostart. It
+# only fills in settings that are not set yet and never overrides a choice
+# the user made. A marker file stops it from running again.
+set -u
+CFG=${XDG_CONFIG_HOME:-$HOME/.config}
+MARK="$CFG/reviveaero/session-defaults.done"
+[ -e "$MARK" ] && exit 0
+mkdir -p "$CFG/reviveaero"
+
+# Qt apps: Kvantum theme
+KV="$CFG/Kvantum/kvantum.kvconfig"
+if [ ! -s "$KV" ]; then
+    mkdir -p "$CFG/Kvantum"
+    printf '[General]\ntheme=ReviveAero\n' > "$KV"
+fi
+
+# GTK apps: ask Plasma's GTK settings bridge (also updates the settings portal
+# that Wayland GTK apps read); fall back to the settings files.
+set_gtk() {
+    for q in qdbus6 qdbus; do
+        if command -v "$q" >/dev/null 2>&1 &&
+           "$q" org.kde.kded6 /modules/gtkconfig org.kde.GtkConfig.setGtkTheme ReviveAero >/dev/null 2>&1; then
+            return 0
+        fi
+    done
+    for v in 3.0 4.0; do
+        f="$CFG/gtk-$v/settings.ini"
+        mkdir -p "$CFG/gtk-$v"
+        if [ -f "$f" ] && grep -q '^gtk-theme-name=' "$f"; then
+            sed -i 's/^gtk-theme-name=.*/gtk-theme-name=ReviveAero/' "$f"
+        elif [ -f "$f" ]; then
+            sed -i '/^\[Settings\]/a gtk-theme-name=ReviveAero' "$f"
+        else
+            printf '[Settings]\ngtk-theme-name=ReviveAero\n' > "$f"
+        fi
+    done
+}
+GTK_CUR=$(sed -n 's/^gtk-theme-name=//p' "$CFG/gtk-3.0/settings.ini" 2>/dev/null)
+case "$GTK_CUR" in ""|Breeze|Adwaita) set_gtk ;; esac
+
+touch "$MARK"

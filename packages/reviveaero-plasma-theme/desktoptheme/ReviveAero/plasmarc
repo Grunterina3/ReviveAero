@@ -1,0 +1,11 @@
+[ContrastEffect]
+enabled=true
+contrast=0.3
+intensity=1.4
+saturation=1.3
+
+[AdaptiveTransparency]
+enabled=false
+
+[Settings]
+FallbackTheme=default

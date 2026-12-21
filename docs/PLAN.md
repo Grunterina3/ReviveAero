@@ -48,10 +48,10 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
 | Package | Contents | Phase |
 |---|---|---|
 | `reviveaero-branding` | Emblem, droplet, wordmark, hicolor app icons, tokens | 1 ✅ |
-| `reviveaero-plasma-theme` | Plasma desktop theme (glass panels, glossy taskbar, orb launcher), color scheme, global theme + panel layout | 2 |
-| `reviveaero-window-decoration` | Aurorae glass title bars, shine band, glowing buttons, aqua window glow | 2 |
-| `reviveaero-kvantum-theme` | Glossy buttons, aqua progress bars with shine, glass menus; opaque "Lite" variant | 2 |
-| `reviveaero-gtk-theme` | GTK 3 + GTK 4 CSS matching Kvantum | 2 |
+| `reviveaero-plasma-theme` | Plasma desktop theme (glass panels, glossy taskbar, orb launcher), color scheme, global theme + panel layout | 2 ✅ |
+| `reviveaero-window-decoration` | Aurorae glass title bars, glowing rounded-rectangle buttons, aqua window glow; Lite variant | 2 ✅ |
+| `reviveaero-kvantum-theme` | Glossy buttons, aqua progress bars, glass menus; opaque "Lite" variant | 2 ✅ |
+| `reviveaero-gtk-theme` | GTK 3 + GTK 4 CSS matching Kvantum, animated progress shine | 2 ✅ |
 | `reviveaero-icon-theme` | Glossy skeuomorphic icons, inherits Breeze for gaps | 3 |
 | `reviveaero-cursor-theme` | Glass aqua pointers, animated busy spinner (xcursor) | 3 |
 | `reviveaero-wallpapers` | ≥ 8 originals: sky, hills, droplets, bubbles, bokeh, lens flare, fish, aurora | 3 |
@@ -63,20 +63,22 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
 | `reviveaero-welcome` | First-run app (PySide6 + QML): wallpaper, effects level, tour | 4 |
 | `reviveaero-extras` | Konsole scheme, Firefox theme, `reviveaero-effects` toggle, fade defaults | 4 |
 | `reviveaero-calamares-settings` | Installer branding, slideshow and module config | 5 |
-| `reviveaero-desktop` | Metapackage + `/etc/xdg` defaults | 2–5 |
+| `reviveaero-desktop` | Metapackage, `/etc/xdg` defaults, first-login theme seeding | 2 ✅ (grows to 5) |
 
 ## How each brief item maps to Plasma 6 reality
 
 - **Glass panels and blur** — Plasma desktop theme SVGs with `mask-*` elements so KWin's Blur and
   Background Contrast effects apply behind panels, popups and the launcher.
-- **Round orb launcher** — Kickoff with the emblem as its icon; the panel theme gives it a raised glass
-  socket that protrudes above the taskbar.
-- **Glass title bars, glowing buttons** — Aurorae (SVG-based KWin decoration). Caption buttons are
-  rounded rectangles (minimize and maximize in aqua, a wider red close button), each a separate
-  glossy two-tone pill with an inner white rim and a soft glow on hover. It is slower than the
+- **Round orb launcher** — Kickoff with the emblem as its icon, filling the 44 px taskbar height.
+  (Plasma panels can't draw outside their own bounds, so the orb can't overhang the taskbar.)
+- **Glass title bars, glowing buttons** — Aurorae (SVG-based KWin decoration), with a `mask` element
+  so KWin blurs behind the title bar. Caption buttons are rounded rectangles (minimize and maximize
+  in aqua, a wider red close button) with 8 px visible gaps, an inner white rim and a glow on hover.
+  QtSvg can't render nested SVGs or clipping, so the frame is drawn once with full SVG features and
+  sliced into nine 2× raster pieces embedded in `decoration.svg`; buttons stay pure vector. It is slower than the
   C++ Breeze decoration; if it measures poorly on integrated graphics in phase 6, fallback is a small
   C++ KDecoration plugin.
-- **Window glow** — The decoration's shadow element tinted aqua for the active window.
+- **Window glow** — An aqua glow plus soft shadow baked into the active decoration's padding.
 - **Smooth fades** — KWin's Fade, Glide and Scale effects with tuned durations in `kwinrc` defaults.
 - **Bubble screensaver** — Plasma 6 has no classic screensaver. Idle → lock screen, and the lock
   screen will use our animated **Bubbles** wallpaper plugin. Same plugin is selectable on the desktop.
@@ -89,15 +91,28 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
 - **GTK 4 apps** — libadwaita apps mostly ignore GTK themes (they accept accent colors only). Plain
   GTK 4 and all GTK 3 apps (incl. Firefox) are covered; few libadwaita apps ship on this ISO.
 
+## Theme design decisions (phase 2)
+
+- **Two-tone desktop:** Plasma surfaces (taskbar, launcher, popups, tooltips) are deep-aqua glass with
+  white text; application windows are light glass with dark text. Plasma uses one color set for all
+  of its surfaces, so a dark taskbar implies dark popups.
+- **Plasma theme fallbacks:** only restyled files are shipped; everything else falls back to Breeze.
+- **Per-user defaults:** Debian packages may not write to `/etc/skel`, so `reviveaero-desktop` ships a
+  run-once XDG autostart script that sets the Kvantum and GTK theme for a user who hasn't chosen one.
+- **Kvantum progress shine is static.** Kvantum can't animate a determinate progress bar; the moving
+  shine exists in GTK apps (CSS animation), the welcome app and the installer (QML, phases 4–5).
+
 ## "Reduced effects" toggle
 
 One switch, three places to flip it: the welcome app, a System Settings entry, and the command
 `reviveaero-effects on|off|auto`. Reduced mode:
 
-- turns off KWin Blur, Background Contrast and the window glow
+- turns off KWin Blur and Background Contrast. Plasma then automatically drops its `translucent/`
+  theme set and uses the base set, which is near-opaque glass by design
+- switches the window decoration to **ReviveAero Lite** (near-opaque title bars, no blur mask)
 - sets the animation speed factor to instant (`AnimationDurationFactor=0`)
-- swaps Kvantum to the opaque **ReviveAero Lite** variant and the Plasma theme to its opaque set
-- stops the progress-bar shine animation and the animated lock screen bubbles
+- swaps Kvantum to the opaque **ReviveAeroLite** variant
+- stops the progress-bar shine (GTK follows Plasma's animation speed) and the lock-screen bubbles
 
 `auto` (the default on first login) picks reduced mode when the GPU renderer is software
 (`llvmpipe`) — which is what a plain QEMU VM uses — or when a low-power profile is detected.
@@ -126,18 +141,24 @@ One switch, three places to flip it: the welcome app, a System Settings entry, a
 ## Phases
 
 1. **Plan and repo structure** — this document, tokens, logo, style board, packaging pipeline ✅
-2. **Plasma, window and app themes** — desktop theme, colors, Aurorae, Kvantum, GTK
+2. **Plasma, window and app themes** — desktop theme, colors, Aurorae, Kvantum, GTK ✅
 3. **Icons, cursors, wallpapers, sounds**
 4. **Boot, login and widgets** — GRUB, Plymouth, SDDM, plasmoids, welcome app, extras
 5. **live-build config and ISO** — Calamares branding, first green ISO build
 6. **QEMU boot, screenshots, fixes**
 
-Phases 2–4 are previewed as rendered mocks generated from the actual theme files where possible.
+Phases 2–4 are previewed from the actual theme files: Plasma and Aurorae pieces painted with QtSvg
+(`tools/preview/`), Kvantum rendered by the real Kvantum engine offscreen, GTK by `gtk3-widget-factory`
+and `gtk4-widget-factory` under Xvfb.
 The first real Plasma screenshots arrive with the phase 5 ISO and phase 6 boot tests.
 
 ## Open items
 
 - Real maintainer name/email and repository URL (placeholders: `maintainers@reviveaero.invalid`,
   `github.com/OWNER/reviveaero`).
+- Kvantum previews use Kvantum 1.0.10 on Qt 5 (what the build machine has); Debian 13 ships 1.1.4
+  on Qt 6. Phase 6 screenshots confirm the real thing.
+- GTK on Wayland reads its theme through the settings portal; whether Plasma's GTK bridge picks up
+  ReviveAero on the very first login is checked in phase 6.
 - Whether to rebrand `/etc/os-release` (via `dpkg-divert`, as Debian derivatives do) or keep it as
   Debian and add `/etc/reviveaero-release`. Decision in phase 5.

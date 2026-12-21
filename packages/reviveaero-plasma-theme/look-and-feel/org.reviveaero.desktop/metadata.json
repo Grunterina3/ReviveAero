@@ -1,0 +1,13 @@
+{
+  "KPackageStructure": "Plasma/LookAndFeel",
+  "KPlugin": {
+    "Authors": [{ "Name": "ReviveAero contributors" }],
+    "Description": "Frutiger Aero: glass, water, sky and optimism",
+    "Id": "org.reviveaero.desktop",
+    "License": "GPL-3.0-or-later",
+    "Name": "ReviveAero",
+    "Version": "0.2.0",
+    "Website": "https://github.com/OWNER/reviveaero"
+  },
+  "X-Plasma-APIVersion": "2"
+}

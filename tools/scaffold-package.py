@@ -24,22 +24,26 @@ PACKAGES = {
     "ReviveAero logos and distribution identity",
     "Glass-orb emblem, droplet mark and wordmark in SVG and PNG, plus the\n"
     "os-release identity used by the rest of the system.", [ART, CODE]),
-  "reviveaero-plasma-theme": ("kde", "plasma-workspace (>= 4:6.3), reviveaero-branding", "reviveaero-wallpapers",
+  "reviveaero-plasma-theme": ("kde", "plasma-workspace (>= 4:6.3), reviveaero-branding",
+    "reviveaero-window-decoration, reviveaero-kvantum-theme, fonts-open-sans",
     "ReviveAero glass Plasma theme, colors and global theme",
     "Translucent blurred Plasma panels with a glossy taskbar and orb launcher,\n"
     "the ReviveAero color scheme and a Plasma global theme (look-and-feel)\n"
     "that ties all ReviveAero components together.", [ART, CODE]),
-  "reviveaero-window-decoration": ("kde", "kwin-common", "",
+  "reviveaero-window-decoration": ("kde", "kwin-style-aurorae | kwin-common", "",
     "ReviveAero glass window decorations for KWin",
-    "Aurorae decoration with glass title bars, a shine band, glowing\n"
-    "close/minimize/maximize buttons and an aqua window glow.", [ART]),
+    "Aurorae decoration with blurred glass title bars, an aqua glow around\n"
+    "the active window and rounded-rectangle caption buttons that glow on\n"
+    "hover. Includes ReviveAero Lite, a near-opaque variant for reduced\n"
+    "effects.", [ART]),
   "reviveaero-kvantum-theme": ("kde", "qt-style-kvantum", "",
     "ReviveAero Kvantum theme for Qt applications",
     "Glossy gradient buttons, aqua progress bars and glass menus for Qt 6\n"
     "applications, with a reduced-effects (opaque) variant.", [ART]),
-  "reviveaero-gtk-theme": ("gnome", "gtk2-engines-pixbuf | gtk2-engines-murrine", "",
+  "reviveaero-gtk-theme": ("gnome", "", "",
     "ReviveAero GTK 3/4 theme",
-    "Matching glossy theme for GTK 3 and GTK 4 applications such as Firefox.", [ART]),
+    "Matching glossy theme for GTK 3 and GTK 4 applications such as Firefox.\n"
+    "Layers ReviveAero styling over GTK's built-in theme.", [ART]),
   "reviveaero-icon-theme": ("misc", "hicolor-icon-theme, breeze-icon-theme", "",
     "ReviveAero glossy icon theme",
     "Skeuomorphic, saturated icons with reflections and soft shadows. Falls\n"

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ReviveAero session defaults
+Comment=Applies the ReviveAero Qt and GTK themes on first login
+Exec=/usr/libexec/reviveaero/session-defaults
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=1

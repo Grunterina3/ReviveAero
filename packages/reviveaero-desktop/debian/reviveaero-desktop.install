@@ -1,0 +1,5 @@
+etc/xdg/kdeglobals                         etc/xdg/
+etc/xdg/gtk-3.0/settings.ini               etc/xdg/gtk-3.0/
+etc/xdg/gtk-4.0/settings.ini               etc/xdg/gtk-4.0/
+autostart/reviveaero-session-defaults.desktop etc/xdg/autostart/
+libexec/session-defaults                   usr/libexec/reviveaero/

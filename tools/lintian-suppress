@@ -1,5 +1,7 @@
 # Expected while components are still scaffolds (phase 1). Remove each line
 # as the package it covers gets real content.
-empty-binary-package
 # Placeholder maintainer address until the GitHub repo exists.
 bogus-mail-host
+empty-binary-package
+# Plasma theme SVGs are gzip-compressed by design (.svgz); not a doc file.
+package-contains-timestamped-gzip
