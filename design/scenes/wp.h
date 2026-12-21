@@ -20,6 +20,7 @@ static rgb *img;
 
 /* ---------------------------------------------------------------- utils -- */
 static inline float clampf(float x, float a, float b) { return x < a ? a : (x > b ? b : x); }
+static inline float fract(float x) { return x - floorf(x); }
 static inline float mixf(float a, float b, float t) { return a + (b - a) * t; }
 static inline float smooth(float a, float b, float x) {
     float t = clampf((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t);

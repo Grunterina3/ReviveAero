@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
 Build-Depends: debhelper-compat (= 13), python3, python3-pil
 Standards-Version: 4.7.2
-Homepage: https://github.com/OWNER/reviveaero
+Homepage: https://github.com/Grunterina3/ReviveAero
 Rules-Requires-Root: no
 
 Package: reviveaero-wallpapers
@@ -12,6 +12,7 @@ Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: original sky, water and bubble wallpapers
- Eight original, photo-styled wallpapers rendered from C sources at build
+ Nine original, photo-styled wallpapers rendered from C sources at build
  time: Morning Hills, Dewdrops, Rising Bubbles, Aqua Bokeh, Above the
- Clouds, Coral Lagoon, Aurora and Ocean Horizon. 1080p, 1200p and 4K.
+ Clouds, Coral Lagoon, Aurora, Ocean Horizon and Garden Skyline.
+ 1080p, 1200p and 4K.

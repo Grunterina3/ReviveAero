@@ -74,7 +74,7 @@ class Atlas:
 
     def svg(self):
         h = max(self.cursor_y, 1)
-        return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{self.width}" height="{h}" '
+        return (f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="{self.width}" height="{h}" '
                 f'viewBox="0 0 {self.width} {h}"><defs>{"".join(self.defs)}</defs>'
                 f'{"".join(self.body)}</svg>\n')
 
@@ -194,6 +194,32 @@ def shadow_frame(atlas, ids, *, S, color="#06305E", strength=0.45, radius_in=0, 
             cy = y + (S if "top" in side else 0)
             g = atlas.rgrad(stops(a), cx, cy, S)
             atlas.add(f'<rect id="{eid}" x="{x}" y="{y}" width="{w}" height="{h}" fill="{g}"/>')
+
+
+STREAKS = pathlib.Path(__file__).resolve().parent.parent / "design" / "textures" / "glass-streaks.png"
+
+
+def streak_png(size, strength):
+    """The glass streak texture scaled to size x size, alpha scaled by strength,
+    as PNG bytes. (The texture repeats every size/2 px across, size px down.)"""
+    import io
+    from PIL import Image
+    im = Image.open(STREAKS).convert("RGBA").resize((size, size), Image.LANCZOS)
+    a = im.getchannel("A").point(lambda v: round(v * strength))
+    im.putalpha(a)
+    buf = io.BytesIO()
+    im.save(buf, "PNG")
+    return buf.getvalue()
+
+
+def streak_overlay(atlas, strength, size=512, eid="overlay"):
+    """KSvg frame overlay: tiled streaks painted over the frame (clipped to it)."""
+    import base64
+    data = base64.b64encode(streak_png(size, strength)).decode()
+    x, y = atlas.reserve(size, size, 8)
+    atlas.add(f'<image id="{eid}" x="{x}" y="{y}" width="{size}" height="{size}" '
+              f'xlink:href="data:image/png;base64,{data}"/>')
+    hint(atlas, "hint-overlay-tile", 4, 4)
 
 
 def hint(atlas, eid, w, h):

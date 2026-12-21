@@ -11,7 +11,7 @@ Missing files fall back to Breeze, so only what we restyle is generated.
 """
 import json, sys, pathlib, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from aerolib import Atlas, glass_frame, shadow_frame, hint, write_svg, SIDES, TOKENS
+from aerolib import Atlas, glass_frame, shadow_frame, hint, streak_overlay, write_svg, SIDES, TOKENS
 
 OUT = pathlib.Path(sys.argv[1])
 A = TOKENS["color"]["aqua"]
@@ -28,12 +28,15 @@ def border_ids(prefix=""):
 
 
 def deep_glass(alpha, gloss=True):
-    """Deep-aqua glass body. gloss=True: classic hard split at the midline."""
+    """Tinted aqua glass. gloss=True (taskbar): bright upper half ending in a
+    hard horizon. gloss=False (menus, tooltips): light at the top edge,
+    deepening downward. Saturated blues, never grey: the colour of the
+    desktop behind should still show through."""
     if gloss:
-        return [(0, "#5FB8E6", 0.50 * alpha), (0.47, "#1C6EA6", 0.58 * alpha),
-                (0.5, "#06345C", 0.74 * alpha), (1, "#0D5486", 0.70 * alpha)]
-    return [(0, "#2E86BE", 0.80 * alpha), (0.10, "#0F5C92", 0.80 * alpha),
-            (0.60, "#0A4673", 0.84 * alpha), (1, "#08365C", 0.88 * alpha)]
+        return [(0, "#8ED8F8", 0.52 * alpha), (0.46, "#3A9AD6", 0.50 * alpha),
+                (0.5, "#0A4E86", 0.70 * alpha), (1, "#1A73B4", 0.64 * alpha)]
+    return [(0, "#4DB0E6", 0.74 * alpha), (0.08, "#1E7FC0", 0.74 * alpha),
+            (0.55, "#0E5C9A", 0.80 * alpha), (1, "#0A4A80", 0.86 * alpha)]
 
 
 def clamp_stops(stops):
@@ -47,10 +50,12 @@ RIM_LIGHT = ("#FFFFFF", 0.45)
 def panel_background(alpha):
     at = Atlas()
     body = clamp_stops(deep_glass(alpha))
-    glass_frame(at, ids(), B=4, r=0, rims=[RIM_LIGHT, ("#7FD6FF", 0.35)], body=body,
+    glass_frame(at, ids(), B=4, r=0, rims=[("#021C33", 0.60), ("#BFEFFF", 0.60)], body=body,
                 top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]),
                 mask_ids={s: f"mask-{s}" for s in SIDES})
     shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=10, strength=0.35)
+    streak_overlay(at, 0.45)
+    hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
@@ -61,6 +66,8 @@ def dialog_background(alpha, B=7, r=6, S=18):
                 top_fill=("#3A93C9", min(0.86 * alpha, 1)), bottom_fill=(body[-1][1], body[-1][2]),
                 mask_ids={s: f"mask-{s}" for s in SIDES})
     shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=S, strength=0.5)
+    streak_overlay(at, 0.40)
+    hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
@@ -101,6 +108,7 @@ def viewitem():
         glass_frame(at, ids(st), B=4, r=3, rims=rims, body=body,
                     top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
     hint(at, "hint-tile-center", 2, 2)
+    hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
@@ -124,6 +132,7 @@ def button():
                 continue
             glass_frame(at, ids(f"{tb}{st}"), B=5, r=4, rims=rims, body=body,
                         top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
+    hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
@@ -138,6 +147,7 @@ def lineedit():
     for st, rims in states.items():
         glass_frame(at, ids(st), B=4, r=3, rims=rims, body=body,
                     top_fill=("#021C33", 0.35), bottom_fill=(body[-1][1], body[-1][2]))
+    hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
@@ -151,6 +161,7 @@ def frame():
     for st, (rims, body) in looks.items():
         glass_frame(at, ids(st), B=3, r=3, rims=rims, body=body,
                     top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
+    hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
@@ -184,12 +195,12 @@ def main():
             "Authors": [{"Name": "ReviveAero contributors"}],
             "License": "CC-BY-SA-4.0",
             "Version": VERSION,
-            "Website": "https://github.com/OWNER/reviveaero",
+            "Website": "https://github.com/Grunterina3/ReviveAero",
         },
         "X-Plasma-API-Minimum-Version": "6.0",
     }, indent=2) + "\n")
     (OUT / "plasmarc").write_text(
-        "[ContrastEffect]\nenabled=true\ncontrast=0.3\nintensity=1.4\nsaturation=1.3\n\n"
+        "[ContrastEffect]\nenabled=true\ncontrast=0.2\nintensity=1.0\nsaturation=1.6\n\n"
         "[AdaptiveTransparency]\nenabled=false\n\n"
         "[Settings]\nFallbackTheme=default\n")
     subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "gen-colors.py"),

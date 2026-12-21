@@ -7,7 +7,7 @@ override_dh_auto_build:
 	rm -rf build && mkdir -p build
 	cp -r theme build/reviveaero
 	mkdir -p build/reviveaero/components
-	cp _design/qml/*.qml build/reviveaero/components/
+	cp _design/qml/*.qml _design/textures/glass-streaks.png build/reviveaero/components/
 	rsvg-convert -w 256 _design/logo/reviveaero-emblem.svg -o build/reviveaero/icons/emblem.png
 	cp build/reviveaero/icons/emblem.png build/reviveaero/components/emblem.png
 

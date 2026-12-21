@@ -54,7 +54,7 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
 | `reviveaero-gtk-theme` | GTK 3 + GTK 4 CSS matching Kvantum, animated progress shine | 2 ✅ |
 | `reviveaero-icon-theme` | 50 glossy skeuomorphic icon designs (79 names), inherits Breeze for gaps | 3 ✅ |
 | `reviveaero-cursor-theme` | 25 glass aqua cursors (126 names), animated busy orb, 24–64 px | 3 ✅ |
-| `reviveaero-wallpapers` | 8 photo-styled procedural originals, rendered at build time (1080p, 1200p, 4K) | 3 ✅ |
+| `reviveaero-wallpapers` | 9 photo-styled procedural originals, rendered at build time (1080p, 1200p, 4K) | 3 ✅ |
 | `reviveaero-sound-theme` | 26 synthesized glassy/watery sounds, built at package time | 3 ✅ |
 | `reviveaero-grub-theme` | GRUB menu with glowing orb | 4 |
 | `reviveaero-plymouth-theme` | Script-module splash: orb glow + soft light sweep | 4 |
@@ -218,8 +218,8 @@ The first real Plasma screenshots arrive with the phase 5 ISO and phase 6 boot t
 
 ## Open items
 
-- Real maintainer name/email and repository URL (placeholders: `maintainers@reviveaero.invalid`,
-  `github.com/OWNER/reviveaero`).
+- Real maintainer name/email (placeholder: `maintainers@reviveaero.invalid`). Repository:
+  https://github.com/Grunterina3/ReviveAero.
 - Kvantum previews use Kvantum 1.0.10 on Qt 5 (what the build machine has); Debian 13 ships 1.1.4
   on Qt 6. Phase 6 screenshots confirm the real thing.
 - GTK on Wayland reads its theme through the settings portal; whether Plasma's GTK bridge picks up

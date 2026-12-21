@@ -3,5 +3,5 @@
 # adds the ReviveAero logo and name as the variant.
 [General]
 LogoPath=/usr/share/icons/hicolor/256x256/apps/reviveaero.png
-Website=https://github.com/OWNER/reviveaero
+Website=https://github.com/Grunterina3/ReviveAero
 Variant=ReviveAero @VERSION@

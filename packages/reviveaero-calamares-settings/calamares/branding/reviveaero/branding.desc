@@ -20,10 +20,10 @@ strings:
     versionedName:       ReviveAero @VERSION@
     shortVersionedName:  ReviveAero @VERSION@
     bootloaderEntryName: ReviveAero
-    productUrl:          https://github.com/OWNER/reviveaero
-    supportUrl:          https://github.com/OWNER/reviveaero/issues
-    knownIssuesUrl:      https://github.com/OWNER/reviveaero/issues
-    releaseNotesUrl:     https://github.com/OWNER/reviveaero/releases
+    productUrl:          https://github.com/Grunterina3/ReviveAero
+    supportUrl:          https://github.com/Grunterina3/ReviveAero/issues
+    knownIssuesUrl:      https://github.com/Grunterina3/ReviveAero/issues
+    releaseNotesUrl:     https://github.com/Grunterina3/ReviveAero/releases
 
 images:
     productLogo:         "logo.png"

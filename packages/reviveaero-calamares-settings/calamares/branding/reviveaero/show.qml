@@ -35,20 +35,40 @@ Presentation {
             fillMode: Image.PreserveAspectCrop
             asynchronous: true
         }
+        Rectangle {   // soft shadow under the card (no effects, so it loads in Qt 5 and 6)
+            x: card.x - 2; y: card.y + 3; width: card.width + 4; height: card.height + 4
+            radius: card.radius + 2; color: Qt.rgba(0, 0.08, 0.18, 0.18)
+        }
         Rectangle {
             id: card
             anchors { left: parent.left; bottom: parent.bottom; margins: parent.height * 0.07 }
             width: Math.min(parent.width * 0.62, 560)
             height: col.implicitHeight + 44
-            radius: 16
-            color: Qt.rgba(0.94, 0.98, 1.0, 0.80)
-            border.color: Qt.rgba(1, 1, 1, 0.9)
-            Rectangle {   // top sheen
-                x: 2; y: 2; width: parent.width - 4; height: parent.height * 0.42; radius: 14
+            radius: 8
+            clip: true
+            // tinted glass: light aqua, deepening toward the bottom
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: Qt.rgba(0.93, 0.98, 1.0, 0.90) }
+                GradientStop { position: 1.0; color: Qt.rgba(0.74, 0.89, 0.97, 0.88) }
+            }
+            border.color: Qt.rgba(0.01, 0.14, 0.27, 0.70)
+            Rectangle {   // white inner rim
+                anchors { fill: parent; margins: 1 }
+                radius: 7; color: "transparent"; border.color: Qt.rgba(1, 1, 1, 0.85)
+            }
+            Rectangle {   // gloss: bright top band with a crisp lower edge
+                x: 2; y: 2; width: parent.width - 4; height: 38; radius: 6
                 gradient: Gradient {
-                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.70) }
+                    GradientStop { position: 0.0; color: Qt.rgba(1, 1, 1, 0.75) }
+                    GradientStop { position: 0.96; color: Qt.rgba(1, 1, 1, 0.25) }
                     GradientStop { position: 1.0; color: Qt.rgba(1, 1, 1, 0.0) }
                 }
+            }
+            Image {       // reflections
+                anchors { fill: parent; margins: 2 }
+                source: "glass-streaks.png"
+                fillMode: Image.Tile
+                opacity: 0.55
             }
             Column {
                 id: col
@@ -75,11 +95,11 @@ Presentation {
     GlassSlide {
         background: presentation.img("Dewdrops")
         heading: qsTr("Make it yours")
-        body: qsTr("Eight original wallpapers, glass desktop widgets for the clock, weather, calendar and system load, and a welcome app to set things up after the first login.")
+        body: qsTr("Nine original wallpapers, glass desktop widgets for the clock, weather, calendar and system load, and a welcome app to set things up after the first login.")
         extra: Row {
             spacing: 8
             Repeater {
-                model: ["AquaBokeh", "Aurora", "CoralLagoon", "AboveTheClouds"]
+                model: ["GardenSkyline", "Aurora", "CoralLagoon", "AboveTheClouds"]
                 Rectangle {
                     width: 96; height: 54; radius: 6; color: "white"; border.color: "#7FB8D6"
                     Image {

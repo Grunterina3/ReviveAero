@@ -18,6 +18,7 @@ WALLPAPERS = [  # (id, display name, source, seed)
     ("CoralLagoon", "Coral Lagoon", "lagoon", 7),
     ("Aurora", "Aurora", "aurora", 7),
     ("OceanHorizon", "Ocean Horizon", "ocean", 7),
+    ("GardenSkyline", "Garden Skyline", "skyline", 7),
 ]
 SIZES = ["1920x1080", "1920x1200", "3840x2160"]
 

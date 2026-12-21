@@ -6,6 +6,7 @@ set -eu
 cd "$(dirname "$0")/.."
 P=packages
 python3 tools/make-logo.py design/logo >/dev/null
+python3 tools/make-streaks.py design/textures/glass-streaks.png >/dev/null
 python3 tools/gen-colors.py $P/reviveaero-plasma-theme/color-schemes/ReviveAero.colors /dev/null >/dev/null
 python3 tools/gen-plasma-theme.py $P/reviveaero-plasma-theme/desktoptheme/ReviveAero >/dev/null
 python3 tools/gen-aurorae.py $P/reviveaero-window-decoration/aurorae/themes >/dev/null

@@ -4,7 +4,7 @@ Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
 Build-Depends: debhelper-compat (= 13), librsvg2-bin
 Standards-Version: 4.7.2
-Homepage: https://github.com/OWNER/reviveaero
+Homepage: https://github.com/Grunterina3/ReviveAero
 Rules-Requires-Root: no
 
 Package: reviveaero-welcome

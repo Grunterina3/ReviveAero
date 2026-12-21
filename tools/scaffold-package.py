@@ -13,7 +13,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 MAINT = "ReviveAero Maintainers <maintainers@reviveaero.invalid>"   # TODO: real address
 VERSION = "0.1.0"
 STD = "4.7.2"
-HOMEPAGE = "https://github.com/OWNER/reviveaero"                    # TODO: real repo URL
+HOMEPAGE = "https://github.com/Grunterina3/ReviveAero"                    # TODO: real repo URL
 
 ART = "CC-BY-SA-4.0"
 CODE = "GPL-3.0-or-later"

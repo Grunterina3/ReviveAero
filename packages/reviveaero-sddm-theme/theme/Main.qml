@@ -96,7 +96,7 @@ Rectangle {
         height: content.implicitHeight + 64 * root.u
         anchors.centerIn: parent
         anchors.verticalCenterOffset: 40 * root.u
-        radius: 18 * root.u
+        radius: 8 * root.u
 
         transform: Translate { id: shakeX }
         SequentialAnimation {
@@ -203,7 +203,7 @@ Rectangle {
         width: 300 * root.u
         height: sessionView.contentHeight + 16 * root.u
         anchors { horizontalCenter: panel.horizontalCenter; top: panel.bottom; topMargin: 8 * root.u }
-        radius: 12 * root.u
+        radius: 6 * root.u
         ListView {
             id: sessionView
             anchors { fill: parent; margins: 8 * root.u }

@@ -6,7 +6,7 @@ VERSION := $(shell dpkg-parsechangelog -S Version)
 
 override_dh_auto_build:
 	python3 brandimg.py _design build/branding
-	cp calamares/branding/reviveaero/branding.desc build/branding/
+	cp calamares/branding/reviveaero/branding.desc _design/textures/glass-streaks.png build/branding/
 	sed -i 's/@VERSION@/$(VERSION)/g' build/branding/branding.desc
 
 override_dh_auto_clean:
