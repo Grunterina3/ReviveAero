@@ -43,7 +43,8 @@ cd live-build && lb config && lb build
 ```sh
 tools/gen-all.sh          # every theme, from design/tokens.json
 python3 tools/make-logo.py design/logo
-python3 tools/make-styleboard.py design/tokens.json design/logo/reviveaero-emblem.svg design/styleboard/styleboard.svg
+tools/wallpapers/render.sh hills 1600 1000 /tmp/hills.png
+python3 tools/make-styleboard.py design/tokens.json design/logo/reviveaero-emblem.svg design/styleboard/styleboard.svg /tmp/hills.png
 ```
 
 ## License

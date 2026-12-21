@@ -36,6 +36,12 @@ def theme(rel):
 
 
 def scene_png():
+    wp = pathlib.Path("/tmp/reviveaero-preview-wallpaper.png")
+    subprocess.run([str(REPO / "tools/wallpapers/render.sh"), "hills", str(W), str(H), str(wp)], check=True)
+    return wp.read_bytes()
+
+
+def vector_scene_png():
     sb = (REPO / "design/styleboard/styleboard.svg").read_text()
     head = sb[:sb.index("</defs>") + len("</defs>")]
     start = sb.index('<g id="scene">')
@@ -187,7 +193,7 @@ text(tt.x() + 14, tt.y() + 4, "Firefox", size=10, weight=QFont.DemiBold, h=20)
 text(tt.x() + 14, tt.y() + 22, "Web browser · 2 windows", size=8.5, color="#C4F3FF", h=18)
 
 label = "reduced effects (no blur, opaque set)" if REDUCED else "full effects (blur + contrast)"
-text(W - 520, 20, f"Preview rendered from theme files with QtSvg — {label}", size=8.5, color="#0B3657", shadow=None, w=500, align=Qt.AlignRight | Qt.AlignVCenter)
+text(W - 520, 20, f"Preview rendered from theme files with QtSvg — {label}", size=8.5, color="#FFFFFF", shadow="#0B3657", w=500, align=Qt.AlignRight | Qt.AlignVCenter)
 p.end()
 img.save(str(OUT))
 print("wrote", OUT)

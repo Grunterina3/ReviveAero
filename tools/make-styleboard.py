@@ -74,6 +74,7 @@ defs = f"""
 </defs>"""
 
 # ---------------- background scene (reused under the blurred glass) --------
+WALLPAPER = pathlib.Path(sys.argv[4]) if len(sys.argv) > 4 else None
 bubbles = [(160, 830, 46), (600, 600, 22), (430, 790, 30), (1480, 90, 40), (1380, 190, 18),
            (620, 880, 28), (610, 330, 14), (1220, 870, 24)]
 scene = f"""
@@ -91,6 +92,10 @@ scene = f"""
 </g>"""
 
 # ---------------- title block ----------------------------------------------
+if WALLPAPER:
+    wp_uri = "data:image/jpeg;base64," + base64.b64encode(WALLPAPER.read_bytes()).decode()
+    scene = f'<g id="scene"><image href="{wp_uri}" x="0" y="0" width="{W}" height="{H}" preserveAspectRatio="xMidYMid slice"/></g>'
+
 title = f"""
 <image href="{EMB_BIG}" x="70" y="70" width="150" height="150"/>
 <text x="240" y="150" {FONT} font-size="76" font-weight="300" fill="#FFFFFF" filter="url(#b3)" opacity="0.8">Revive<tspan font-weight="600">Aero</tspan></text>

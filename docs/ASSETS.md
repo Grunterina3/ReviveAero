@@ -16,4 +16,6 @@ Microsoft, Apple or other proprietary artwork, logos, sounds or fonts.
 | Global theme layout + defaults | Hand-written | `packages/reviveaero-plasma-theme/look-and-feel/` | GPL-3.0-or-later |
 | Previews in `docs/previews/` (not shipped except the look-and-feel thumbnails) | Rendered from the theme files | `tools/preview/` | CC-BY-SA-4.0 |
 
-Later phases append rows for wallpapers, icons, cursors and sounds.
+| Wallpaper "Morning Hills" (sky, cumulus, sun and lens flare, grass hills, soap bubbles, bokeh) | Fully procedural render in C: noise-based clouds and grass, drawn blades, simulated bloom, refraction and thin-film colour. No photographs. | `tools/wallpapers/hills.c` | GPL-3.0-or-later (code), CC-BY-SA-4.0 (images) |
+
+Later phases append rows for more wallpapers, icons, cursors and sounds.
