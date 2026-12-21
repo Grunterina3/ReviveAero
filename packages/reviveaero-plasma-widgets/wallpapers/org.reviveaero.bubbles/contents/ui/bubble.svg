@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+  <!-- Soap bubble sprite: clear centre, iridescent rim, window highlights. CC-BY-SA-4.0 -->
+  <defs>
+    <radialGradient id="body" cx="0.5" cy="0.5" r="0.5">
+      <stop offset="0" stop-color="#E8FCFF" stop-opacity="0.04"/>
+      <stop offset="0.72" stop-color="#C4F3FF" stop-opacity="0.10"/>
+      <stop offset="0.92" stop-color="#FFFFFF" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.85"/>
+    </radialGradient>
+    <linearGradient id="iris" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#FF9AD5" stop-opacity="0.55"/>
+      <stop offset="0.35" stop-color="#FFF08A" stop-opacity="0.45"/>
+      <stop offset="0.65" stop-color="#8FFFD2" stop-opacity="0.45"/>
+      <stop offset="1" stop-color="#8AB8FF" stop-opacity="0.55"/>
+    </linearGradient>
+    <linearGradient id="win" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#FFFFFF" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#FFFFFF" stop-opacity="0.2"/>
+    </linearGradient>
+  </defs>
+  <circle cx="64" cy="64" r="62" fill="url(#body)"/>
+  <circle cx="64" cy="64" r="57" fill="none" stroke="url(#iris)" stroke-width="5"/>
+  <circle cx="64" cy="64" r="62" fill="none" stroke="#FFFFFF" stroke-opacity="0.8" stroke-width="1.5"/>
+  <ellipse cx="42" cy="36" rx="20" ry="11" transform="rotate(-38 42 36)" fill="url(#win)"/>
+  <path d="M96 100 A44 44 0 0 0 108 76" fill="none" stroke="#FFFFFF" stroke-opacity="0.6" stroke-width="4" stroke-linecap="round"/>
+</svg>

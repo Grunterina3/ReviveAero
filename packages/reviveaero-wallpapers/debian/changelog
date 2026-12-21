@@ -1,3 +1,10 @@
+reviveaero-wallpapers (0.4.0) trixie; urgency=medium
+
+  * Phase 4: boot splash, GRUB and login themes, glass widgets, welcome
+    app and effects switch.
+
+ -- ReviveAero Maintainers <maintainers@reviveaero.invalid>  Mon, 21 Dec 2026 03:33:47 +0000
+
 reviveaero-wallpapers (0.3.0) trixie; urgency=medium
 
   * Phase 3: icons, cursors, wallpapers and sounds.

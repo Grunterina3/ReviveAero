@@ -12,7 +12,8 @@ Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}, plasma-workspace (>= 4:6.3), reviveaero-branding
 Recommends: reviveaero-window-decoration, reviveaero-kvantum-theme, reviveaero-icon-theme,
-    reviveaero-cursor-theme, reviveaero-wallpapers, reviveaero-sound-theme, fonts-open-sans
+    reviveaero-cursor-theme, reviveaero-wallpapers, reviveaero-sound-theme,
+    reviveaero-plasma-widgets, fonts-open-sans
 Description: ReviveAero glass Plasma theme, colors and global theme
  Translucent blurred Plasma panels with a glossy taskbar and orb launcher,
  the ReviveAero color scheme and a Plasma global theme (look-and-feel)

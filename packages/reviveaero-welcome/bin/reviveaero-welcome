@@ -1,0 +1,177 @@
+#!/usr/bin/python3
+"""ReviveAero welcome app: pick a wallpaper, choose glass or reduced effects,
+turn the login chime on or off, and take a short tour. GPL-3.0-or-later.
+
+usage: reviveaero-welcome [--autostart] [--page welcome|wallpaper|effects|tour|done]
+"""
+import argparse, glob, json, os, pathlib, shutil, subprocess, sys
+
+from PySide6.QtCore import QObject, Property, Signal, Slot, QUrl
+from PySide6.QtGui import QGuiApplication, QIcon
+from PySide6.QtQml import QQmlApplicationEngine
+from PySide6.QtQuick import QQuickWindow  # noqa: F401
+
+QML_DIR = pathlib.Path(os.environ.get("REVIVEAERO_WELCOME_QML", "/usr/share/reviveaero-welcome/qml"))
+WALLPAPERS = pathlib.Path(os.environ.get("REVIVEAERO_WALLPAPERS", "/usr/share/wallpapers"))
+ICONS = pathlib.Path(os.environ.get("REVIVEAERO_ICONS", "/usr/share/icons/ReviveAero/scalable"))
+CFG = pathlib.Path(os.environ.get("XDG_CONFIG_HOME", pathlib.Path.home() / ".config")) / "reviveaero"
+PAGES = ["welcome", "wallpaper", "effects", "tour", "done"]
+APPS = {  # tour entries: command, icon
+    "files": (["dolphin"], "apps/system-file-manager.svg"),
+    "discover": (["plasma-discover"], "apps/system-software-install.svg"),
+    "settings": (["systemsettings"], "apps/preferences-system.svg"),
+    "browser": (["firefox-esr"], "apps/internet-web-browser.svg"),
+}
+
+
+def read(name, default=""):
+    try:
+        return (CFG / name).read_text().strip()
+    except OSError:
+        return default
+
+
+def write(name, value):
+    CFG.mkdir(parents=True, exist_ok=True)
+    (CFG / name).write_text(value + "\n")
+
+
+class Backend(QObject):
+    changed = Signal()
+
+    def __init__(self, start_page):
+        super().__init__()
+        self._start = start_page
+
+    @Property(int, constant=True)
+    def startPage(self):
+        return PAGES.index(self._start) if self._start in PAGES else 0
+
+    @Property("QVariantList", constant=True)
+    def wallpapers(self):
+        out = []
+        for d in sorted(glob.glob(str(WALLPAPERS / "ReviveAero-*"))):
+            d = pathlib.Path(d)
+            try:
+                name = json.loads((d / "metadata.json").read_text())["KPlugin"]["Name"].replace("ReviveAero ", "")
+            except (OSError, ValueError, KeyError):
+                name = d.name
+            out.append({"id": d.name, "name": name, "path": str(d),
+                        "thumb": "file://" + str(d / "contents/screenshot.jpg")})
+        return out
+
+    @Property(str, notify=changed)
+    def currentWallpaper(self):
+        return read("wallpaper", "ReviveAero-MorningHills")
+
+    @Slot(str, result=bool)
+    def applyWallpaper(self, wid):
+        path = WALLPAPERS / wid
+        if not path.is_dir():
+            return False
+        write("wallpaper", wid)
+        self.changed.emit()
+        if shutil.which("plasma-apply-wallpaperimage"):
+            subprocess.Popen(["plasma-apply-wallpaperimage", str(path)],
+                             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            return True
+        return False
+
+    @Property(str, notify=changed)
+    def effectsMode(self):
+        return read("effects", "auto")
+
+    @Slot(str)
+    def setEffectsMode(self, mode):
+        if mode not in ("auto", "on", "off"):
+            return
+        if shutil.which("reviveaero-effects"):
+            subprocess.run(["reviveaero-effects", mode], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        else:
+            write("effects", mode)
+        self.changed.emit()
+
+    @Property(str, constant=True)
+    def graphics(self):
+        if shutil.which("reviveaero-effects"):
+            out = subprocess.run(["reviveaero-effects", "status"], capture_output=True, text=True).stdout
+            for line in out.splitlines():
+                if line.startswith("graphics:"):
+                    return line.split(":", 1)[1].strip()
+        return "unknown"
+
+    @Property(bool, notify=changed)
+    def reducedNow(self):
+        return read("effects.applied", "full") == "reduced"
+
+    @Property(bool, notify=changed)
+    def chime(self):
+        return read("chime", "on") != "off"
+
+    @Slot(bool)
+    def setChime(self, on):
+        write("chime", "on" if on else "off")
+        self.changed.emit()
+        if on and os.path.exists("/usr/libexec/reviveaero/login-chime"):
+            subprocess.Popen(["/usr/libexec/reviveaero/login-chime"])
+
+    @Property(bool, notify=changed)
+    def showAtLogin(self):
+        return read("welcome-autostart", "on") != "off"
+
+    @Slot(bool)
+    def setShowAtLogin(self, on):
+        write("welcome-autostart", "on" if on else "off")
+        self.changed.emit()
+
+    @Slot(str, result=str)
+    def appIcon(self, key):
+        icon = ICONS / APPS[key][1]
+        return "file://" + str(icon) if icon.exists() else ""
+
+    @Slot(str)
+    def openApp(self, key):
+        cmd = APPS.get(key, (None,))[0]
+        if cmd and shutil.which(cmd[0]):
+            subprocess.Popen(cmd, start_new_session=True)
+
+    @Property(str, constant=True)
+    def backgroundImage(self):
+        for size in ("1920x1080", "1920x1200"):
+            p = WALLPAPERS / "ReviveAero-MorningHills/contents/images" / f"{size}.jpg"
+            if p.exists():
+                return "file://" + str(p)
+        return ""
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--autostart", action="store_true")
+    ap.add_argument("--page", default="welcome", choices=PAGES)
+    ap.add_argument("--screenshot", help=argparse.SUPPRESS)       # used by the preview tooling
+    a = ap.parse_args()
+    if a.autostart and read("welcome-autostart", "on") == "off":
+        return 0
+    app = QGuiApplication(sys.argv[:1])
+    app.setApplicationName("reviveaero-welcome")
+    app.setApplicationDisplayName("Welcome to ReviveAero")
+    app.setDesktopFileName("org.reviveaero.welcome")
+    app.setWindowIcon(QIcon.fromTheme("reviveaero"))
+    backend = Backend(a.page)
+    engine = QQmlApplicationEngine()
+    engine.rootContext().setContextProperty("backend", backend)
+    engine.load(QUrl.fromLocalFile(str(QML_DIR / "Main.qml")))
+    if not engine.rootObjects():
+        return 1
+    if a.screenshot:
+        from PySide6.QtCore import QTimer
+        from PySide6 import QtQuick  # noqa: F401  (makes the root a QQuickWindow)
+        win = engine.rootObjects()[0]
+        QTimer.singleShot(1600, lambda: (win.grabWindow().save(a.screenshot), app.quit()))
+    ret = app.exec()
+    del engine          # tear down QML before the backend it binds to
+    return ret
+
+
+if __name__ == "__main__":
+    sys.exit(main())

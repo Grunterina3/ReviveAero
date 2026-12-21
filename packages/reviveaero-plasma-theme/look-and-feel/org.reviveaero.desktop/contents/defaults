@@ -57,3 +57,9 @@ LayoutName=org.kde.breeze.desktop
 
 [Wallpaper]
 Image=ReviveAero-MorningHills
+
+[kscreenlockerrc][Greeter]
+WallpaperPlugin=org.reviveaero.bubbles
+
+[kscreenlockerrc][Greeter][Wallpaper][org.reviveaero.bubbles][General]
+Animate=true

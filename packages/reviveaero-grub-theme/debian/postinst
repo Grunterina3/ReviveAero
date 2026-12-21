@@ -1,0 +1,12 @@
+#!/bin/sh
+set -e
+if [ "$1" = configure ] && [ -d /boot/grub ]; then
+    rm -rf /boot/grub/themes/reviveaero
+    mkdir -p /boot/grub/themes
+    cp -r /usr/share/grub/themes/reviveaero /boot/grub/themes/
+    if [ -e /boot/grub/grub.cfg ] && command -v update-grub >/dev/null 2>&1; then
+        update-grub || true
+    fi
+fi
+#DEBHELPER#
+exit 0

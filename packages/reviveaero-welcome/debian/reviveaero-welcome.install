@@ -1,0 +1,4 @@
+bin/reviveaero-welcome                          usr/bin/
+build/qml                                       usr/share/reviveaero-welcome/
+data/org.reviveaero.welcome.desktop             usr/share/applications/
+data/org.reviveaero.welcome-autostart.desktop   etc/xdg/autostart/

@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "ReviveAero contributors"
+      }
+    ],
+    "Category": "Environment and Weather",
+    "Description": "Current weather and a four-day forecast (Open-Meteo)",
+    "Icon": "weather-few-clouds",
+    "Id": "org.reviveaero.glassweather",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glass Weather",
+    "Version": "0.4.0",
+    "Website": "https://github.com/OWNER/reviveaero"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

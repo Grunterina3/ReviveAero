@@ -1,3 +1,11 @@
 #!/usr/bin/make -f
 %:
 	dh $@
+
+override_dh_auto_build:
+	rm -rf build && mkdir -p build/qml
+	cp qml/*.qml _design/qml/*.qml build/qml/
+	rsvg-convert -w 256 _design/logo/reviveaero-emblem.svg -o build/qml/emblem.png
+
+override_dh_auto_clean:
+	rm -rf build

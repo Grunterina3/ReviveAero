@@ -8,6 +8,13 @@ piece packaged as its own removable `.deb`.
 
 *Phase 2 preview rendered from the theme files (QtSvg + real Kvantum), not yet a Plasma screenshot.*
 
+| Boot | Login | Lock screen |
+|---|---|---|
+| ![GRUB](docs/previews/grub.jpg) | ![SDDM](docs/previews/sddm-login.jpg) | ![Lock screen](docs/previews/lockscreen.jpg) |
+
+To switch between full glass and reduced effects: `reviveaero-effects on|off|auto`, or the
+welcome app's Effects page.
+
 ## Status
 
 | Phase | | |
@@ -15,8 +22,8 @@ piece packaged as its own removable `.deb`.
 | 1 | Plan and repo structure | ✅ done |
 | 2 | Plasma, window and app themes | ✅ done |
 | 3 | Icons, cursors, wallpapers, sounds | ✅ done |
-| 4 | Boot, login and widgets | next |
-| 5 | live-build config and ISO | |
+| 4 | Boot, login and widgets | ✅ done |
+| 5 | live-build config and ISO | next |
 | 6 | QEMU boot tests and fixes | |
 
 See [docs/PLAN.md](docs/PLAN.md) for the full plan.

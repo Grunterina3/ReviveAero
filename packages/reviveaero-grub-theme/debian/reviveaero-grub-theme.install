@@ -1,0 +1,2 @@
+build/reviveaero              usr/share/grub/themes/
+etc/reviveaero-theme.cfg      etc/default/grub.d/

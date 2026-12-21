@@ -1,0 +1,6 @@
+bin/reviveaero-effects        usr/bin/
+libexec/login-chime           usr/libexec/reviveaero/
+autostart/*.desktop           etc/xdg/autostart/
+konsole/*                     usr/share/konsole/
+build/reviveaero-theme.xpi    usr/share/reviveaero/firefox/
+firefox/README.firefox        usr/share/reviveaero/firefox/

@@ -1,0 +1,84 @@
+#!/bin/sh
+# reviveaero-effects: switch ReviveAero between full glass and reduced effects.
+#
+#   reviveaero-effects on       full glass: blur, translucency, animations
+#   reviveaero-effects off      reduced: no blur, opaque Lite themes, instant animations
+#   reviveaero-effects auto     reduced only when the GPU is software-rendered (default)
+#   reviveaero-effects status   show the saved mode and what is applied
+#
+# Only ReviveAero's own settings are switched: if you picked another Kvantum
+# theme or window decoration, those are left alone.
+# GPL-3.0-or-later.
+set -u
+CFG=${XDG_CONFIG_HOME:-$HOME/.config}
+STATE="$CFG/reviveaero/effects"
+mkdir -p "$CFG/reviveaero"
+
+kw() { kwriteconfig6 "$@" 2>/dev/null || true; }
+kr() { kreadconfig6 "$@" 2>/dev/null || true; }
+
+software_rendered() {
+    # 1) ask KWin which OpenGL renderer it uses (most reliable, needs a session)
+    info=$(dbus-send --session --print-reply --dest=org.kde.KWin /KWin org.kde.KWin.supportInformation 2>/dev/null)
+    if [ -n "$info" ]; then
+        echo "$info" | grep -iE "OpenGL renderer string" | grep -qiE "llvmpipe|softpipe|swrast|software" && return 0
+        echo "$info" | grep -qiE "Compositing is not possible|Compositing Type: (none|XRender|QPainter)" && return 0
+        return 1
+    fi
+    # 2) otherwise look at the kernel graphics drivers
+    for d in /sys/class/drm/card*/device/driver; do
+        [ -e "$d" ] || continue
+        case "$(basename "$(readlink -f "$d")")" in
+            i915|xe|amdgpu|radeon|nouveau|nvidia*|virtio-gpu|virtio_gpu) return 1 ;;
+        esac
+    done
+    return 0
+}
+
+apply() {   # $1 = full | reduced
+    if [ "$1" = reduced ]; then blur=false; factor=0; kv=ReviveAeroLite; deco=ReviveAeroLite; anim=false
+    else blur=true; factor=0.85; kv=ReviveAero; deco=ReviveAero; anim=true; fi
+
+    kw --file kwinrc --group Plugins --key blurEnabled "$blur"
+    kw --file kwinrc --group Plugins --key contrastEnabled "$blur"
+    kw --file kdeglobals --group KDE --key AnimationDurationFactor "$factor"
+
+    cur=$(kr --file kwinrc --group org.kde.kdecoration2 --key theme)
+    case "$cur" in __aurorae__svg__ReviveAero|__aurorae__svg__ReviveAeroLite|"")
+        kw --file kwinrc --group org.kde.kdecoration2 --key library org.kde.kwin.aurorae
+        kw --file kwinrc --group org.kde.kdecoration2 --key theme "__aurorae__svg__$deco" ;;
+    esac
+
+    KV="$CFG/Kvantum/kvantum.kvconfig"
+    curkv=$(sed -n 's/^theme=//p' "$KV" 2>/dev/null)
+    case "$curkv" in ReviveAero|ReviveAeroLite|"")
+        mkdir -p "$CFG/Kvantum"; printf '[General]\ntheme=%s\n' "$kv" > "$KV" ;;
+    esac
+
+    kw --file kscreenlockerrc --group Greeter --group Wallpaper --group org.reviveaero.bubbles --group General --key Animate "$anim"
+
+    # tell the running session
+    dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+    dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:0 int32:0 2>/dev/null || true
+    dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:2 int32:0 2>/dev/null || true
+    echo "$1" > "$CFG/reviveaero/effects.applied"
+}
+
+mode=$(cat "$STATE" 2>/dev/null || echo auto)
+case "${1:-status}" in
+    on|full)      echo on > "$STATE"; apply full; echo "ReviveAero: full glass effects on." ;;
+    off|reduced)  echo off > "$STATE"; apply reduced; echo "ReviveAero: reduced effects on (new Qt apps use the Lite theme)." ;;
+    auto)
+        echo auto > "$STATE"
+        if software_rendered; then apply reduced; echo "ReviveAero: automatic — software rendering detected, reduced effects."
+        else apply full; echo "ReviveAero: automatic — hardware graphics detected, full glass."; fi ;;
+    --login)      # run at login: only acts in auto mode
+        [ "$mode" = auto ] || exit 0
+        if software_rendered; then want=reduced; else want=full; fi
+        [ "$(cat "$CFG/reviveaero/effects.applied" 2>/dev/null)" = "$want" ] || apply "$want" ;;
+    status)
+        echo "mode: $mode"
+        echo "applied: $(cat "$CFG/reviveaero/effects.applied" 2>/dev/null || echo none)"
+        if software_rendered; then echo "graphics: software rendered"; else echo "graphics: hardware accelerated"; fi ;;
+    *) sed -n '3,12p' "$0"; exit 2 ;;
+esac

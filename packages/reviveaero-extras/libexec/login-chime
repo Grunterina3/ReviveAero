@@ -1,0 +1,12 @@
+#!/bin/sh
+# Play the ReviveAero login chime once per session, unless turned off in the
+# welcome app (~/.config/reviveaero/chime contains "off"). GPL-3.0-or-later.
+CFG=${XDG_CONFIG_HOME:-$HOME/.config}
+[ "$(cat "$CFG/reviveaero/chime" 2>/dev/null)" = off ] && exit 0
+SND=/usr/share/sounds/ReviveAero/stereo/desktop-login.oga
+[ -r "$SND" ] || exit 0
+sleep 1
+for p in pw-play paplay; do
+    command -v "$p" >/dev/null 2>&1 && exec "$p" "$SND"
+done
+command -v canberra-gtk-play >/dev/null 2>&1 && exec canberra-gtk-play -i desktop-login

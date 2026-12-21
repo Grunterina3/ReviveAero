@@ -2,7 +2,7 @@ Source: reviveaero-grub-theme
 Section: admin
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), python3, python3-pil, gcc, librsvg2-bin, grub-common, fonts-open-sans
 Standards-Version: 4.7.2
 Homepage: https://github.com/OWNER/reviveaero
 Rules-Requires-Root: no
@@ -12,4 +12,9 @@ Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}, grub-common
 Description: glowing-orb boot menu theme for GRUB
- Boot menu theme with the glowing ReviveAero orb.
+ Boot menu theme with the glowing ReviveAero orb over a deep-water
+ background, glass menu entries with per-system icons, and an aqua
+ countdown bar. Works with both BIOS and UEFI GRUB.
+ .
+ The theme is copied to /boot/grub/themes so GRUB can read it even when
+ /usr is on another partition.

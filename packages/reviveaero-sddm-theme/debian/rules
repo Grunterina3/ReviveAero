@@ -1,3 +1,15 @@
 #!/usr/bin/make -f
+# Shared glass components come from design/qml; the emblem is rendered here.
 %:
 	dh $@
+
+override_dh_auto_build:
+	rm -rf build && mkdir -p build
+	cp -r theme build/reviveaero
+	mkdir -p build/reviveaero/components
+	cp _design/qml/*.qml build/reviveaero/components/
+	rsvg-convert -w 256 _design/logo/reviveaero-emblem.svg -o build/reviveaero/icons/emblem.png
+	cp build/reviveaero/icons/emblem.png build/reviveaero/components/emblem.png
+
+override_dh_auto_clean:
+	rm -rf build

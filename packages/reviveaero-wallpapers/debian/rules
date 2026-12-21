@@ -4,7 +4,7 @@
 	dh $@
 
 override_dh_auto_build:
-	python3 wallpapers.py src build/wallpapers
+	python3 wallpapers.py _design/scenes build/wallpapers
 
 override_dh_auto_clean:
 	rm -rf build

@@ -1,8 +1,8 @@
 Source: reviveaero-extras
-Section: misc
+Section: x11
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), python3, python3-pil
 Standards-Version: 4.7.2
 Homepage: https://github.com/OWNER/reviveaero
 Rules-Requires-Root: no
@@ -10,8 +10,14 @@ Rules-Requires-Root: no
 Package: reviveaero-extras
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}
-Recommends: konsole
-Description: ReviveAero extras: Konsole scheme, Firefox theme, effects toggle
- Konsole color scheme, Firefox theme, smooth fade defaults and the
- reviveaero-effects command that switches reduced effects on and off.
+Depends: ${misc:Depends}, libkf6config-bin, dbus-bin
+Recommends: pipewire-bin | pulseaudio-utils, reviveaero-sound-theme
+Suggests: konsole, firefox-esr
+Description: effects switch, login chime, Konsole and Firefox themes
+ Small pieces that complete the ReviveAero desktop:
+  - reviveaero-effects: switch between full glass and reduced effects
+    (no blur, solid Lite themes, instant animations), or let it pick
+    automatically from the graphics hardware at each login
+  - the login chime, which can be turned off in the welcome app
+  - a ReviveAero color scheme and profile for Konsole
+  - a matching static theme for Firefox (unsigned; see README.firefox)

@@ -1,0 +1,7 @@
+[Desktop Entry]
+Type=Application
+Name=ReviveAero login chime
+Exec=/usr/libexec/reviveaero/login-chime
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2

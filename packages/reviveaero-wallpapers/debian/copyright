@@ -6,7 +6,7 @@ Files: *
 Copyright: 2026 ReviveAero contributors
 License: CC-BY-SA-4.0
 
-Files: debian/* src/* wallpapers.py
+Files: debian/* wallpapers.py
 Copyright: 2026 ReviveAero contributors
 License: GPL-3.0-or-later
 

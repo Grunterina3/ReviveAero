@@ -1,3 +1,9 @@
 #!/usr/bin/make -f
 %:
 	dh $@
+
+override_dh_auto_build:
+	python3 plymouththeme.py _design build
+
+override_dh_auto_clean:
+	rm -rf build

@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=ReviveAero effects (automatic)
+Comment=Chooses full or reduced effects for this computer's graphics
+Exec=reviveaero-effects --login
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=1

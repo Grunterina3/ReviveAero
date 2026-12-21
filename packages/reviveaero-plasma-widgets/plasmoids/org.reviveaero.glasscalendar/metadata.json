@@ -1,0 +1,19 @@
+{
+  "KPackageStructure": "Plasma/Applet",
+  "KPlugin": {
+    "Authors": [
+      {
+        "Name": "ReviveAero contributors"
+      }
+    ],
+    "Category": "Date and Time",
+    "Description": "A month calendar on frosted glass",
+    "Icon": "view-calendar",
+    "Id": "org.reviveaero.glasscalendar",
+    "License": "GPL-3.0-or-later",
+    "Name": "Glass Calendar",
+    "Version": "0.4.0",
+    "Website": "https://github.com/OWNER/reviveaero"
+  },
+  "X-Plasma-API-Minimum-Version": "6.0"
+}

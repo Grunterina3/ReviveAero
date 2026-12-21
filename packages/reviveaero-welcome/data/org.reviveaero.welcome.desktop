@@ -1,0 +1,9 @@
+[Desktop Entry]
+Type=Application
+Name=Welcome to ReviveAero
+GenericName=Welcome and settings
+Comment=Pick a wallpaper, choose glass or reduced effects, and take a quick tour
+Exec=reviveaero-welcome
+Icon=reviveaero
+Categories=Settings;DesktopSettings;Qt;
+Keywords=welcome;effects;glass;blur;wallpaper;tour;reviveaero;

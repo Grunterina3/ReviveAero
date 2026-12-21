@@ -1,8 +1,8 @@
 Source: reviveaero-sddm-theme
-Section: kde
+Section: x11
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
 Standards-Version: 4.7.2
 Homepage: https://github.com/OWNER/reviveaero
 Rules-Requires-Root: no
@@ -10,6 +10,12 @@ Rules-Requires-Root: no
 Package: reviveaero-sddm-theme
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}, sddm (>= 0.21), qml6-module-qtquick-controls, qml6-module-qtmultimedia
-Description: ReviveAero SDDM login theme
- Glass login panel over a sky-and-water background, with startup chime.
+Depends: ${misc:Depends}, sddm, qml6-module-qtquick, qml6-module-qtqml-models,
+ qml6-module-qtquick-effects, qt6-svg-plugins, fonts-open-sans,
+ reviveaero-wallpapers (>= ${binary:Version})
+Recommends: qml6-module-qtmultimedia, reviveaero-sound-theme
+Description: glass login screen for SDDM
+ Login screen with a frosted glass panel over the Ocean Horizon wallpaper:
+ user picture orb, glossy password field, session picker, power buttons
+ and an optional login chime. Falls back to a solid panel when blur is
+ turned off in theme.conf.

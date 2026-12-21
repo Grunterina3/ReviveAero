@@ -1,0 +1,2 @@
+build/reviveaero              usr/share/plymouth/themes/
+etc/reviveaero-splash.cfg     etc/default/grub.d/

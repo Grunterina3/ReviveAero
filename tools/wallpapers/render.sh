@@ -3,7 +3,7 @@
 #   tools/wallpapers/render.sh hills 1920 1200 out.png [seed]
 set -eu
 NAME=$1; W=$2; H=$3; OUT=$4; SEED=${5:-7}
-SRC=$(cd "$(dirname "$0")/../../packages/reviveaero-wallpapers/src" && pwd)
+SRC=$(cd "$(dirname "$0")/../../design/scenes" && pwd)
 BIN=${TMPDIR:-/tmp}/reviveaero-wp-$NAME
 cc -O3 -ffast-math -o "$BIN" "$SRC/$NAME.c" -lm
 "$BIN" "$W" "$H" "$SEED" "$BIN.ppm"

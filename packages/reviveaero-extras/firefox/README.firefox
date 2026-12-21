@@ -1,0 +1,12 @@
+ReviveAero theme for Firefox
+============================
+
+By default Firefox on ReviveAero follows the system GTK theme, which already
+gives it ReviveAero's glossy aqua tab bar and toolbars ("System theme — auto"
+in about:addons > Themes).
+
+reviveaero-theme.xpi is a matching static Firefox theme. Firefox only
+installs signed add-ons, so this file needs Mozilla's (free, automatic)
+signing for static themes before it can be installed with a click. Until
+the project publishes a signed copy, you can load it temporarily from
+about:debugging > This Firefox > Load Temporary Add-on.

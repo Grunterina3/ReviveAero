@@ -10,7 +10,14 @@ Rules-Requires-Root: no
 Package: reviveaero-plasma-widgets
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}, plasma-workspace (>= 4:6.3)
-Description: ReviveAero glass desktop widgets
- Glass clock, weather, calendar and system monitor widgets, plus the
- animated bubbles wallpaper plugin used on the lock screen.
+Depends: ${misc:Depends}, plasma-workspace, qml6-module-qtquick,
+ qml6-module-qtquick-layouts, qml6-module-qtquick-controls,
+ qml6-module-org-kde-kirigami, qml6-module-org-kde-ksysguard,
+ qt6-svg-plugins, reviveaero-wallpapers (>= ${binary:Version})
+Description: glass desktop widgets and bubble lock screen
+ Four glass desktop widgets in the ReviveAero style: an analog orb clock,
+ a calendar, a weather gadget (forecasts from Open-Meteo, no account
+ needed) and a CPU/memory/disk monitor with glossy gauges.
+ .
+ Also includes "Bubbles", an animated wallpaper plugin used as the lock
+ screen background; its animation stops when reduced effects are on.

@@ -1,3 +1,10 @@
 #!/usr/bin/make -f
 %:
 	dh $@
+
+override_dh_auto_build:
+	mkdir -p build
+	python3 firefox/build-theme.py build/reviveaero-theme.xpi
+
+override_dh_auto_clean:
+	rm -rf build

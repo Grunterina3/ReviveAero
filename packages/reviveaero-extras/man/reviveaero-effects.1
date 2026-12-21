@@ -1,0 +1,32 @@
+.TH REVIVEAERO-EFFECTS 1 "2026" "ReviveAero" "User Commands"
+.SH NAME
+reviveaero-effects \- switch ReviveAero between full glass and reduced effects
+.SH SYNOPSIS
+.B reviveaero-effects
+.RB [ on | off | auto | status ]
+.SH DESCRIPTION
+ReviveAero uses blurred glass and animations that look best with a graphics
+card. Reduced effects keep the same look with solid glass themes, no blur,
+instant animations and a still lock screen.
+.PP
+Only ReviveAero's own Kvantum theme and window decoration are switched; a
+different theme chosen by the user is left alone.
+.SH COMMANDS
+.TP
+.B on
+Full glass: blur and translucency, normal animations.
+.TP
+.B off
+Reduced effects.
+.TP
+.B auto
+Reduced effects when the desktop is software-rendered (for example in a
+virtual machine), full glass otherwise. This is the default and is checked
+again at every login.
+.TP
+.B status
+Show the saved mode, what is applied and the detected graphics.
+.SH FILES
+.I ~/.config/reviveaero/effects
+.SH SEE ALSO
+.BR reviveaero-welcome (1)

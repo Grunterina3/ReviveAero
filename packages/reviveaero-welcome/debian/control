@@ -1,8 +1,8 @@
 Source: reviveaero-welcome
-Section: utils
+Section: x11
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), librsvg2-bin
 Standards-Version: 4.7.2
 Homepage: https://github.com/OWNER/reviveaero
 Rules-Requires-Root: no
@@ -10,7 +10,14 @@ Rules-Requires-Root: no
 Package: reviveaero-welcome
 Architecture: all
 Multi-Arch: foreign
-Depends: ${misc:Depends}, python3, python3-pyside6.qtquick
-Description: ReviveAero welcome app
- First-run app to pick a wallpaper, toggle reduced effects and learn the
- basics.
+Depends: ${misc:Depends}, python3, python3-pyside6.qtcore, python3-pyside6.qtgui,
+ python3-pyside6.qtqml, python3-pyside6.qtquick, qml6-module-qtquick,
+ qml6-module-qtquick-window, qml6-module-qtquick-effects, fonts-open-sans,
+ reviveaero-extras (>= ${binary:Version}),
+ reviveaero-wallpapers (>= ${binary:Version})
+Recommends: plasma-workspace
+Description: first-login welcome app for ReviveAero
+ A short glass-styled tour shown at first login: choose one of the
+ ReviveAero wallpapers, pick full glass or reduced effects (or let it
+ decide from your graphics hardware), turn the login chime on or off,
+ and see where the main apps are. It can be reopened from the menu.

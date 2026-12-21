@@ -1,3 +1,10 @@
 #!/usr/bin/make -f
+# The background, glass pieces, icons and fonts are generated at build time.
 %:
 	dh $@
+
+override_dh_auto_build:
+	python3 grubtheme.py _design build
+
+override_dh_auto_clean:
+	rm -rf build

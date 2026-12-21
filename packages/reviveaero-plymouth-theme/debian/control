@@ -2,7 +2,7 @@ Source: reviveaero-plymouth-theme
 Section: misc
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), python3, python3-pil, python3-numpy, gcc, librsvg2-bin
 Standards-Version: 4.7.2
 Homepage: https://github.com/OWNER/reviveaero
 Rules-Requires-Root: no
@@ -11,5 +11,11 @@ Package: reviveaero-plymouth-theme
 Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}, plymouth, plymouth-label
-Description: ReviveAero Plymouth boot splash
- Boot splash with a glowing orb and a soft light sweep.
+Recommends: fonts-open-sans
+Description: glowing orb boot splash for Plymouth
+ Boot splash with the ReviveAero droplet orb, a soft pulsing halo and a
+ light band that sweeps across the glass, over a deep-water background.
+ Includes a matching glass prompt for disk-encryption passwords.
+ .
+ The theme becomes the default.plymouth alternative; the boot menu entry
+ needs the "splash" option, which this package adds via /etc/default/grub.d.
