@@ -1,17 +1,13 @@
 /*
- * ReviveAero "Morning Hills" wallpaper renderer.
- *
- * A fully procedural, photo-styled scene in the glossy 2000s stock-photo
- * manner: volumetric cumulus clouds, a sun with bloom and lens flare,
- * layered rolling hills with textured grass and individual blades along the
- * ridges, iridescent soap bubbles that refract the scene, bokeh, vignette
- * and film grain. No photographs or third-party images are used.
- *
- *   cc -O3 -march=native -ffast-math -o hills hills.c -lm
- *   ./hills W H SEED out.ppm
+ * ReviveAero wallpaper toolkit: shared rendering code for the procedural,
+ * photo-styled wallpapers (noise, sky and clouds, blades, blur, bloom, sun
+ * and lens flare, soap bubbles, bokeh, photo finish, PPM output).
+ * Each wallpaper is one .c file that includes this header.
  *
  * License: GPL-3.0-or-later (code); rendered images CC-BY-SA-4.0.
  */
+#ifndef REVIVEAERO_WP_H
+#define REVIVEAERO_WP_H
 #include <math.h>
 #include <stdint.h>
 #include <stdio.h>
@@ -79,6 +75,10 @@ static float fbm(float x, float y, int oct) {
 /* --------------------------------------------------------------- scene -- */
 static float HORIZON, SUNX, SUNY;
 
+typedef struct { float x, y, rx, ry; } cluster;
+static const cluster *CLUSTERS;
+static int NCLUSTERS;
+
 static rgb sky_at(float x, float y) {
     float t = clampf(y / HORIZON, 0, 1.2f);
     rgb top = C(18, 92, 196), mid = C(64, 156, 232), hor = C(196, 234, 252);
@@ -92,11 +92,7 @@ static rgb sky_at(float x, float y) {
 /* Cumulus: a few cloud clusters (soft ellipses) whose edges are eroded by
  * billowy noise into cauliflower puffs, with flatter bottoms. A thin layer
  * of high cirrus wisps sits above. */
-static const struct { float x, y, rx, ry; } CLUSTERS[] = {
-    {0.12f, 0.22f, 0.15f, 0.120f}, {0.28f, 0.15f, 0.11f, 0.095f}, {0.05f, 0.40f, 0.10f, 0.070f},
-    {0.43f, 0.36f, 0.085f, 0.075f}, {0.58f, 0.49f, 0.06f, 0.045f}, {0.98f, 0.42f, 0.09f, 0.070f},
-    {0.30f, 0.50f, 0.07f, 0.040f}, {0.71f, 0.55f, 0.05f, 0.028f},
-};
+
 static float billow(float x, float y, int oct) {
     float s = 0, a = 0.5f, n = 0;
     for (int i = 0; i < oct; i++) { s += a * fabsf(noise(x, y)); n += a; x = x * 2.07f + 5.3f; y = y * 2.07f + 1.9f; a *= 0.52f; }
@@ -105,7 +101,7 @@ static float billow(float x, float y, int oct) {
 static float cloud_density(float x, float y) {
     float nx = x / W, ny = y / H;          /* ny relative to full height */
     float shape = 0;
-    for (size_t i = 0; i < sizeof CLUSTERS / sizeof CLUSTERS[0]; i++) {
+    for (int i = 0; i < NCLUSTERS; i++) {
         float dx = (nx - CLUSTERS[i].x) / CLUSTERS[i].rx, dy = (ny - CLUSTERS[i].y) / CLUSTERS[i].ry;
         if (dy > 0) dy *= 2.4f;                               /* flatter base */
         shape += expf(-(dx * dx + dy * dy) * 1.6f);
@@ -117,7 +113,7 @@ static float cloud_density(float x, float y) {
     /* high, thin cirrus wisps */
     float cir = fbm(nx * 2.2f + 9.0f, ny * 16.0f, 5) * smooth(0.30f, 0.05f, ny);
     d = fmaxf(d, (cir - 0.12f) * 0.9f * clampf(1 - shape * 1.5f, 0, 1));
-    return d * smooth(0.66f, 0.58f, ny);
+    return d * smooth(HORIZON / H, HORIZON / H - 0.08f, ny);
 }
 
 static void render_sky(void) {
@@ -151,71 +147,6 @@ static void render_sky(void) {
     }
 }
 
-/* hill ridge lines: y in pixels for layer L (0 far, 1 mid, 2 near) */
-static float ridge(int L, float x) {
-    float t = x / W, PI2 = 6.2831853f;
-    switch (L) {
-    case 0: return H * (0.600f + 0.025f * sinf(PI2 * t * 1.30f + 0.5f) + 0.012f * sinf(PI2 * t * 3.1f + 1.7f)
-                        + 0.006f * noise(t * 9, 0.5f));
-    case 1: return H * (0.655f + 0.048f * sinf(PI2 * t * 0.85f + 2.4f) + 0.016f * sinf(PI2 * t * 2.3f + 0.4f)
-                        + 0.005f * noise(t * 11, 3.5f));
-    default: return H * (0.765f + 0.085f * sinf(PI2 * t * 0.62f + 3.75f) + 0.018f * sinf(PI2 * t * 1.9f + 1.1f)
-                         + 0.004f * noise(t * 13, 7.5f));
-    }
-}
-
-static rgb grass_color(int L, float x, float y) {
-    float r = ridge(L, x);
-    float dy = y - r;
-    float slope = (ridge(L, x + 2) - ridge(L, x - 2)) / 4.0f;            /* >0: falls to the right */
-    float toward_sun = clampf((SUNX - x) / (W * 0.35f), -1, 1);
-    float facing = clampf(slope * toward_sun * 6.0f, -1, 1);
-    float depthscale = (L == 0 ? 0.05f : L == 1 ? 0.08f : 0.14f) * H;
-    float crest = expf(-dy / (depthscale * 0.45f));
-    float down = smooth(0, depthscale * 2.2f, dy);
-
-    rgb top = C(196, 238, 70), body = C(104, 182, 30), low = C(36, 112, 16);
-    rgb c = mixc(top, body, smooth(0, depthscale * 0.7f, dy));
-    c = mixc(c, low, down * 0.75f);
-    float light = 0.86f + 0.22f * facing + 0.20f * crest;
-
-    /* large mottling (cloud shadows, patches) */
-    float m = fbm(x / W * 5 + L * 10, y / H * 14, 5);
-    light *= 0.88f + 0.30f * m;
-    /* fine anisotropic blade texture; finer for farther layers */
-    float f = (L == 0 ? 2.6f : L == 1 ? 1.6f : 1.0f);
-    /* perspective: on the near hill, blades get bigger toward the viewer */
-    float near = L == 2 ? smooth(0, H * 0.28f, dy) : 0;
-    f *= 1.0f - 0.55f * near;
-    float b1 = noise(x * 0.85f * f, y * 0.11f * f + L * 33);
-    float b2 = noise(x * 1.9f * f + 5, y * 0.26f * f);
-    float b3 = noise(x * 3.7f * f + 9, y * 0.55f * f);
-    float blade = 0.5f * b1 + 0.3f * b2 + 0.2f * b3;
-    light *= 0.90f + (0.26f + 0.22f * near) * blade;
-    /* yellowing where the grass catches the sun */
-    c = mixc(c, C(226, 244, 110), clampf(blade * 0.35f + crest * 0.25f, 0, 0.45f));
-    c = scale(c, light);
-    /* aerial perspective */
-    float haze = L == 0 ? 0.50f : L == 1 ? 0.22f : 0.0f;
-    rgb hz = C(184, 222, 236);
-    return mixc(c, hz, haze * (1 - 0.4f * down));
-}
-
-static void render_hill(int L) {
-    {
-        for (int x = 0; x < W; x++) {
-            float r = ridge(L, x);
-            int y0 = (int)floorf(r);
-            if (y0 < 0) y0 = 0;
-            for (int y = y0; y < H; y++) {
-                rgb g = grass_color(L, x, y);
-                float cov = clampf(y + 1 - r, 0, 1);         /* anti-aliased ridge */
-                PX(x, y) = mixc(PX(x, y), g, cov);
-            }
-        }
-    }
-}
-
 /* ------------------------------------------------------ grass blades --- */
 static void blend_px(rgb *buf, float *alpha, int x, int y, rgb c, float a) {
     if (x < 0 || y < 0 || x >= W || y >= H || a <= 0) return;
@@ -240,20 +171,6 @@ static void blade(rgb *buf, float *alpha, float x0, float y0, float len, float l
                 float cov = clampf(rad + 0.5f - d, 0, 1);
                 if (cov > 0) blend_px(buf, alpha, xx, yy, c, cov * opacity * 0.65f);
             }
-    }
-}
-
-static void ridge_blades(int L, float density, float minlen, float maxlen, float width) {
-    int n = (int)(W * density);
-    for (int i = 0; i < n; i++) {
-        float x = frand() * W;
-        float r = ridge(L, x) + frand() * (maxlen * 0.6f);
-        rgb base = grass_color(L, x, r + 2);
-        float len = mixf(minlen, maxlen, frand() * frand());
-        float lean = (frand() - 0.45f) * 0.55f;
-        rgb tip = mixc(scale(base, 1.18f), C(236, 255, 150), 0.25f + 0.3f * frand());
-        if (L == 0) tip = mixc(tip, C(184, 222, 236), 0.4f);
-        blade(img, NULL, x, r, len, lean, width * (0.7f + 0.6f * frand()), scale(base, 0.92f), tip, 1.0f);
     }
 }
 
@@ -411,31 +328,6 @@ static void bokeh(float bx, float by, float R, rgb tint, float strength) {
         }
 }
 
-/* --------------------------------------------- foreground soft blades --- */
-static void foreground_grass(void) {
-    rgb *layer = calloc((size_t)W * H, sizeof(rgb));
-    float *alpha = calloc((size_t)W * H, sizeof(float));
-    int n = W / 6;
-    for (int i = 0; i < n; i++) {
-        /* only the bottom corners, leaving the centre (and taskbar area) calm */
-        float x = frand() < 0.5f ? frand() * W * 0.22f : W - frand() * W * 0.20f;
-        float len = H * (0.06f + 0.14f * frand() * frand());
-        rgb base = C(30 + 20 * frand(), 92 + 30 * frand(), 14);
-        rgb tip = mixc(C(150, 220, 60), C(226, 250, 140), frand());
-        blade(layer, alpha, x, H + 4, len, (frand() - 0.5f) * 0.7f, W * 0.0035f * (0.6f + frand()), base, tip, 1.0f);
-    }
-    /* depth of field: blur the layer and its alpha together */
-    rgb *a3 = malloc(sizeof(rgb) * (size_t)W * H);
-    for (size_t i = 0; i < (size_t)W * H; i++) { a3[i].r = a3[i].g = a3[i].b = alpha[i]; layer[i] = scale(layer[i], 1.0f); }
-    int r = W / 400 + 1;
-    box_blur(layer, W, H, r, 3); box_blur(a3, W, H, r, 3);
-    for (size_t i = 0; i < (size_t)W * H; i++) {
-        float a = clampf(a3[i].r, 0, 1);
-        if (a > 0.002f) img[i] = mixc(img[i], scale(layer[i], 1.0f / (a > 0.05f ? a : 0.05f) * (a > 0.05f ? 1 : a / 0.05f)), a * 0.9f);
-    }
-    free(layer); free(alpha); free(a3);
-}
-
 /* -------------------------------------------------------------- finish --- */
 static void finish(void) {
     for (int y = 0; y < H; y++)
@@ -476,42 +368,46 @@ static void write_ppm(const char *path) {
     free(row); fclose(f);
 }
 
-int main(int argc, char **argv) {
-    if (argc < 5) { fprintf(stderr, "usage: %s W H SEED out.ppm\n", argv[0]); return 2; }
+
+/* Soft disc / hexagon bokeh with adjustable edge softness (0..1). */
+static void bokeh_soft(float bx, float by, float R, rgb tint, float strength, float soft, int hex) {
+    int x0 = (int)(bx - R - 3), x1 = (int)(bx + R + 3), y0 = (int)(by - R - 3), y1 = (int)(by + R + 3);
+    for (int y = y0; y <= y1; y++)
+        for (int x = x0; x <= x1; x++) {
+            if (x < 0 || y < 0 || x >= W || y >= H) continue;
+            float dx = fabsf(x + 0.5f - bx), dy = fabsf(y + 0.5f - by);
+            float n = hex ? fmaxf(dx * 0.8660254f + dy * 0.5f, dy) / R : hypotf(dx, dy) / R;
+            float edge = smooth(1.0f, 1.0f - soft - 1.5f / R, n);
+            float a = edge * (0.6f + 0.4f * smooth(0.5f, 0.95f, n) * (1 - soft));
+            PX(x, y) = screen(PX(x, y), scale(tint, a * strength));
+        }
+}
+
+/* Underwater god rays from the surface: additive streaks fading with depth. */
+static void god_rays(float tilt, float strength, float depth) {
+    for (int y = 0; y < H; y++)
+        for (int x = 0; x < W; x++) {
+            float xs = (x + y * tilt) / W;
+            float r = powf(0.5f + 0.5f * noise(xs * 11.0f, 0.7f), 5) + 0.6f * powf(0.5f + 0.5f * noise(xs * 27.0f, 4.1f), 7);
+            float a = r * expf(-y / (H * depth)) * strength;
+            PX(x, y) = screen(PX(x, y), scale(C(210, 250, 255), a));
+        }
+}
+
+/* Water caustic net in [0,1]. */
+static float caustic(float u, float v) {
+    float a = noise(u + 0.3f * noise(v * 0.7f, u * 0.7f), v);
+    float b = noise(u * 1.37f + 7.1f, v * 1.37f - 3.3f + 0.3f * a);
+    return powf(clampf(1 - fabsf(a + b) * 1.4f, 0, 1), 5);
+}
+
+/* Standard entry: parse "W H SEED out.ppm", allocate, seed noise. */
+static uint32_t wp_begin(int argc, char **argv) {
+    if (argc < 5) { fprintf(stderr, "usage: %s W H SEED out.ppm\n", argv[0]); exit(2); }
     W = atoi(argv[1]); H = atoi(argv[2]);
     uint32_t seed = (uint32_t)atoi(argv[3]);
     img = calloc((size_t)W * H, sizeof(rgb));
     noise_seed(seed);
-    HORIZON = H * 0.66f; SUNX = W * 0.80f; SUNY = H * 0.11f;
-
-    render_sky();
-    /* back to front, each hill's ridge blades before the next hill covers them */
-    rng_state = seed * 7919u + 3;
-    render_hill(0); ridge_blades(0, 1.2f, H * 0.002f, H * 0.006f, H * 0.0012f);
-    render_hill(1); ridge_blades(1, 1.6f, H * 0.003f, H * 0.011f, H * 0.0016f);
-    render_hill(2); ridge_blades(2, 2.4f, H * 0.005f, H * 0.020f, H * 0.0024f);
-    bloom(0.80f, 0.55f);
-    sun_and_flare();
-
-    rgb *snap = malloc(sizeof(rgb) * (size_t)W * H);
-    memcpy(snap, img, sizeof(rgb) * (size_t)W * H);
-    float s = W / 1920.0f;
-    bokeh(W * 0.16f, H * 0.17f, 120 * s, C(255, 255, 255), 0.10f);
-    bokeh(W * 0.93f, H * 0.33f, 70 * s, C(210, 245, 255), 0.12f);
-    bokeh(W * 0.36f, H * 0.42f, 46 * s, C(230, 255, 220), 0.10f);
-    bokeh(W * 0.55f, H * 0.08f, 34 * s, C(255, 255, 255), 0.10f);
-    struct { float x, y, r; } bub[] = {
-        {0.760f, 0.270f, 96}, {0.835f, 0.455f, 44}, {0.125f, 0.660f, 74}, {0.215f, 0.585f, 30},
-        {0.505f, 0.470f, 22}, {0.640f, 0.700f, 38}, {0.395f, 0.250f, 18}, {0.060f, 0.350f, 24},
-        {0.930f, 0.640f, 28}, {0.300f, 0.760f, 16},
-    };
-    for (size_t i = 0; i < sizeof bub / sizeof bub[0]; i++) bubble(snap, bub[i].x * W, bub[i].y * H, bub[i].r * s);
-    free(snap);
-
-    rng_state = seed * 104729u + 11;
-    foreground_grass();
-    rng_state = seed * 31u + 7;
-    finish();
-    write_ppm(argv[4]);
-    return 0;
+    return seed;
 }
+#endif

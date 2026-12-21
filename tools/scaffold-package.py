@@ -25,7 +25,7 @@ PACKAGES = {
     "Glass-orb emblem, droplet mark and wordmark in SVG and PNG, plus the\n"
     "os-release identity used by the rest of the system.", [ART, CODE]),
   "reviveaero-plasma-theme": ("kde", "plasma-workspace (>= 4:6.3), reviveaero-branding",
-    "reviveaero-window-decoration, reviveaero-kvantum-theme, fonts-open-sans",
+    "reviveaero-window-decoration, reviveaero-kvantum-theme, reviveaero-icon-theme,\n    reviveaero-cursor-theme, reviveaero-wallpapers, reviveaero-sound-theme, fonts-open-sans",
     "ReviveAero glass Plasma theme, colors and global theme",
     "Translucent blurred Plasma panels with a glossy taskbar and orb launcher,\n"
     "the ReviveAero color scheme and a Plasma global theme (look-and-feel)\n"
@@ -46,19 +46,24 @@ PACKAGES = {
     "Layers ReviveAero styling over GTK's built-in theme.", [ART]),
   "reviveaero-icon-theme": ("misc", "hicolor-icon-theme, breeze-icon-theme", "",
     "ReviveAero glossy icon theme",
-    "Skeuomorphic, saturated icons with reflections and soft shadows. Falls\n"
+    "Skeuomorphic, saturated icons with reflections and soft shadows for\n"
+    "folders, file types, core apps and devices. Falls\n"
     "back to Breeze for icons not yet drawn.", [ART]),
   "reviveaero-cursor-theme": ("misc", "", "",
     "ReviveAero glass cursor theme",
-    "Glassy aqua pointer set with an animated busy spinner.", [ART]),
+    "Glassy aqua pointers with white rims and soft shadows, an animated glass\n"
+    "busy orb, and badges for help, forbidden, copy and link. XCursor format\n"
+    "at 24, 32, 48 and 64 px; registered as an x-cursor-theme alternative.", [ART, CODE]),
   "reviveaero-wallpapers": ("misc", "", "",
     "original sky, water and bubble wallpapers",
-    "Original wallpapers: skies, green hills, water droplets, bubbles,\n"
-    "bokeh, lens flares, fish and auroras, in several resolutions.", [ART]),
+    "Eight original, photo-styled wallpapers rendered from C sources at build\n"
+    "time: Morning Hills, Dewdrops, Rising Bubbles, Aqua Bokeh, Above the\n"
+    "Clouds, Coral Lagoon, Aurora and Ocean Horizon. 1080p, 1200p and 4K.", [ART, CODE]),
   "reviveaero-sound-theme": ("sound", "", "",
     "glassy, watery chimes for system events",
     "Original glassy, watery chimes for startup, login, notifications and\n"
-    "errors, following the freedesktop sound theme specification.", [ART]),
+    "errors, synthesized at build time (no samples). Follows the freedesktop\n"
+    "sound theme specification.", [ART, CODE]),
   "reviveaero-grub-theme": ("admin", "grub-common", "",
     "glowing-orb boot menu theme for GRUB",
     "Boot menu theme with the glowing ReviveAero orb.", [ART, CODE]),
@@ -93,6 +98,9 @@ PACKAGES = {
 
 EXTRA_BUILD_DEPS = {
     "reviveaero-branding": "librsvg2-bin",
+    "reviveaero-wallpapers": "python3, python3-pil",
+    "reviveaero-cursor-theme": "python3, librsvg2-bin, x11-apps",
+    "reviveaero-sound-theme": "python3, python3-numpy, vorbis-tools",
 }
 
 COMPONENTS = [p for p in PACKAGES if p not in ("reviveaero-desktop", "reviveaero-calamares-settings")]

@@ -14,8 +14,8 @@ piece packaged as its own removable `.deb`.
 |---|---|---|
 | 1 | Plan and repo structure | ✅ done |
 | 2 | Plasma, window and app themes | ✅ done |
-| 3 | Icons, cursors, wallpapers, sounds | next |
-| 4 | Boot, login and widgets | |
+| 3 | Icons, cursors, wallpapers, sounds | ✅ done |
+| 4 | Boot, login and widgets | next |
 | 5 | live-build config and ISO | |
 | 6 | QEMU boot tests and fixes | |
 
@@ -43,7 +43,7 @@ cd live-build && lb config && lb build
 ```sh
 tools/gen-all.sh          # every theme, from design/tokens.json
 python3 tools/make-logo.py design/logo
-tools/wallpapers/render.sh hills 1600 1000 /tmp/hills.png
+tools/wallpapers/render.sh hills 1600 1000 /tmp/hills.png   # any of packages/reviveaero-wallpapers/src/*.c
 python3 tools/make-styleboard.py design/tokens.json design/logo/reviveaero-emblem.svg design/styleboard/styleboard.svg /tmp/hills.png
 ```
 

@@ -27,6 +27,15 @@ PT = REPO / "packages/reviveaero-plasma-theme/desktoptheme/ReviveAero"
 AUR_NAME = "ReviveAeroLite" if REDUCED else "ReviveAero"
 AUR = REPO / "packages/reviveaero-window-decoration/aurorae/themes" / AUR_NAME
 LOGO = REPO / "design/logo"
+ICONS = REPO / "packages/reviveaero-icon-theme/ReviveAero/scalable"
+
+
+def app_icon(name):
+    for ctx in ("apps", "places", "devices", "mimetypes"):
+        f = ICONS / ctx / f"{name}.svg"
+        if f.exists():
+            return f.resolve()
+    return LOGO / "reviveaero-droplet.svg"
 
 
 def theme(rel):
@@ -125,8 +134,13 @@ def window(cx, cy, cw, ch, title, active=True, client=None):
          color=QColor(int(tc[0]), int(tc[1]), int(tc[2])).name(), shadow="#FFFFFF", h=TH)
 
 
+for i, (label, ic) in enumerate((("Home", "user-home"), ("Computer", "computer"), ("Pictures", "folder-pictures"), ("Trash", "user-trash-full"))):
+    ix, iy = 28, 28 + i * 104
+    icon(app_icon(ic), ix + 12, iy, 56)
+    text(ix - 8, iy + 60, label, size=9.5, w=96, h=20, align=Qt.AlignHCenter | Qt.AlignVCenter)
+
 HOVER_CLOSE = False
-window(170, 160, 560, 330, "Files — Home", active=False)
+window(220, 170, 520, 320, "Files — Home", active=False)
 client = QImage(CLIENT).convertToFormat(QImage.Format_ARGB32_Premultiplied) if CLIENT else None
 cw, ch = (client.width(), client.height()) if client else (700, 480)
 HOVER_CLOSE = True
@@ -143,13 +157,13 @@ Frame(pb).paint(p, panel, borders=("top",))
 icon(LOGO / "reviveaero-emblem.svg", 6, H - PANEL_H + 1, 42)
 
 TASKS = load(PT / "widgets/tasks.svgz")
-tasks = [("focus", "ReviveAero widget gallery"), ("normal", "Files — Home"), ("hover", "Firefox"), ("minimized", "Konsole"), ("attention", "Updates")]
+tasks = [("focus", "ReviveAero widget gallery", "preferences-system"), ("normal", "Files — Home", "system-file-manager"), ("hover", "Web Browser", "internet-web-browser"), ("minimized", "Konsole", "utilities-terminal"), ("attention", "Updates", "system-software-install")]
 x = 60
-for state, label in tasks:
+for state, label, ic in tasks:
     r = QRectF(x, H - PANEL_H + 3, 196, PANEL_H - 6)
     Frame(TASKS, state).paint(p, r)
-    icon(LOGO / "reviveaero-droplet.svg", x + 10, H - PANEL_H + 12, 20)
-    text(x + 36, H - PANEL_H + 3, label, size=9.5, w=150, h=PANEL_H - 6)
+    icon(app_icon(ic), x + 8, H - PANEL_H + 9, 26)
+    text(x + 38, H - PANEL_H + 3, label, size=9.5, w=150, h=PANEL_H - 6)
     if state == "hover":
         hover_task = r
     x += 200
@@ -175,12 +189,12 @@ LE = load(PT / "widgets/lineedit.svgz")
 Frame(LE, "focus").paint(p, QRectF(pop.x() + 16, pop.y() + 52, pop.width() - 32, 34))
 text(pop.x() + 28, pop.y() + 52, "Search…", size=10, color="#C4F3FF", h=34)
 VI = load(PT / "widgets/viewitem.svgz")
-items = ["Firefox", "Files", "Konsole", "System Settings", "Welcome", "Discover", "Kate", "Spectacle"]
-for i, name in enumerate(items):
+items = [("Web Browser", "internet-web-browser"), ("Files", "system-file-manager"), ("Konsole", "utilities-terminal"), ("System Settings", "preferences-system"), ("Welcome", "distributor-logo"), ("Discover", "system-software-install"), ("Kate", "accessories-text-editor"), ("Spectacle", "applets-screenshooter")]
+for i, (name, ic) in enumerate(items):
     r = QRectF(pop.x() + 12, pop.y() + 100 + i * 38, pop.width() - 24, 36)
     st = {1: "hover", 3: "selected"}.get(i, "normal")
     Frame(VI, st).paint(p, r)
-    icon(LOGO / "reviveaero-droplet.svg", r.x() + 10, r.y() + 6, 24)
+    icon(app_icon(ic), r.x() + 8, r.y() + 3, 30)
     text(r.x() + 46, r.y(), name, size=10, h=36)
 
 # --------------------------------------------------------------- tooltip ----
@@ -189,7 +203,7 @@ tt = QRectF(hover_task.x() + 10, hover_task.y() - 58, 210, 46)
 st_ = Frame(TT, "shadow"); st_.paint(p, tt.adjusted(-st_.left, -st_.top, st_.right, st_.bottom))
 glass_backdrop(rounded(tt, 4))
 Frame(TT).paint(p, tt)
-text(tt.x() + 14, tt.y() + 4, "Firefox", size=10, weight=QFont.DemiBold, h=20)
+text(tt.x() + 14, tt.y() + 4, "Web Browser", size=10, weight=QFont.DemiBold, h=20)
 text(tt.x() + 14, tt.y() + 22, "Web browser · 2 windows", size=8.5, color="#C4F3FF", h=18)
 
 label = "reduced effects (no blur, opaque set)" if REDUCED else "full effects (blur + contrast)"

@@ -10,4 +10,7 @@ widgetStyle=kvantum
 ColorScheme=ReviveAero
 
 [Icons]
-Theme=breeze
+Theme=ReviveAero
+
+[Sounds]
+Theme=ReviveAero

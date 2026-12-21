@@ -12,5 +12,6 @@ Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}, hicolor-icon-theme, breeze-icon-theme
 Description: ReviveAero glossy icon theme
- Skeuomorphic, saturated icons with reflections and soft shadows. Falls
+ Skeuomorphic, saturated icons with reflections and soft shadows for
+ folders, file types, core apps and devices. Falls
  back to Breeze for icons not yet drawn.

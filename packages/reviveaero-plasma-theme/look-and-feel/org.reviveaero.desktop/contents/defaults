@@ -6,6 +6,17 @@ toolBarFont=Open Sans,9,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 smallestReadableFont=Open Sans,8,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 fixed=Noto Sans Mono,10,-1,5,400,0,0,0,0,0,0,0,0,0,0,1
 
+[kdeglobals][Icons]
+Theme=ReviveAero
+
+[kdeglobals][Sounds]
+Theme=ReviveAero
+Enable=true
+
+[kcminputrc][Mouse]
+cursorTheme=ReviveAero-Cursors
+cursorSize=24
+
 [kdeglobals][KDE]
 widgetStyle=kvantum
 AnimationDurationFactor=0.85
@@ -43,3 +54,6 @@ LayoutName=org.kde.breeze.desktop
 
 [kwinrc][DesktopSwitcher]
 LayoutName=org.kde.breeze.desktop
+
+[Wallpaper]
+Image=ReviveAero-MorningHills

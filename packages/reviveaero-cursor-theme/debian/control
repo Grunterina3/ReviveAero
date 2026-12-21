@@ -2,7 +2,7 @@ Source: reviveaero-cursor-theme
 Section: misc
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13)
+Build-Depends: debhelper-compat (= 13), python3, librsvg2-bin, x11-apps
 Standards-Version: 4.7.2
 Homepage: https://github.com/OWNER/reviveaero
 Rules-Requires-Root: no
@@ -12,4 +12,6 @@ Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
 Description: ReviveAero glass cursor theme
- Glassy aqua pointer set with an animated busy spinner.
+ Glassy aqua pointers with white rims and soft shadows, an animated glass
+ busy orb, and badges for help, forbidden, copy and link. XCursor format
+ at 24, 32, 48 and 64 px; registered as an x-cursor-theme alternative.

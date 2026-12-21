@@ -1,3 +1,10 @@
 #!/usr/bin/make -f
+# Cursor PNGs and XCursor files are rendered from src/*.svg at build time.
 %:
 	dh $@
+
+override_dh_auto_build:
+	python3 cursors.py build src build/ReviveAero-Cursors
+
+override_dh_auto_clean:
+	rm -rf build

@@ -18,7 +18,8 @@ jobs:
         run: |
           apt-get update
           apt-get install -y --no-install-recommends \
-            build-essential debhelper dpkg-dev lintian python3 python3-pil librsvg2-bin git \
+            build-essential debhelper dpkg-dev lintian python3 python3-pil python3-numpy librsvg2-bin git \
+            x11-apps vorbis-tools \
             libgtk-3-0t64 libgtk-4-1 libglib2.0-bin
 
       - name: Generated theme files match their generators

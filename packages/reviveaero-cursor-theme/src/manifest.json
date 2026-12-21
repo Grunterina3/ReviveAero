@@ -1,0 +1,420 @@
+{
+ "sizes": [
+  24,
+  32,
+  48,
+  64
+ ],
+ "cursors": {
+  "left_ptr": {
+   "frames": [
+    "left_ptr.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ]
+  },
+  "pointer": {
+   "frames": [
+    "pointer.svg"
+   ],
+   "hotspot": [
+    14,
+    3
+   ]
+  },
+  "text": {
+   "frames": [
+    "text.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "vertical-text": {
+   "frames": [
+    "vertical-text.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "crosshair": {
+   "frames": [
+    "crosshair.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "cell": {
+   "frames": [
+    "cell.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "move": {
+   "frames": [
+    "move.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "size_hor": {
+   "frames": [
+    "size_hor.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "size_ver": {
+   "frames": [
+    "size_ver.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "size_fdiag": {
+   "frames": [
+    "size_fdiag.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "size_bdiag": {
+   "frames": [
+    "size_bdiag.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "col-resize": {
+   "frames": [
+    "col-resize.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "row-resize": {
+   "frames": [
+    "row-resize.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "not-allowed": {
+   "frames": [
+    "not-allowed.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ]
+  },
+  "help": {
+   "frames": [
+    "help.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ]
+  },
+  "copy": {
+   "frames": [
+    "copy.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ]
+  },
+  "alias": {
+   "frames": [
+    "alias.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ]
+  },
+  "context-menu": {
+   "frames": [
+    "context-menu.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ]
+  },
+  "openhand": {
+   "frames": [
+    "openhand.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "closedhand": {
+   "frames": [
+    "closedhand.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ]
+  },
+  "pencil": {
+   "frames": [
+    "pencil.svg"
+   ],
+   "hotspot": [
+    4,
+    28
+   ]
+  },
+  "zoom-in": {
+   "frames": [
+    "zoom-in.svg"
+   ],
+   "hotspot": [
+    13,
+    13
+   ]
+  },
+  "zoom-out": {
+   "frames": [
+    "zoom-out.svg"
+   ],
+   "hotspot": [
+    13,
+    13
+   ]
+  },
+  "wait": {
+   "frames": [
+    "wait-00.svg",
+    "wait-01.svg",
+    "wait-02.svg",
+    "wait-03.svg",
+    "wait-04.svg",
+    "wait-05.svg",
+    "wait-06.svg",
+    "wait-07.svg",
+    "wait-08.svg",
+    "wait-09.svg",
+    "wait-10.svg",
+    "wait-11.svg",
+    "wait-12.svg",
+    "wait-13.svg",
+    "wait-14.svg",
+    "wait-15.svg",
+    "wait-16.svg",
+    "wait-17.svg"
+   ],
+   "hotspot": [
+    16,
+    16
+   ],
+   "ms": 45
+  },
+  "progress": {
+   "frames": [
+    "progress-00.svg",
+    "progress-01.svg",
+    "progress-02.svg",
+    "progress-03.svg",
+    "progress-04.svg",
+    "progress-05.svg",
+    "progress-06.svg",
+    "progress-07.svg",
+    "progress-08.svg",
+    "progress-09.svg",
+    "progress-10.svg",
+    "progress-11.svg",
+    "progress-12.svg",
+    "progress-13.svg",
+    "progress-14.svg",
+    "progress-15.svg",
+    "progress-16.svg",
+    "progress-17.svg"
+   ],
+   "hotspot": [
+    4,
+    3
+   ],
+   "ms": 45
+  }
+ },
+ "aliases": {
+  "left_ptr": [
+   "default",
+   "arrow",
+   "top_left_arrow",
+   "left_arrow",
+   "right_ptr",
+   "draft_large",
+   "draft_small"
+  ],
+  "pointer": [
+   "hand",
+   "hand1",
+   "hand2",
+   "pointing_hand",
+   "e29285e634086352946a0e7090d73106",
+   "9d800788f1b08800ae810202380a0822"
+  ],
+  "text": [
+   "xterm",
+   "ibeam"
+  ],
+  "crosshair": [
+   "cross",
+   "tcross",
+   "cross_reverse",
+   "diamond_cross"
+  ],
+  "cell": [
+   "plus"
+  ],
+  "move": [
+   "fleur",
+   "all-scroll",
+   "size_all",
+   "4498f0e0c1937ffe01fd06f973665830",
+   "9081237383d90e509aa00f00170e968f",
+   "grabbing-move"
+  ],
+  "size_hor": [
+   "ew-resize",
+   "h_double_arrow",
+   "sb_h_double_arrow",
+   "e-resize",
+   "w-resize",
+   "left_side",
+   "right_side",
+   "028006030e0e7ebffc7f7070c0600140",
+   "14fef782d02440884392942c1120523"
+  ],
+  "size_ver": [
+   "ns-resize",
+   "v_double_arrow",
+   "sb_v_double_arrow",
+   "n-resize",
+   "s-resize",
+   "top_side",
+   "bottom_side",
+   "00008160000006810000408080010102",
+   "2870a09082c103050810ffdffffe0204"
+  ],
+  "size_fdiag": [
+   "nwse-resize",
+   "nw-resize",
+   "se-resize",
+   "top_left_corner",
+   "bottom_right_corner",
+   "c7088f0f3e6c8088236ef8e1e3e70000"
+  ],
+  "size_bdiag": [
+   "nesw-resize",
+   "ne-resize",
+   "sw-resize",
+   "top_right_corner",
+   "bottom_left_corner",
+   "fcf1c3c7cd4491d801f1e1c78f100000"
+  ],
+  "col-resize": [
+   "split_h",
+   "sb_h_double_arrow_split",
+   "14fef782d02440884392942c11205230"
+  ],
+  "row-resize": [
+   "split_v",
+   "2870a09082c103050810ffdffffe0205"
+  ],
+  "not-allowed": [
+   "forbidden",
+   "crossed_circle",
+   "no-drop",
+   "dnd-no-drop",
+   "circle",
+   "03b6e0fcb3499374a867c041f52298f0"
+  ],
+  "help": [
+   "question_arrow",
+   "whats_this",
+   "left_ptr_help",
+   "d9ce0ab605698f320427677b458ad60b",
+   "5c6cd98b3f3ebcb1f9c7f1c204630408"
+  ],
+  "copy": [
+   "dnd-copy",
+   "1081e37283d90000800003c07f3ef6bf",
+   "6407b0e94181790501fd1e167b474872",
+   "b66166c04f8c3109214a4fbd64a50fc8"
+  ],
+  "alias": [
+   "link",
+   "dnd-link",
+   "3085a0e285430894940527032f8b26df",
+   "640fb0e74195791501fd1ed57b41487f",
+   "a2a266d0498c3104214a47bd64ab0fc8"
+  ],
+  "openhand": [
+   "grab",
+   "fd_double_arrow",
+   "9141b49c8149039304290b508d208c40",
+   "5aca4d189052212118709018842178c0"
+  ],
+  "closedhand": [
+   "grabbing",
+   "dnd-move",
+   "dnd-none",
+   "208530c400c041818281048008011002",
+   "fcf21c00b30f7e3f83fe0dfd12e71cff"
+  ],
+  "pencil": [
+   "draft",
+   "draw"
+  ],
+  "wait": [
+   "watch",
+   "clock"
+  ],
+  "progress": [
+   "left_ptr_watch",
+   "half-busy",
+   "00000000000000020006000e7e9ffc3f",
+   "08e8e1c95fe2fc01f976f1e063a24ccd",
+   "3ecb610c1bf2410f44200f48c40d3599"
+  ],
+  "zoom-in": [
+   "zoom_in"
+  ],
+  "zoom-out": [
+   "zoom_out"
+  ]
+ }
+}

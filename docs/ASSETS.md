@@ -16,6 +16,9 @@ Microsoft, Apple or other proprietary artwork, logos, sounds or fonts.
 | Global theme layout + defaults | Hand-written | `packages/reviveaero-plasma-theme/look-and-feel/` | GPL-3.0-or-later |
 | Previews in `docs/previews/` (not shipped except the look-and-feel thumbnails) | Rendered from the theme files | `tools/preview/` | CC-BY-SA-4.0 |
 
-| Wallpaper "Morning Hills" (sky, cumulus, sun and lens flare, grass hills, soap bubbles, bokeh) | Fully procedural render in C: noise-based clouds and grass, drawn blades, simulated bloom, refraction and thin-film colour. No photographs. | `tools/wallpapers/hills.c` | GPL-3.0-or-later (code), CC-BY-SA-4.0 (images) |
+| Wallpapers (Morning Hills, Dewdrops, Rising Bubbles, Aqua Bokeh, Above the Clouds, Coral Lagoon, Aurora, Ocean Horizon) | Fully procedural renders in C: noise-based clouds, grass, water and caustics, drawn blades and fish, simulated bloom, refraction and thin-film colour. No photographs or third-party images; fish are generic shapes, not characters. | `packages/reviveaero-wallpapers/src/*.c` | GPL-3.0-or-later (code), CC-BY-SA-4.0 (images) |
+| Icon theme (folders, file types, apps, devices, trash, start-here) | Drawn from primitives in code | `tools/gen-icons.py` | CC-BY-SA-4.0 |
+| Cursor theme | Drawn from primitives in code, rasterised at build time | `packages/reviveaero-cursor-theme/cursors.py` | CC-BY-SA-4.0 |
+| Sound theme | Synthesized from sine partials and noise; generated reverb. No samples or recordings. | `packages/reviveaero-sound-theme/sounds.py` | GPL-3.0-or-later (code), CC-BY-SA-4.0 (audio) |
 
-Later phases append rows for more wallpapers, icons, cursors and sounds.
+The web-browser icon is a generic globe. Firefox's own icon is not replaced or imitated.

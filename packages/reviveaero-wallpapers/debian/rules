@@ -1,3 +1,10 @@
 #!/usr/bin/make -f
+# Wallpapers are rendered from C sources at build time (src/*.c).
 %:
 	dh $@
+
+override_dh_auto_build:
+	python3 wallpapers.py src build/wallpapers
+
+override_dh_auto_clean:
+	rm -rf build

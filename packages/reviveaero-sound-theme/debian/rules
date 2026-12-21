@@ -1,3 +1,10 @@
 #!/usr/bin/make -f
+# Sounds are synthesized by sounds.py at build time (no samples).
 %:
 	dh $@
+
+override_dh_auto_build:
+	python3 sounds.py build
+
+override_dh_auto_clean:
+	rm -rf build
