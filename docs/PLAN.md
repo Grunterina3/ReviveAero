@@ -71,7 +71,9 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
   Background Contrast effects apply behind panels, popups and the launcher.
 - **Round orb launcher** — Kickoff with the emblem as its icon; the panel theme gives it a raised glass
   socket that protrudes above the taskbar.
-- **Glass title bars, glowing buttons** — Aurorae (SVG-based KWin decoration). It is slower than the
+- **Glass title bars, glowing buttons** — Aurorae (SVG-based KWin decoration). Caption buttons are
+  rounded rectangles (minimize and maximize in aqua, a wider red close button), each a separate
+  glossy two-tone pill with an inner white rim and a soft glow on hover. It is slower than the
   C++ Breeze decoration; if it measures poorly on integrated graphics in phase 6, fallback is a small
   C++ KDecoration plugin.
 - **Window glow** — The decoration's shadow element tinted aqua for the active window.

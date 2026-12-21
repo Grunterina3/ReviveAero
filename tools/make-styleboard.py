@@ -132,18 +132,32 @@ win = f"""
 <image href="{DROP_SMALL}" x="672" y="124" width="34" height="34"/>
 <text x="712" y="149" {FONT} font-size="15" font-weight="600" fill="#0B2A44" filter="url(#tshadow)">Welcome to ReviveAero</text>
 """
-for i, (gid, sym) in enumerate([("btnAqua", "min"), ("btnAqua", "max"), ("btnClose", "close")]):
-    x = 1390 + i * 40
+# Caption buttons: rounded rectangles, wider close button, glassy two-tone fill.
+CAPTION = [("min", 1388, 32), ("max", 1424, 32), ("close", 1460, 50)]
+BTN_Y, BTN_H = 130, 24
+for sym, x, w in CAPTION:
+    close = sym == "close"
+    cx, cy = x + w / 2, BTN_Y + BTN_H / 2
+    top, mid, low, edge, glowc = (("#FFC2B8", "#F0605A", "#B8262B", "#7A1216", "#FF6A5E") if close else
+                                  ("#D8F7FF", "#3CC6F5", "#0A80C4", "#08466F", "#52D4FA"))
     win += f"""
-<circle cx="{x}" cy="142" r="16" fill="{'#E5484D' if gid=='btnClose' else '#52D4FA'}" opacity="0.55" filter="url(#b3)"/>
-<circle cx="{x}" cy="142" r="13" fill="url(#{gid})" stroke="#06305E" stroke-opacity="0.6"/>
-<ellipse cx="{x}" cy="136" rx="9" ry="5.5" fill="#FFFFFF" fill-opacity="0.75"/>"""
+<linearGradient id="cap{sym}" x1="0" y1="0" x2="0" y2="1">
+  <stop offset="0" stop-color="{top}"/><stop offset="0.48" stop-color="{mid}"/>
+  <stop offset="0.52" stop-color="{low}"/><stop offset="1" stop-color="{mid}"/></linearGradient>
+<rect x="{x-3}" y="{BTN_Y-3}" width="{w+6}" height="{BTN_H+6}" rx="7" fill="{glowc}" opacity="0.5" filter="url(#b3)"/>
+<rect x="{x}" y="{BTN_Y}" width="{w}" height="{BTN_H}" rx="5" fill="url(#cap{sym})" stroke="{edge}" stroke-opacity="0.85"/>
+<rect x="{x+1.5}" y="{BTN_Y+1.5}" width="{w-3}" height="{BTN_H-3}" rx="4" fill="none" stroke="#FFFFFF" stroke-opacity="0.55"/>
+<rect x="{x+2}" y="{BTN_Y+2}" width="{w-4}" height="{BTN_H/2-2}" rx="3.5" fill="#FFFFFF" fill-opacity="0.4"/>
+<ellipse cx="{cx}" cy="{BTN_Y+BTN_H-3}" rx="{w*0.32}" ry="3" fill="#FFFFFF" fill-opacity="0.35" filter="url(#b3)"/>"""
     if sym == "min":
-        win += f'<rect x="{x-5}" y="145" width="10" height="2.6" rx="1" fill="#FFFFFF"/>'
+        win += f'<rect x="{cx-5.5}" y="{cy+2}" width="11" height="3" rx="1" fill="#FFFFFF" stroke="#04396B" stroke-opacity="0.5" stroke-width="0.6"/>'
     elif sym == "max":
-        win += f'<rect x="{x-5}" y="138" width="10" height="9" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2.2"/>'
+        win += f'<rect x="{cx-5.5}" y="{cy-5}" width="11" height="10" rx="1.5" fill="none" stroke="#FFFFFF" stroke-width="2.4"/>'
     else:
-        win += f'<path d="M{x-4.5} {142-4.5} L{x+4.5} {142+4.5} M{x+4.5} {142-4.5} L{x-4.5} {142+4.5}" stroke="#FFFFFF" stroke-width="2.6" stroke-linecap="round"/>'
+        win += (f'<path d="M{cx-5} {cy-5} L{cx+5} {cy+5} M{cx+5} {cy-5} L{cx-5} {cy+5}" '
+                f'stroke="#5A0A0E" stroke-opacity="0.45" stroke-width="4.4" stroke-linecap="round"/>'
+                f'<path d="M{cx-5} {cy-5} L{cx+5} {cy+5} M{cx+5} {cy-5} L{cx-5} {cy+5}" '
+                f'stroke="#FFFFFF" stroke-width="2.8" stroke-linecap="round"/>')
 
 # window content
 def gloss_button(x, y, w, h, fill, label, color="#0B2A44"):
