@@ -24,13 +24,24 @@ jobs:
             grub-common fonts-open-sans
 
       - name: Generated theme files match their generators
-        # decoration.svg embeds librsvg rasters whose bytes vary by librsvg
-        # version, so it is regenerated but not byte-compared.
+        # Files that embed PNG rasters (the streak texture, Plasma theme files
+        # with the streak overlay, the Aurorae frame) are regenerated but not
+        # byte-compared: PNG/zlib/Pillow versions change their bytes, not the
+        # picture. Every other generated file must match exactly.
         run: |
           git config --global --add safe.directory "$GITHUB_WORKSPACE"
           tools/gen-all.sh
-          git diff --stat -- . ':(exclude)packages/reviveaero-window-decoration/aurorae/themes/*/decoration.svg'
-          git diff --quiet -- . ':(exclude)packages/reviveaero-window-decoration/aurorae/themes/*/decoration.svg'
+          git diff --stat
+          bad=0
+          for f in $(git diff --name-only); do
+            case "$f" in
+              design/textures/*.png|packages/reviveaero-plasma-theme/desktoptheme/*.svgz|\
+              packages/reviveaero-window-decoration/aurorae/themes/*/decoration.svg)
+                echo "::notice file=$f::raster bytes differ (expected across library versions)" ;;
+              *) echo "::error file=$f::differs from its generator; run tools/gen-all.sh and commit"; bad=1 ;;
+            esac
+          done
+          exit $bad
 
       - name: GTK base themes the ReviveAero GTK theme imports exist in this GTK
         run: |
