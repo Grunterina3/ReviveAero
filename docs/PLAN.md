@@ -134,6 +134,31 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
 - **Welcome app** (PySide6 + QML): wallpaper, effects, login chime, short tour; shown at login until
   turned off.
 
+## Installer and live image (phase 5)
+
+- **Calamares 3.3** (`reviveaero-calamares-settings`): Debian-style module sequence with three
+  `shellprocess` steps (`libexec/install-steps`):
+  - *prepare*: dpkg `force-unsafe-io` while installing (undone in *finish*)
+  - *target*: installs GRUB for the machine's firmware from packages cached in the image
+    (UEFI: `grub-efi-amd64` + signed `shim`/GRUB for Secure Boot; BIOS: `grub-pc`), so no network
+    is needed; keeps the initramfs private on encrypted installs; writes the chosen keyboard
+    layout to `/etc/xdg/kxkbrc` for Plasma on Wayland; purges the live and installer packages
+  - partitioning defaults: ext4 (btrfs, xfs offered), swap file, LUKS1 so GRUB can unlock it
+  - glass branding: aqua sidebar, stylesheet, 5-slide slideshow over the wallpapers; versioned QML
+    imports load in Calamares built with Qt 5 or Qt 6. Version strings are stamped at build time.
+- **Live session**: a live-config component logs user `aero` into Plasma (Wayland), puts
+  "Install ReviveAero" on the desktop, and opens the installer at once when booted with
+  `reviveaero.install`. The welcome app shows an Install button in the live session.
+- **ISO boot menu**: a binary hook replaces live-build's menu with the ReviveAero GRUB theme
+  (Start, Safe graphics, Install, More boot options = live-build's original menu, UEFI settings,
+  Power off), reusing live-build's kernel options. Tested with real GRUB in QEMU, BIOS and UEFI.
+- **Naming**: the system stays Debian underneath (`/etc/os-release` untouched, so updates and
+  tools that check for Debian keep working). Plasma's About page shows the ReviveAero logo and
+  "ReviveAero x.y" as the variant (`/etc/xdg/kcm-about-distrorc`); GRUB entries and the EFI
+  boot entry are named ReviveAero by the installer.
+- **Size**: recommends off, curated Plasma + apps list, selected firmware (not the Nvidia GSP
+  firmware), xz-compressed squashfs, no apt indexes. CI fails the build at 2 GiB.
+
 ## "Reduced effects" toggle
 
 One switch, two places to flip it: the welcome app's Effects page and the command
@@ -155,9 +180,11 @@ ReviveAero's own Kvantum theme and decoration are switched; a user's other choic
 
 1. **`debs.yml`** — on every push: builds all packages in a `debian:trixie` container, runs lintian,
    installs and purges them to prove clean removal, uploads the `.deb`s.
-2. **`iso.yml`** — manual or on a `v*` tag: drops the `.deb`s into `live-build/config/packages.chroot`,
-   runs `lb build` in a privileged trixie container, fails if the ISO is ≥ 2 GiB, uploads it as an
-   artifact; on tags also attaches it to a GitHub Release.
+2. **`iso.yml`** — manual or on a `v*` tag: builds the `.deb`s, checks every name in the package
+   list exists in trixie (fails fast with the missing names), drops the `.deb`s into
+   `live-build/config/packages.chroot`, runs `lb build` in a privileged trixie container, keeps the
+   build log, fails if the ISO is ≥ 2 GiB, uploads `reviveaero-<version>-amd64.iso` with its
+   SHA-256; on tags also attaches both to a GitHub Release.
 3. **`qemu-test.yml`** — boots the ISO with KVM in BIOS and UEFI mode, captures screenshots through
    QMP at each stage (GRUB → Plymouth → SDDM → desktop) and uploads them for phase-6 review.
 
@@ -178,7 +205,8 @@ ReviveAero's own Kvantum theme and decoration are switched; a user's other choic
 2. **Plasma, window and app themes** — desktop theme, colors, Aurorae, Kvantum, GTK ✅
 3. **Icons, cursors, wallpapers, sounds** ✅
 4. **Boot, login and widgets** — GRUB, Plymouth, SDDM, plasmoids, welcome app, extras ✅
-5. **live-build config and ISO** — Calamares branding, first green ISO build
+5. **live-build config and ISO** — Calamares branding and settings, live session, ISO workflow ✅
+   (the first ISO is built by GitHub Actions once the repository is on GitHub)
 6. **QEMU boot, screenshots, fixes**
 
 Phases 2–4 are previewed from the actual theme files. Phase 4: GRUB in QEMU, Plymouth with real
@@ -200,5 +228,11 @@ The first real Plasma screenshots arrive with the phase 5 ISO and phase 6 boot t
   Mozilla's free signing (or a published AMO listing) before it can be a one-click install.
   Firefox already follows the GTK theme by default.
 - Widget previews stub Plasma's `PlasmoidItem` and sensor objects; phase 6 checks them in Plasma.
-- Whether to rebrand `/etc/os-release` (via `dpkg-divert`, as Debian derivatives do) or keep it as
-  Debian and add `/etc/reviveaero-release`. Decision in phase 5.
+- ReviveAero's own packages are on the ISO but there is no apt repository for them yet, so
+  installed systems get Debian updates but not ReviveAero theme updates. A signed repository
+  on GitHub Pages is the natural next step.
+- Phase 6 checks on real boots: Secure Boot with the signed shim, the installer running as root
+  on Wayland (`reviveaero-install`), first-login Kvantum/GTK theming, and the ISO size.
+- The Calamares previews use Ubuntu's Calamares 3.3.5 (Qt 5) because Debian's archive is not
+  reachable from the build machine; Debian 13 ships 3.3.14 (Qt 6). The slideshow was also
+  rendered with Calamares' Qt 6 slideshow module.

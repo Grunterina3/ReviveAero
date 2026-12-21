@@ -1,0 +1,29 @@
+#!/bin/sh
+# Start the ReviveAero installer (Calamares) as root from the live session,
+# keeping access to the live user's Wayland or X11 display. GPL-3.0-or-later.
+set -u
+
+# live-build's /etc/fstab describes the live medium and confuses partitioning.
+if [ -e /etc/fstab ] && [ ! -e /etc/fstab.reviveaero-live ]; then
+    sudo -n mv /etc/fstab /etc/fstab.reviveaero-live 2>/dev/null || true
+fi
+
+# Give root the ReviveAero Qt style (only in the live session's memory).
+sudo -n sh -c 'mkdir -p /root/.config/Kvantum &&
+    [ -s /root/.config/Kvantum/kvantum.kvconfig ] ||
+    printf "[General]\ntheme=ReviveAero\n" > /root/.config/Kvantum/kvantum.kvconfig' 2>/dev/null || true
+
+command -v xhost >/dev/null 2>&1 && xhost +si:localuser:root >/dev/null 2>&1
+
+if sudo -n true 2>/dev/null; then
+    sudo --preserve-env=WAYLAND_DISPLAY,XDG_RUNTIME_DIR,DISPLAY,XAUTHORITY,XDG_SESSION_TYPE,XDG_CURRENT_DESKTOP,KDE_FULL_SESSION,KDE_SESSION_VERSION,QT_QPA_PLATFORM \
+        calamares "$@"
+else
+    pkexec env WAYLAND_DISPLAY="${WAYLAND_DISPLAY:-}" XDG_RUNTIME_DIR="${XDG_RUNTIME_DIR:-}" DISPLAY="${DISPLAY:-}" \
+        XAUTHORITY="${XAUTHORITY:-}" XDG_CURRENT_DESKTOP="${XDG_CURRENT_DESKTOP:-}" calamares "$@"
+fi
+status=$?
+
+command -v xhost >/dev/null 2>&1 && xhost -si:localuser:root >/dev/null 2>&1
+[ -e /etc/fstab.reviveaero-live ] && [ ! -e /etc/fstab ] && sudo -n mv /etc/fstab.reviveaero-live /etc/fstab 2>/dev/null
+exit $status

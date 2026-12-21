@@ -12,6 +12,10 @@ piece packaged as its own removable `.deb`.
 |---|---|---|
 | ![GRUB](docs/previews/grub.jpg) | ![SDDM](docs/previews/sddm-login.jpg) | ![Lock screen](docs/previews/lockscreen.jpg) |
 
+| Installer | Install slideshow |
+|---|---|
+| ![Installer](docs/previews/installer-welcome.jpg) | ![Slideshow](docs/previews/installer-slideshow.jpg) |
+
 To switch between full glass and reduced effects: `reviveaero-effects on|off|auto`, or the
 welcome app's Effects page.
 
@@ -23,8 +27,8 @@ welcome app's Effects page.
 | 2 | Plasma, window and app themes | ✅ done |
 | 3 | Icons, cursors, wallpapers, sounds | ✅ done |
 | 4 | Boot, login and widgets | ✅ done |
-| 5 | live-build config and ISO | next |
-| 6 | QEMU boot tests and fixes | |
+| 5 | live-build config and ISO | ✅ done (ISO builds on GitHub Actions) |
+| 6 | QEMU boot tests and fixes | next |
 
 See [docs/PLAN.md](docs/PLAN.md) for the full plan.
 
@@ -37,7 +41,9 @@ tools/build-debs.sh            # all packages → out/debs/
 LINTIAN=1 tools/build-debs.sh  # plus lintian
 ```
 
-ISO: run the **Build ISO** workflow in GitHub Actions, or locally on Debian 13 as root:
+ISO: push the repository to GitHub and run **Actions → Build ISO → Run workflow** (about
+30–60 minutes). The ISO appears under the run's artifacts; pushing a tag such as `v0.5.0`
+also publishes it as a release. Locally, on Debian 13 as root:
 
 ```sh
 tools/build-debs.sh
@@ -45,12 +51,15 @@ cp out/debs/*.deb live-build/config/packages.chroot/
 cd live-build && lb config && lb build
 ```
 
+Try it in a virtual machine: `qemu-system-x86_64 -m 4096 -smp 2 -enable-kvm -cdrom reviveaero-*.iso`
+(add `-bios /usr/share/ovmf/OVMF.fd` for UEFI). Write it to a USB stick with any image writer.
+
 ## Regenerating artwork
 
 ```sh
 tools/gen-all.sh          # every theme, from design/tokens.json
 python3 tools/make-logo.py design/logo
-tools/wallpapers/render.sh hills 1600 1000 /tmp/hills.png   # any of packages/reviveaero-wallpapers/src/*.c
+tools/wallpapers/render.sh hills 1600 1000 /tmp/hills.png   # any of design/scenes/*.c
 python3 tools/make-styleboard.py design/tokens.json design/logo/reviveaero-emblem.svg design/styleboard/styleboard.svg /tmp/hills.png
 ```
 

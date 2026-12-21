@@ -1,23 +1,46 @@
-# --- ReviveAero (local .debs dropped into config/packages.chroot by CI) ---
+# ReviveAero live image package list (Debian 13 "trixie", amd64).
+# Recommends are off (see auto/config), so everything the desktop needs is
+# listed here. CI checks that each name exists before building.
+
+# --- ReviveAero (local .debs, put into config/packages.chroot by CI) -------
 reviveaero-desktop
 reviveaero-calamares-settings
 
-# --- Plasma 6 on Wayland, kept lean so the ISO stays under 2 GiB ---------
+# --- Plasma 6 on Wayland ----------------------------------------------------
 plasma-desktop
 plasma-workspace
 kwin-wayland
+xwayland
 sddm
-sddm-theme-breeze
+kde-config-sddm
+kde-config-gtk-style
 plasma-nm
 plasma-pa
+plasma-systemmonitor
+ksystemstats
 powerdevil
+power-profiles-daemon
 bluedevil
+bluez
 kscreen
-kde-config-sddm
+kinfocenter
+systemsettings
+kde-cli-tools
+kio-extras
+ffmpegthumbs
+polkit-kde-agent-1
+ksshaskpass
+kwalletmanager
 xdg-desktop-portal-kde
+xdg-user-dirs
 qt-style-kvantum
+breeze
+breeze-gtk-theme
+fonts-noto-color-emoji
+udisks2
+upower
 
-# --- Everyday apps ---------------------------------------------------------
+# --- Everyday apps -----------------------------------------------------------
 dolphin
 konsole
 kate
@@ -25,28 +48,69 @@ ark
 gwenview
 okular
 spectacle
+kcalc
 firefox-esr
 plasma-discover
+plasma-discover-backend-fwupd
+fwupd
 
-# --- Installer -------------------------------------------------------------
-calamares
+# --- Sound and graphics --------------------------------------------------------
+pipewire-audio
+pipewire-pulse
+wireplumber
+libgl1-mesa-dri
+mesa-vulkan-drivers
 
-# --- Boot visuals ----------------------------------------------------------
+# --- Networking ------------------------------------------------------------------
+network-manager
+wpasupplicant
+avahi-daemon
+
+# --- Boot visuals ------------------------------------------------------------------
 plymouth
 plymouth-label
 
-# --- Hardware & base -------------------------------------------------------
+# --- Installer and the tools it needs on the live system -----------------------------
+calamares
+rsync
+dosfstools
+e2fsprogs
+btrfs-progs
+xfsprogs
+lvm2
+cryptsetup
+cryptsetup-initramfs
+keyutils
+efibootmgr
+os-prober
+grub-common
+grub-pc-bin
+grub-efi-amd64-bin
+x11-xserver-utils
+
+# --- Live system -----------------------------------------------------------------------
 live-boot
 live-config
 live-config-systemd
-firmware-linux-free
-firmware-misc-nonfree
-network-manager
-pipewire-audio
-wireplumber
-mesa-vulkan-drivers
-libgl1-mesa-dri
-spice-vdagent
-qemu-guest-agent
+user-setup
 sudo
 locales
+console-setup
+spice-vdagent
+qemu-guest-agent
+
+# --- Firmware (non-free-firmware) -------------------------------------------------------
+firmware-linux-free
+firmware-misc-nonfree
+firmware-amd-graphics
+firmware-intel-graphics
+firmware-intel-misc
+firmware-intel-sound
+firmware-sof-signed
+firmware-iwlwifi
+firmware-realtek
+firmware-atheros
+firmware-brcm80211
+firmware-mediatek
+intel-microcode
+amd64-microcode

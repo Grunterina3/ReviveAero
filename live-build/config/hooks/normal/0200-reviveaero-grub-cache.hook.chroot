@@ -1,0 +1,17 @@
+#!/bin/sh
+# Cache the GRUB packages for both firmware types inside the image, so the
+# installer can set up the right one (UEFI with Secure Boot shim, or BIOS)
+# without a network connection. install-steps removes the cache afterwards.
+set -e
+CACHE=/var/cache/reviveaero/grub
+for set in efi bios; do
+    mkdir -p "$CACHE/$set/partial"
+done
+apt-get install -y --download-only --no-install-recommends \
+    -o Dir::Cache::archives="$CACHE/efi" \
+    grub-efi-amd64 grub-efi-amd64-signed shim-signed
+apt-get install -y --download-only --no-install-recommends \
+    -o Dir::Cache::archives="$CACHE/bios" \
+    grub-pc
+rm -rf "$CACHE/efi/partial" "$CACHE/bios/partial" "$CACHE"/*/lock
+ls -l "$CACHE"/*/

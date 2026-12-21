@@ -1,3 +1,9 @@
+reviveaero-branding (0.5.0) trixie; urgency=medium
+
+  * Phase 5: installer branding and settings, live session, ISO build.
+
+ -- ReviveAero Maintainers <maintainers@reviveaero.invalid>  Mon, 21 Dec 2026 04:31:23 +0000
+
 reviveaero-branding (0.4.0) trixie; urgency=medium
 
   * Phase 4: boot splash, GRUB and login themes, glass widgets, welcome

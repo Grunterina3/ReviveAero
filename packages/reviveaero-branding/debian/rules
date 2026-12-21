@@ -18,6 +18,7 @@ override_dh_auto_build:
 	cp _design/logo/reviveaero-emblem.svg build/hicolor/scalable/apps/reviveaero.svg
 	cp _design/logo/reviveaero-symbolic.svg build/hicolor/symbolic/apps/reviveaero-symbolic.svg
 	rsvg-convert -w 1000 _design/logo/reviveaero-wordmark.svg -o build/reviveaero-wordmark.png
+	sed 's/@VERSION@/$(shell dpkg-parsechangelog -S Version)/' kcm-about-distrorc.in > build/kcm-about-distrorc
 
 override_dh_auto_clean:
 	rm -rf build

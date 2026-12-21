@@ -2,3 +2,4 @@ _design/logo/*.svg          usr/share/reviveaero/logo/
 _design/tokens.json         usr/share/reviveaero/
 build/reviveaero-wordmark.png usr/share/reviveaero/logo/
 build/hicolor/*             usr/share/icons/hicolor/
+build/kcm-about-distrorc     etc/xdg/

@@ -30,4 +30,8 @@ Microsoft, Apple or other proprietary artwork, logos, sounds or fonts.
 | Weather data | Fetched at run time from Open-Meteo (CC BY 4.0, credited in the widget's settings); nothing bundled | open-meteo.com | — |
 | Konsole color scheme, Firefox theme | Written from tokens; Firefox frame image generated at build time | `packages/reviveaero-extras/` | CC-BY-SA-4.0 |
 
+| Installer branding (sidebar logo, window icon, welcome image) | Rendered at build time from the ReviveAero logo SVGs | `packages/reviveaero-calamares-settings/brandimg.py` | CC-BY-SA-4.0 |
+| Installer slideshow and stylesheet | Hand-written QML/QSS over the ReviveAero wallpapers; uses Calamares' own slideshow module at run time | `packages/reviveaero-calamares-settings/calamares/branding/reviveaero/` | GPL-3.0-or-later (code), CC-BY-SA-4.0 (text) |
+| Installer settings and install steps | Written for ReviveAero, following the module layout of Debian's calamares-settings-debian (ISC); no files copied | `packages/reviveaero-calamares-settings/` | GPL-3.0-or-later |
+
 The web-browser icon is a generic globe. Firefox's own icon is not replaced or imitated.

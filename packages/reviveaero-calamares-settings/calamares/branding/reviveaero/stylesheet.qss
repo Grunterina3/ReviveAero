@@ -1,0 +1,25 @@
+/* ReviveAero installer: glass sidebar and aqua accents. CC-BY-SA-4.0.
+   Buttons, fields and progress bars come from the ReviveAero Kvantum style. */
+
+#sidebarApp {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #1585C2, stop:0.45 #0B5E94, stop:1 #08436B);
+    border-right: 1px solid #4FC3F0;
+}
+
+#mainApp {
+    background: qlineargradient(x1:0, y1:0, x2:0, y2:1,
+        stop:0 #F4FBFF, stop:1 #E2F3FB);
+}
+
+#aboutButton, #debugButton {
+    color: #DDF4FF;
+    background: transparent;
+    border: none;
+}
+
+QLabel#welcomeLabel, #summaryTitle {
+    color: #0B4C78;
+    font-size: 18pt;
+    font-weight: 300;
+}

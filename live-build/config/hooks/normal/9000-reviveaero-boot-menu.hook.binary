@@ -1,0 +1,83 @@
+#!/bin/sh
+# Replace live-build's ISO boot menu with the ReviveAero GRUB theme.
+#
+# Runs in the binary stage (live-build runs binary hooks from the build or
+# binary directory; both are handled). Can also be run by hand:
+#   9000-reviveaero-boot-menu.hook.binary BINARY_DIR CHROOT_DIR
+# The original menu is kept as /boot/grub/grub-livebuild.cfg and offered as
+# "More boot options". If anything is missing, the original menu is left alone.
+set -e
+
+if [ $# -ge 2 ]; then B=$1; C=$2
+elif [ -d binary/boot/grub ]; then B=binary; C=chroot
+elif [ -d boot/grub ] && [ -d ../chroot ]; then B=.; C=../chroot
+else echo "reviveaero boot menu: binary tree not found, keeping live-build's menu"; exit 0; fi
+
+CFG="$B/boot/grub/grub.cfg"
+THEME="$C/usr/share/grub/themes/reviveaero"
+[ -f "$CFG" ] && [ -f "$THEME/theme.txt" ] || { echo "reviveaero boot menu: nothing to do"; exit 0; }
+
+KERNEL=$(cd "$B" && ls live/vmlinuz* 2>/dev/null | head -1)
+INITRD=$(cd "$B" && ls live/initrd.img* 2>/dev/null | head -1)
+[ -n "$KERNEL" ] && [ -n "$INITRD" ] || { echo "reviveaero boot menu: kernel not found"; exit 0; }
+
+# Reuse live-build's own kernel options for the live entry.
+APPEND=$(grep -m1 -E '^[[:space:]]*linux[[:space:]].*boot=live' "$CFG" |
+         sed -E 's/^[[:space:]]*linux[[:space:]]+[^[:space:]]+[[:space:]]*//')
+[ -n "$APPEND" ] || APPEND="boot=live components quiet splash username=aero hostname=reviveaero"
+
+mkdir -p "$B/boot/grub/themes"
+rm -rf "$B/boot/grub/themes/reviveaero"
+cp -r "$THEME" "$B/boot/grub/themes/"
+[ -f "$B/boot/grub/grub-livebuild.cfg" ] || cp "$CFG" "$B/boot/grub/grub-livebuild.cfg"
+
+T=/boot/grub/themes/reviveaero
+{
+cat <<HEAD
+# ReviveAero live boot menu (written by the 9000-reviveaero-boot-menu hook).
+set default=0
+set timeout=10
+set timeout_style=menu
+
+insmod part_gpt
+insmod part_msdos
+insmod all_video
+insmod gfxterm
+insmod gfxmenu
+insmod png
+
+set gfxmode=1920x1080,1600x900,1366x768,1280x1024,1024x768,auto
+set gfxpayload=keep
+HEAD
+for f in "$B$T"/*.pf2; do echo "loadfont $T/$(basename "$f")"; done
+cat <<BODY
+terminal_output gfxterm
+set theme=$T/theme.txt
+export theme
+
+menuentry "Start ReviveAero" --class reviveaero {
+    linux /$KERNEL $APPEND
+    initrd /$INITRD
+}
+menuentry "Start ReviveAero (safe graphics)" --class reviveaero {
+    linux /$KERNEL $APPEND nomodeset
+    initrd /$INITRD
+}
+menuentry "Install ReviveAero" --class reviveaero {
+    linux /$KERNEL $APPEND reviveaero.install
+    initrd /$INITRD
+}
+menuentry "More boot options" --class recovery {
+    configfile /boot/grub/grub-livebuild.cfg
+}
+if [ "\${grub_platform}" = "efi" ]; then
+    menuentry "UEFI Firmware Settings" --class uefi-firmware {
+        fwsetup
+    }
+fi
+menuentry "Power off" --class shutdown {
+    halt
+}
+BODY
+} > "$CFG"
+echo "reviveaero boot menu: wrote $CFG ($KERNEL, $INITRD)"

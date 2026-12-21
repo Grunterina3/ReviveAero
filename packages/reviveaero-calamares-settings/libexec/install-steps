@@ -1,0 +1,75 @@
+#!/bin/sh
+# ReviveAero install steps, run by Calamares (shellprocess, outside the chroot).
+#
+#   install-steps prepare ROOT   after the image is copied: speed up dpkg
+#   install-steps target  ROOT   after users are set up: GRUB packages,
+#                                encryption, keyboard, remove live-only parts
+#   install-steps finish  ROOT   before unmounting: undo the dpkg speed-up
+#
+# GPL-3.0-or-later.
+set -eu
+STEP=$1
+ROOT=${2:?target root missing}
+[ -d "$ROOT/etc" ] || { echo "install-steps: $ROOT is not a system root" >&2; exit 1; }
+in_target() { DEBIAN_FRONTEND=noninteractive chroot "$ROOT" "$@"; }
+installed() { in_target dpkg-query -W -f='${db:Status-Abbrev}' "$1" 2>/dev/null | grep -q '^ii'; }
+
+case "$STEP" in
+prepare)
+    echo force-unsafe-io > "$ROOT/etc/dpkg/dpkg.cfg.d/reviveaero-installer-unsafe-io"
+    ;;
+
+target)
+    # 1. Bootloader packages. The image carries both GRUB platforms' binaries
+    #    and a cache of the packages for each firmware type (UEFI: grub-efi-amd64
+    #    with the signed shim for Secure Boot; BIOS: grub-pc), so this needs no
+    #    network. Calamares' bootloader step then runs grub-install.
+    if [ -d /sys/firmware/efi ]; then fw=efi; else fw=bios; fi
+    cache=/var/cache/reviveaero/grub/$fw
+    if ls "$ROOT$cache"/*.deb >/dev/null 2>&1; then
+        echo "Installing GRUB packages for $fw firmware"
+        printf '%s\n' 'grub-pc grub-pc/install_devices multiselect' \
+                      'grub-pc grub-pc/install_devices_empty boolean true' \
+                      'grub-efi-amd64 grub2/update_nvram boolean true' | in_target debconf-set-selections
+        in_target sh -c "apt-get install -y --no-download $cache/*.deb" ||
+            echo "warning: could not install the $fw GRUB packages; grub-install still runs next"
+    else
+        echo "warning: no cached GRUB packages for $fw firmware"
+    fi
+    rm -rf "$ROOT/var/cache/reviveaero/grub"
+
+    # 2. Encrypted root: keep the initramfs (which may hold a key) private.
+    if grep -qs '^[^#]' "$ROOT/etc/crypttab"; then
+        mkdir -p "$ROOT/etc/initramfs-tools/conf.d"
+        echo UMASK=0077 > "$ROOT/etc/initramfs-tools/conf.d/reviveaero-permissions"
+    fi
+
+    # 3. Keyboard layout for Plasma (Wayland reads kxkbrc, not /etc/default/keyboard).
+    if [ -r "$ROOT/etc/default/keyboard" ]; then
+        layout=$(sed -n 's/^XKBLAYOUT="\{0,1\}\([^"]*\)"\{0,1\}/\1/p' "$ROOT/etc/default/keyboard")
+        variant=$(sed -n 's/^XKBVARIANT="\{0,1\}\([^"]*\)"\{0,1\}/\1/p' "$ROOT/etc/default/keyboard")
+        if [ -n "$layout" ]; then
+            mkdir -p "$ROOT/etc/xdg"
+            { echo "[Layout]"; echo "LayoutList=$layout"; [ -n "$variant" ] && echo "VariantList=$variant"; echo "Use=true"; } \
+                > "$ROOT/etc/xdg/kxkbrc"
+        fi
+    fi
+
+    # 4. Remove the live-session and installer packages.
+    remove=""
+    for p in live-boot live-boot-initramfs-tools live-config live-config-systemd live-tools \
+             calamares reviveaero-calamares-settings; do
+        installed "$p" && remove="$remove $p"
+    done
+    # shellcheck disable=SC2086
+    [ -z "$remove" ] || in_target apt-get purge -y $remove
+    ;;
+
+finish)
+    rm -f "$ROOT/etc/dpkg/dpkg.cfg.d/reviveaero-installer-unsafe-io"
+    sync
+    ;;
+
+*)
+    echo "usage: install-steps prepare|target|finish ROOT" >&2; exit 2 ;;
+esac

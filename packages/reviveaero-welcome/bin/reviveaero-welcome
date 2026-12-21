@@ -135,6 +135,19 @@ class Backend(QObject):
         if cmd and shutil.which(cmd[0]):
             subprocess.Popen(cmd, start_new_session=True)
 
+    @Property(bool, constant=True)
+    def liveSession(self):
+        """True when running from the live image (the installer is available)."""
+        try:
+            live = "boot=live" in pathlib.Path("/proc/cmdline").read_text()
+        except OSError:
+            live = False
+        return (live or os.environ.get("REVIVEAERO_FORCE_LIVE") == "1") and bool(shutil.which("reviveaero-install"))
+
+    @Slot()
+    def installSystem(self):
+        subprocess.Popen(["reviveaero-install"], start_new_session=True)
+
     @Property(str, constant=True)
     def backgroundImage(self):
         for size in ("1920x1080", "1920x1200"):

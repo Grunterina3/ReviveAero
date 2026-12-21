@@ -1,6 +1,6 @@
 #!/bin/sh
 set -e
-if [ "$1" = configure ] && [ -d /boot/grub ]; then
+if [ "$1" = configure ] && [ -d /boot ]; then
     rm -rf /boot/grub/themes/reviveaero
     mkdir -p /boot/grub/themes
     cp -r /usr/share/grub/themes/reviveaero /boot/grub/themes/

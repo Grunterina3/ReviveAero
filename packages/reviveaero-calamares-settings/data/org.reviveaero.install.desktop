@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=Install ReviveAero
+GenericName=System installer
+Comment=Install ReviveAero to this computer's disk
+Exec=reviveaero-install
+Icon=reviveaero
+Terminal=false
+Categories=Qt;System;
+Keywords=install;installer;calamares;reviveaero;disk;
+StartupWMClass=calamares

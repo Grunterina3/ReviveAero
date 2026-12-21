@@ -1,0 +1,7 @@
+# Plasma's "About this System" page (System Settings, Info Center).
+# The system stays Debian underneath (/etc/os-release is unchanged); this
+# adds the ReviveAero logo and name as the variant.
+[General]
+LogoPath=/usr/share/icons/hicolor/256x256/apps/reviveaero.png
+Website=https://github.com/OWNER/reviveaero
+Variant=ReviveAero @VERSION@

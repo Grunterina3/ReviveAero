@@ -1,0 +1,15 @@
+.TH REVIVEAERO-INSTALL 1 "2026" "ReviveAero" "User Commands"
+.SH NAME
+reviveaero-install \- start the ReviveAero installer from the live session
+.SH SYNOPSIS
+.B reviveaero-install
+.RI [ calamares-options ]
+.SH DESCRIPTION
+Starts the Calamares installer as root while keeping access to the live
+user's Wayland or X11 display, and gives it the ReviveAero look.
+Options are passed on to
+.BR calamares (8).
+.PP
+Booting the live image with the kernel option
+.B reviveaero.install
+opens the installer as soon as the desktop has started.

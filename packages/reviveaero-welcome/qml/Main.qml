@@ -110,9 +110,22 @@ Window {
             Heading { text: "Welcome to ReviveAero"; font.pixelSize: 36 }
             Body { width: 560; text: "Glass, water, sky and optimism, on a solid Debian base. This short tour sets up your wallpaper and visual effects, and shows you where everything is. It takes about a minute." }
             Row {
+                visible: !backend.liveSession
                 spacing: 12
                 ShineBar { width: 260; height: 14; value: -1; animate: win.animate; anchors.verticalCenter: parent.verticalCenter }
                 Body { text: "Getting your desktop ready"; anchors.verticalCenter: parent.verticalCenter; font.pixelSize: 13 }
+            }
+            Rectangle {   // live image: offer the installer
+                visible: backend.liveSession
+                width: 560; height: 86; radius: 12
+                color: Qt.rgba(0.78, 0.95, 0.42, 0.22); border.color: Qt.rgba(0.49, 0.77, 0.10, 0.6)
+                Column {
+                    x: 18; anchors.verticalCenter: parent.verticalCenter; width: 330; spacing: 2
+                    Text { text: "You're trying ReviveAero live"; color: win.ink; font.family: "Open Sans"; font.pixelSize: 16; font.weight: Font.DemiBold }
+                    Body { width: parent.width; font.pixelSize: 13; text: "Nothing is saved until you install it. Look around, then install when you're ready." }
+                }
+                PillButton { kind: "lime"; text: "Install ReviveAero"; anchors { right: parent.right; rightMargin: 18; verticalCenter: parent.verticalCenter }
+                             onClicked: backend.installSystem() }
             }
         }
     }

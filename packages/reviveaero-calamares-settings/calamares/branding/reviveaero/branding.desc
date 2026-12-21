@@ -1,0 +1,40 @@
+# ReviveAero installer branding. CC-BY-SA-4.0 (images), GPL-3.0-or-later (QML).
+---
+componentName: reviveaero
+
+welcomeStyleCalamares: false
+welcomeExpandingLogo: true
+
+windowExpanding: normal
+windowSize: 960px,640px
+windowPlacement: center
+
+sidebar: widget
+navigation: widget
+
+strings:
+    productName:         ReviveAero
+    shortProductName:    ReviveAero
+    version:             "@VERSION@ (Debian 13)"
+    shortVersion:        "@VERSION@"
+    versionedName:       ReviveAero @VERSION@
+    shortVersionedName:  ReviveAero @VERSION@
+    bootloaderEntryName: ReviveAero
+    productUrl:          https://github.com/OWNER/reviveaero
+    supportUrl:          https://github.com/OWNER/reviveaero/issues
+    knownIssuesUrl:      https://github.com/OWNER/reviveaero/issues
+    releaseNotesUrl:     https://github.com/OWNER/reviveaero/releases
+
+images:
+    productLogo:         "logo.png"
+    productIcon:         "icon.png"
+    productWelcome:      "welcome.png"
+
+slideshow:     "show.qml"
+slideshowAPI:  2
+
+style:
+   SidebarBackground:        "#0B4C78"
+   SidebarText:              "#FFFFFF"
+   SidebarTextCurrent:       "#03294A"
+   SidebarBackgroundCurrent: "#7FDBFF"

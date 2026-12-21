@@ -1,0 +1,9 @@
+calamares/settings.conf                          etc/calamares/
+calamares/modules/*.conf                         etc/calamares/modules/
+calamares/branding/reviveaero/show.qml           etc/calamares/branding/reviveaero/
+calamares/branding/reviveaero/stylesheet.qss     etc/calamares/branding/reviveaero/
+build/branding/*                                 etc/calamares/branding/reviveaero/
+libexec/install-steps                            usr/libexec/reviveaero/
+bin/reviveaero-install                           usr/bin/
+data/org.reviveaero.install.desktop              usr/share/applications/
+live/9100-reviveaero-live                        usr/lib/live/config/

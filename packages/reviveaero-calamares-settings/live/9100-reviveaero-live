@@ -1,0 +1,39 @@
+#!/bin/sh
+# live-config component (runs at each live boot, never on an installed system):
+# log the live user straight into Plasma (Wayland) and put an
+# "Install ReviveAero" icon on the desktop. GPL-3.0-or-later.
+. /lib/live/config.sh 2>/dev/null || true
+
+LIVE_USERNAME=${LIVE_USERNAME:-aero}
+id "$LIVE_USERNAME" >/dev/null 2>&1 || exit 0
+
+mkdir -p /etc/sddm.conf.d
+cat > /etc/sddm.conf.d/zz-reviveaero-live.conf <<CONF
+[Autologin]
+User=$LIVE_USERNAME
+Session=plasma
+Relogin=false
+CONF
+
+home=$(getent passwd "$LIVE_USERNAME" | cut -d: -f6)
+if [ -n "$home" ]; then
+    desk="$home/Desktop"
+    mkdir -p "$desk"
+    cp /usr/share/applications/org.reviveaero.install.desktop "$desk/"
+    chmod +x "$desk/org.reviveaero.install.desktop"
+    chown -R "$LIVE_USERNAME:" "$desk"
+fi
+
+# Booted with "reviveaero.install": open the installer as soon as Plasma starts.
+if grep -qw reviveaero.install /proc/cmdline; then
+    mkdir -p /etc/xdg/autostart
+    cat > /etc/xdg/autostart/org.reviveaero.install-now.desktop <<AUTO
+[Desktop Entry]
+Type=Application
+Name=Install ReviveAero
+Exec=reviveaero-install
+OnlyShowIn=KDE;
+NoDisplay=true
+X-KDE-autostart-phase=2
+AUTO
+fi

@@ -1,8 +1,8 @@
 name: Build ISO
 
-# Draft from phase 1, finalised in phase 5.
-# Manual runs upload the ISO as a workflow artifact; pushing a tag like
-# v0.1.0 also publishes it as a GitHub Release asset (must be < 2 GiB).
+# Builds the ReviveAero live ISO with live-build in a Debian trixie container.
+# Manual runs ("Run workflow") upload the ISO as a workflow artifact; pushing a
+# tag like v0.5.0 also attaches it to a GitHub Release (must be under 2 GiB).
 
 on:
   workflow_dispatch:
@@ -19,7 +19,7 @@ jobs:
   iso:
     needs: debs
     runs-on: ubuntu-24.04
-    timeout-minutes: 120
+    timeout-minutes: 150
     steps:
       - uses: actions/checkout@v4
 
@@ -34,29 +34,52 @@ jobs:
           name: reviveaero-debs
           path: live-build/config/packages.chroot
 
-      - name: Build ISO with live-build (Debian trixie, privileged container)
+      - name: Check that every listed package exists in Debian trixie
+        run: |
+          docker run --rm -v "$PWD:/src" -w /src/live-build debian:trixie bash -euc '
+            sed -i "s/^Components: main$/Components: main contrib non-free-firmware/" /etc/apt/sources.list.d/debian.sources
+            apt-get update -qq
+            missing=""
+            for p in $(grep -hvE "^[[:space:]]*(#|$)" config/package-lists/*.list.chroot | grep -v "^reviveaero-"); do
+              apt-cache show "$p" >/dev/null 2>&1 || missing="$missing $p"
+            done
+            if [ -n "$missing" ]; then echo "::error::Not in Debian trixie:$missing"; exit 1; fi
+            echo "all listed packages found"
+          '
+
+      - name: Build ISO with live-build (privileged trixie container)
         run: |
           docker run --rm --privileged -v "$PWD:/src" -w /src/live-build debian:trixie bash -euxc '
             apt-get update
-            apt-get install -y --no-install-recommends live-build debootstrap \
-              squashfs-tools xorriso grub-pc-bin grub-efi-amd64-bin mtools dosfstools ca-certificates
+            apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso \
+              grub-pc-bin grub-efi-amd64-bin mtools dosfstools ca-certificates cpio zstd xz-utils
             lb config
             lb build
             ls -la *.iso
           '
 
-      - name: Check size and checksum
+      - name: Keep the build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: live-build-log
+          path: live-build/build.log
+          retention-days: 7
+
+      - name: Check size and write checksum
         id: iso
         run: |
           ISO=$(ls live-build/*.iso | head -1)
           SIZE=$(stat -c %s "$ISO")
           echo "ISO: $ISO ($((SIZE / 1048576)) MiB)"
+          echo "### ISO size: $((SIZE / 1048576)) MiB" >> "$GITHUB_STEP_SUMMARY"
           if [ "$SIZE" -ge 2147483648 ]; then
-            echo "::error::ISO is $((SIZE / 1048576)) MiB; GitHub release assets must be under 2 GiB"
+            echo "::error::ISO is $((SIZE / 1048576)) MiB; GitHub release files must be under 2 GiB"
             exit 1
           fi
-          NAME="reviveaero-${GITHUB_REF_NAME//\//-}-amd64.iso"
-          mv "$ISO" "$NAME"
+          VERSION=$(sed -n '1s/.*(\(.*\)).*/\1/p' packages/reviveaero-desktop/debian/changelog)
+          NAME="reviveaero-${VERSION}-amd64.iso"
+          sudo mv "$ISO" "$NAME"
           sha256sum "$NAME" > "$NAME.sha256"
           echo "name=$NAME" >> "$GITHUB_OUTPUT"
 
