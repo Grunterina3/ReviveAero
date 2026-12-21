@@ -1,0 +1,10 @@
+#!/bin/sh
+# Plasma's "About this System" branding lives in /etc/xdg/kcm-about-distrorc,
+# which Debian's own packages may also ship: divert theirs while we are installed.
+set -e
+if [ "$1" = install ] || [ "$1" = upgrade ]; then
+    dpkg-divert --package reviveaero-branding --add --rename \
+        --divert /etc/xdg/kcm-about-distrorc.debian /etc/xdg/kcm-about-distrorc
+fi
+#DEBHELPER#
+exit 0

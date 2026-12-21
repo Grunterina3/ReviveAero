@@ -7,7 +7,7 @@ log=$(mktemp)
 "$@" 2>&1 | tee "$log"
 status=${PIPESTATUS[0]}
 if [ "$status" -ne 0 ]; then
-    m=$(tail -40 "$log"); m=${m//'%'/'%25'}; m=${m//$'\r'/}; m=${m//$'\n'/'%0A'}
+    m=$( { grep -iE "trying to overwrite|dpkg: error|^E: |error:|Error:" "$log" | head -15; echo "--- last lines ---"; tail -25 "$log"; } ); m=${m//'%'/'%25'}; m=${m//$'\r'/}; m=${m//$'\n'/'%0A'}
     echo "::error title=$label failed (exit $status)::$m"
 fi
 rm -f "$log"

@@ -1,0 +1,8 @@
+#!/bin/sh
+set -e
+if [ "$1" = remove ] || [ "$1" = abort-install ] || [ "$1" = disappear ]; then
+    dpkg-divert --package reviveaero-branding --remove --rename \
+        --divert /etc/xdg/kcm-about-distrorc.debian /etc/xdg/kcm-about-distrorc
+fi
+#DEBHELPER#
+exit 0
