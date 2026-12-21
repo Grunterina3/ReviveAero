@@ -133,7 +133,7 @@ win = f"""
 <text x="712" y="149" {FONT} font-size="15" font-weight="600" fill="#0B2A44" filter="url(#tshadow)">Welcome to ReviveAero</text>
 """
 # Caption buttons: rounded rectangles, wider close button, glassy two-tone fill.
-CAPTION = [("min", 1388, 32), ("max", 1424, 32), ("close", 1460, 50)]
+CAPTION = [("min", 1376, 32), ("max", 1416, 32), ("close", 1456, 50)]
 BTN_Y, BTN_H = 130, 24
 for sym, x, w in CAPTION:
     close = sym == "close"
