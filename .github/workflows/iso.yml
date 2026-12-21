@@ -49,7 +49,7 @@ jobs:
 
       - name: Build ISO with live-build (privileged trixie container)
         run: |
-          docker run --rm --privileged -v "$PWD:/src" -w /src/live-build debian:trixie bash -euxc '
+          tools/ci-run.sh "live-build" docker run --rm --privileged -v "$PWD:/src" -w /src/live-build debian:trixie bash -euxc '
             apt-get update
             apt-get install -y --no-install-recommends live-build debootstrap squashfs-tools xorriso \
               grub-pc-bin grub-efi-amd64-bin mtools dosfstools ca-certificates cpio zstd xz-utils

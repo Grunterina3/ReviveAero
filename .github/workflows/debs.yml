@@ -28,17 +28,19 @@ jobs:
         # with the streak overlay, the Aurorae frame) are regenerated but not
         # byte-compared: PNG/zlib/Pillow versions change their bytes, not the
         # picture. Every other generated file must match exactly.
+        shell: bash
         run: |
-          git config --global --add safe.directory "$GITHUB_WORKSPACE"
-          tools/gen-all.sh
-          git diff --stat
+          # report problems as annotations (readable without signing in)
+          note() { local m="${2//'%'/'%25'}"; m="${m//$'\n'/'%0A'}"; echo "::$1::$m"; }
+          git config --global --add safe.directory "$GITHUB_WORKSPACE" || true
+          if ! out=$(tools/gen-all.sh 2>&1); then note error "gen-all.sh failed: $(echo "$out" | tail -30)"; exit 1; fi
+          git diff --stat || true
           bad=0
           for f in $(git diff --name-only); do
             case "$f" in
-              design/textures/*.png|packages/reviveaero-plasma-theme/desktoptheme/*.svgz|\
-              packages/reviveaero-window-decoration/aurorae/themes/*/decoration.svg)
+              design/textures/*.png|packages/reviveaero-plasma-theme/desktoptheme/*.svgz|packages/reviveaero-window-decoration/aurorae/themes/*/decoration.svg)
                 echo "::notice file=$f::raster bytes differ (expected across library versions)" ;;
-              *) echo "::error file=$f::differs from its generator; run tools/gen-all.sh and commit"; bad=1 ;;
+              *) note error "$f differs from its generator:$(git diff -- "$f" | head -40)"; bad=1 ;;
             esac
           done
           exit $bad
@@ -49,13 +51,13 @@ jobs:
           gresource list /usr/lib/x86_64-linux-gnu/libgtk-4.so.1 | grep -x /org/gtk/libgtk/theme/Default/Default-light.css
 
       - name: Build all ReviveAero packages
-        run: LINTIAN=1 tools/build-debs.sh
+        run: LINTIAN=1 tools/ci-run.sh "Package build" tools/build-debs.sh
 
       - name: Check every package installs and removes cleanly
         # Installs into this container (no Plasma here, so dependencies are
         # resolved from Debian), then purges and checks nothing is left behind.
         run: |
-          apt-get install -y ./out/debs/*.deb
+          tools/ci-run.sh "Install test" apt-get install -y ./out/debs/*.deb
           dpkg -l 'reviveaero-*' | grep '^ii'
           apt-get purge -y 'reviveaero-*'
           if dpkg -l 'reviveaero-*' 2>/dev/null | grep -q '^ii'; then exit 1; fi
