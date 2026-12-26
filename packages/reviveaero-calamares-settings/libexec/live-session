@@ -1,10 +1,9 @@
 #!/bin/sh
-# live-config component (runs at each live boot, never on an installed system):
-# log the live user straight into Plasma (Wayland) and put an
-# "Install ReviveAero" icon on the desktop. GPL-3.0-or-later.
-# (sourcing a missing file would end the script, so check first)
-[ -r /lib/live/config.sh ] && . /lib/live/config.sh
-
+# Prepare the live session, started by reviveaero-live.service before the
+# login screen (never on an installed system): log the live user straight into
+# Plasma (Wayland) and put an "Install ReviveAero" icon on the desktop.
+# GPL-3.0-or-later.
+LIVE_USERNAME=$(tr ' ' '\n' < /proc/cmdline | sed -n 's/^\(live-config\.\)\{0,1\}username=//p' | tail -1)
 LIVE_USERNAME=${LIVE_USERNAME:-aero}
 id "$LIVE_USERNAME" >/dev/null 2>&1 || exit 0
 

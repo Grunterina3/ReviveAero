@@ -9,5 +9,8 @@ override_dh_auto_build:
 	cp calamares/branding/reviveaero/branding.desc _design/textures/glass-streaks.png build/branding/
 	sed -i 's/@VERSION@/$(VERSION)/g' build/branding/branding.desc
 
+override_dh_installsystemd:
+	dh_installsystemd --name=reviveaero-live
+
 override_dh_auto_clean:
 	rm -rf build

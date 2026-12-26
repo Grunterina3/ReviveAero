@@ -6,4 +6,4 @@ build/branding/*                                 etc/calamares/branding/reviveae
 libexec/install-steps                            usr/libexec/reviveaero/
 bin/reviveaero-install                           usr/bin/
 data/*.desktop                                   usr/share/applications/
-live/9100-reviveaero-live                        usr/lib/live/config/
+libexec/live-session                             usr/libexec/reviveaero/

@@ -150,7 +150,7 @@ if up:
     time.sleep(6)
     (out / "kwin.txt").write_text(ga.sh("dbus-send --session --print-reply --dest=org.kde.KWin /Effects org.freedesktop.DBus.Properties.Get string:org.kde.kwin.Effects string:loadedEffects; "
         ""
-        "dbus-send --session --print-reply --dest=org.kde.KWin /KWin org.kde.KWin.supportInformation; cat ~/.config/kwinrc; grep -ls calamares /usr/share/applications/*; ls -la ~/Desktop /usr/local/share/applications /usr/lib/live/config /var/lib/live/config; cat /etc/sddm.conf.d/*; ls -la /var/log/live; reviveaero-effects status", user=True))
+        "dbus-send --session --print-reply --dest=org.kde.KWin /KWin org.kde.KWin.supportInformation; cat ~/.config/kwinrc; grep -ls calamares /usr/share/applications/*; ls -la ~/Desktop /usr/local/share/applications /usr/lib/live/config /var/lib/live/config; cat /etc/sddm.conf.d/*; systemctl status reviveaero-live --no-pager; reviveaero-effects status", user=True))
     time.sleep(3); shot("04-desktop-full-glass")
     click(24, H - 20); time.sleep(4); shot("05-start-menu")
     move(330, H - 300); time.sleep(1.5); shot("05b-start-menu-hover")

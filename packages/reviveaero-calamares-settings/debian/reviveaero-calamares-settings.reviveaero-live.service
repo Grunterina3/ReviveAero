@@ -1,0 +1,13 @@
+[Unit]
+Description=Prepare the ReviveAero live session
+ConditionKernelCommandLine=boot=live
+After=live-config.service local-fs.target
+Before=display-manager.service
+
+[Service]
+Type=oneshot
+RemainAfterExit=yes
+ExecStart=/usr/libexec/reviveaero/live-session
+
+[Install]
+WantedBy=multi-user.target

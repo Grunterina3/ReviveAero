@@ -147,7 +147,7 @@ removal (Plymouth default theme, GRUB theme drop-in, SDDM drop-in).
   - partitioning defaults: ext4 (btrfs, xfs offered), swap file, LUKS1 so GRUB can unlock it
   - glass branding: aqua sidebar, stylesheet, 5-slide slideshow over the wallpapers; versioned QML
     imports load in Calamares built with Qt 5 or Qt 6. Version strings are stamped at build time.
-- **Live session**: a live-config component logs user `aero` into Plasma (Wayland), puts
+- **Live session**: a boot service (`reviveaero-live.service`) logs user `aero` into Plasma (Wayland), puts
   "Install ReviveAero" on the desktop, and opens the installer at once when booted with
   `reviveaero.install`. The welcome app shows an Install button in the live session.
 - **ISO boot menu**: a binary hook replaces live-build's menu with the ReviveAero GRUB theme

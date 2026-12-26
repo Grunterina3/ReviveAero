@@ -9,7 +9,7 @@ Installer settings and branding for the ReviveAero live image (Calamares 3.3).
 - `libexec/install-steps`: steps run by `shellprocess` (BIOS→grub-pc switch from a
   cached .deb, LUKS initramfs permissions, Plasma keyboard layout, purge live tools)
 - `bin/reviveaero-install`: starts Calamares as root on the live user's display
-- `live/9100-reviveaero-live`: live-config component: SDDM autologin, desktop icon,
+- `libexec/live-session`, run by `reviveaero-live.service` on live boots only: SDDM autologin, desktop icon,
   and `reviveaero.install` boot option
 
 Preview: `tools/preview/slideshow-preview.py`.
