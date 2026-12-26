@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=Install ReviveAero
+Comment=Gives the running installer its window icon
+Exec=reviveaero-install
+Icon=reviveaero
+Terminal=false
+NoDisplay=true

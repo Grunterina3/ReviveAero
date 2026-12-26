@@ -2,7 +2,7 @@ name: Boot test in QEMU
 
 # Boots an ISO on BIOS and UEFI, photographs each stage, and pushes the
 # pictures to the screenshots-bios / screenshots-uefi branches.
-# Runs by hand, after every ISO build (called from iso.yml), or on a push to
+# Runs by hand, or on a push to iso-test (plain test of the newest ISO) or
 # the boot-test branch. The boot-test branch is the quick loop: it boots the
 # newest ISO built so far, installs this commit's packages into the running
 # live system, starts a fresh session and photographs that.
@@ -11,7 +11,7 @@ on:
   workflow_dispatch:
   workflow_call:
   push:
-    branches: [boot-test]
+    branches: [boot-test, iso-test]
 
 permissions:
   contents: write

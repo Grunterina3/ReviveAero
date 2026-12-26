@@ -178,6 +178,8 @@ def shadow_frame(atlas, ids, *, S, color="#06305E", strength=0.45, radius_in=0, 
         if glow:
             st = [(0, glow[0], glow[1]), (0.35, color, a * 0.45), (1, color, 0)]
         return st
+    for side in ("top", "bottom", "left", "right"):      # without these Plasma draws the shadow inside the edge
+        hint(atlas, f"shadow-hint-{side}-margin", S, S)
     a = strength
     pos = {"topleft": (x0, y0, S, S), "top": (x0 + S, y0, 8, S), "topright": (x0 + S + 8, y0, S, S),
            "left": (x0, y0 + S, S, 8), "right": (x0 + S + 8, y0 + S, S, 8),

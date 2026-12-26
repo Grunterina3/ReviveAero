@@ -418,6 +418,9 @@ def actions():
     put(A, "media-seek-forward", ball(BLUE, mk("M18 18 L33 31 L18 44 Z M34 18 L49 31 L34 44 Z")))
     put(A, "media-seek-backward", ball(BLUE, rot(mk("M18 18 L33 31 L18 44 Z M34 18 L49 31 L34 44 Z"), 180)))
     put(A, "media-eject", ball(BLUE, mk("M32 15 L47 32 H17 Z M17 38 H47 V44 H17 Z")))
+    for n, ic in (("high", speaker(2)), ("medium", speaker(2)), ("low", speaker(1)), ("off", speaker(0)), ("muted", speaker(0, True))):
+        put(S, f"audio-volume-{n} audio-volume-{n}-symbolic", ic)
+    put(S, "audio-ready audio-ready-symbolic", speaker(2))
     put(A, "player-volume", speaker(2))
     put(A, "player-volume-muted", speaker(0, True))
     put(A, "system-shutdown", ball(RED, power))

@@ -38,7 +38,7 @@ def panel_background(solid):
     """The taskbar: clear tinted glass, a bright upper half with a hard
     horizon, deep below it, light welling up from the bottom."""
     at = Atlas(); B, W, H = 4, 104, 56
-    body = [(0, "#EAF8FF", .72), (.45, "#4BA6E0", .70), (.47, "#043A6B", .82), (.80, "#0A5A99", .77), (1, "#2F9FE0", .78)]
+    body = [(0, "#EAF8FF", .78), (.45, "#4BA6E0", .78), (.47, "#043A6B", .87), (.80, "#0A5A99", .83), (1, "#2F9FE0", .84)]
     svg = glass_svg(W, H, 0, body, [(DARK, .62), (LIGHT, .72)], under=("#2B7FBC", .97) if solid else None)
     raster_frame(at, ids(), svg, B, W, H); masks(at, B, 0, W, H)
     shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=12, strength=.42)

@@ -15,6 +15,14 @@ Session=plasma
 Relogin=false
 CONF
 
+# One installer entry is enough: hide Calamares' own "Install System".
+mkdir -p /usr/local/share/applications
+for f in $(grep -lsE '^Exec=.*calamares' /usr/share/applications/*.desktop); do
+    case "$f" in */org.reviveaero.*|*/io.calamares.calamares.desktop) continue ;; esac
+    printf '[Desktop Entry]\nType=Application\nName=Install System\nExec=true\nNoDisplay=true\n' \
+        > "/usr/local/share/applications/${f##*/}"
+done
+
 home=$(getent passwd "$LIVE_USERNAME" | cut -d: -f6)
 if [ -n "$home" ]; then
     desk="$home/Desktop"

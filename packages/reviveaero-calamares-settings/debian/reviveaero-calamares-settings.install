@@ -5,5 +5,5 @@ calamares/branding/reviveaero/stylesheet.qss     etc/calamares/branding/reviveae
 build/branding/*                                 etc/calamares/branding/reviveaero/
 libexec/install-steps                            usr/libexec/reviveaero/
 bin/reviveaero-install                           usr/bin/
-data/org.reviveaero.install.desktop              usr/share/applications/
+data/*.desktop                                   usr/share/applications/
 live/9100-reviveaero-live                        usr/lib/live/config/
