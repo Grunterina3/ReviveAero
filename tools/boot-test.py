@@ -3,7 +3,9 @@
 
 usage: boot-test.py ISO bios|uefi OUTDIR
 Drives the VM over QMP (keys, mouse, screenshots) and runs commands inside it
-through the QEMU guest agent that the live image ships.
+through the QEMU guest agent that the live image ships. With DEBS=disc.img in
+the environment, the packages on that disc are installed into the running live
+system first and a fresh session is started (quick look at theme changes).
 """
 import base64, json, os, pathlib, socket, subprocess, sys, tempfile, time
 
@@ -19,6 +21,9 @@ cmd = ["qemu-system-x86_64", "-m", "6144", "-smp", "4", "-cdrom", iso, "-boot", 
        "-nic", "user,model=virtio-net-pci", "-serial", f"file:{out}/serial.log"]
 if os.path.exists("/dev/kvm"):
     cmd += ["-accel", "kvm", "-cpu", "host"]
+DEBS = os.environ.get("DEBS")
+if DEBS:
+    cmd += ["-drive", f"file={DEBS},format=raw,if=virtio,readonly=on"]
 if fw == "uefi":
     cmd += ["-bios", "/usr/share/ovmf/OVMF.fd"]
 vm = subprocess.Popen(cmd)
@@ -122,6 +127,19 @@ for _ in range(60):
         break
     time.sleep(2)
 time.sleep(25)
+if up and DEBS:
+    log = ga.sh("mkdir -p /mnt/d; mount /dev/vda /mnt/d; apt-get update -q 2>&1 | tail -3; "
+                "DEBIAN_FRONTEND=noninteractive apt-get install -y -q --reinstall --no-install-recommends "
+                "-o Dpkg::Options::=--force-confnew $(ls /mnt/d/*.deb) 2>&1 | tail -60", limit=600)
+    log += ga.sh("echo ---PLYMOUTH; plymouth-set-default-theme; ls -l /usr/share/plymouth/themes/ /etc/alternatives/default.plymouth; cat /etc/plymouth/plymouthd.conf; "
+                 "find /usr/lib -path '*plymouth*' -name '*.so' | xargs dpkg -S; lsinitramfs /boot/initrd.img-* | grep -i plymouth; sed -n 1,200p /usr/share/initramfs-tools/hooks/plymouth", limit=120)
+    (out / "install.txt").write_text(log)
+    ga.sh("systemctl stop sddm; pkill -u aero; sleep 2; cd /home/aero && rm -rf .config .cache .local/share/kscreen .local/share/plasma* .local/share/k* .local/state; systemctl start sddm")
+    for _ in range(60):
+        time.sleep(2)
+        if ga.sh("pgrep -u aero -x plasmashell").strip():
+            break
+    time.sleep(30)
 shot("03-first-desktop")
 if up:
     (out / "log.txt").write_text(ga.sh(
@@ -131,7 +149,11 @@ if up:
     ga.sh("(kwriteconfig6 --file kwinrc --group Compositing --key LatencyPolicy Low; reviveaero-effects on) >/dev/null 2>&1", user=True)
     time.sleep(6)
     shot("04-desktop-full-glass")
-    click(24, H - 20); time.sleep(4); shot("05-start-menu"); key("esc"); time.sleep(1)
+    click(24, H - 20); time.sleep(4); shot("05-start-menu")
+    move(330, H - 300); time.sleep(1.5); shot("05b-start-menu-hover")
+    click(80, H - 125); time.sleep(3); shot("05c-all-programs")
+    for k in "kat": key(k)
+    time.sleep(3); shot("05d-search"); key("esc"); key("esc"); time.sleep(1)
     ga.sh("dolphin /usr/share/wallpapers >/dev/null 2>&1 &", user=True, wait=False); time.sleep(10); shot("06-files")
     ga.sh("systemsettings kcm_colors >/dev/null 2>&1 &", user=True, wait=False); time.sleep(12); shot("07-settings")
     ga.sh("konsole >/dev/null 2>&1 &", user=True, wait=False); time.sleep(8)

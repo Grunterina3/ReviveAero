@@ -3,7 +3,9 @@ name: Boot test in QEMU
 # Boots an ISO on BIOS and UEFI, photographs each stage, and pushes the
 # pictures to the screenshots-bios / screenshots-uefi branches.
 # Runs by hand, after every ISO build (called from iso.yml), or on a push to
-# the boot-test branch (which tests the newest ISO built so far).
+# the boot-test branch. The boot-test branch is the quick loop: it boots the
+# newest ISO built so far, installs this commit's packages into the running
+# live system, starts a fresh session and photographs that.
 
 on:
   workflow_dispatch:
@@ -16,13 +18,18 @@ permissions:
   actions: read
 
 jobs:
+  debs:
+    if: github.ref == 'refs/heads/boot-test'
+    uses: ./.github/workflows/debs.yml
   boot:
+    needs: debs
+    if: ${{ !cancelled() && needs.debs.result != 'failure' }}
     runs-on: ubuntu-24.04
     timeout-minutes: 45
     strategy:
       fail-fast: false
       matrix:
-        firmware: [bios, uefi]
+        firmware: ${{ github.ref == 'refs/heads/boot-test' && fromJSON('["bios"]') || fromJSON('["bios", "uefi"]') }}
     steps:
       - uses: actions/checkout@v4
       - name: Enable KVM
@@ -30,7 +37,7 @@ jobs:
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
       - name: Install QEMU
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-system-modules-opengl ovmf python3-pil
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-system-modules-opengl ovmf python3-pil genisoimage
       - name: Fetch the newest ISO
         env:
           GH_TOKEN: ${{ github.token }}
@@ -38,8 +45,14 @@ jobs:
           id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=reviveaero-iso&per_page=1" --jq '.artifacts[0].id')
           gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > iso.zip
           unzip -q iso.zip && rm iso.zip && ls -la *.iso
+      - uses: actions/download-artifact@v4
+        if: github.ref == 'refs/heads/boot-test'
+        with: {name: reviveaero-debs, path: debs}
+      - name: Put the packages on a second disc
+        if: github.ref == 'refs/heads/boot-test'
+        run: genisoimage -quiet -J -r -V DEBS -o debs.img debs && echo "DEBS=debs.img" >> "$GITHUB_ENV"
       - name: Boot and photograph
-        run: tools/ci-run.sh "Boot test" timeout 1500 python3 tools/boot-test.py "$(ls *.iso | head -1)" "${{ matrix.firmware }}" shots
+        run: tools/ci-run.sh "Boot test" timeout 1500 python3 tools/boot-test.py "$(ls reviveaero*.iso | head -1)" "${{ matrix.firmware }}" shots
       - name: Publish pictures to a branch
         if: always()
         run: |
