@@ -4,17 +4,17 @@ A Debian 13 live distribution with a complete Frutiger Aero look — glass, wate
 from the boot menu to the desktop. KDE Plasma 6 on Wayland, Calamares installer, and every visual
 piece packaged as its own removable `.deb`.
 
-![Desktop preview](docs/previews/desktop-full.png)
+![Desktop](docs/previews/desktop.jpg)
 
-*Phase 2 preview rendered from the theme files (QtSvg + real Kvantum), not yet a Plasma screenshot.*
+![Glass windows](docs/previews/windows.jpg)
 
-| Boot | Login | Lock screen |
-|---|---|---|
-| ![GRUB](docs/previews/grub.jpg) | ![SDDM](docs/previews/sddm-login.jpg) | ![Lock screen](docs/previews/lockscreen.jpg) |
+| Boot menu | Boot splash | Login | Lock screen |
+|---|---|---|---|
+| ![Boot menu](docs/previews/boot-menu.jpg) | ![Splash](docs/previews/splash.jpg) | ![Login](docs/previews/login.jpg) | ![Lock screen](docs/previews/lock.jpg) |
 
-| Installer | Install slideshow |
-|---|---|
-| ![Installer](docs/previews/installer-welcome.jpg) | ![Slideshow](docs/previews/installer-slideshow.jpg) |
+*Screenshots of the 0.6.0 ISO running in QEMU.*
+
+![Wallpapers](docs/previews/wallpapers.jpg)
 
 To switch between full glass and reduced effects: `reviveaero-effects on|off|auto`, or the
 welcome app's Effects page.
@@ -28,7 +28,7 @@ welcome app's Effects page.
 | 3 | Icons, cursors, wallpapers, sounds | ✅ done |
 | 4 | Boot, login and widgets | ✅ done |
 | 5 | live-build config and ISO | ✅ done (ISO builds on GitHub Actions) |
-| 6 | QEMU boot tests and fixes | next |
+| 6 | QEMU boot tests and fixes | ✅ live session boots on BIOS and UEFI; installing to disk not tested yet |
 
 See [docs/PLAN.md](docs/PLAN.md) for the full plan.
 
