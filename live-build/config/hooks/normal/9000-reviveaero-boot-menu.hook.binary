@@ -24,7 +24,7 @@ INITRD=$(cd "$B" && ls live/initrd.img* 2>/dev/null | head -1)
 # Reuse live-build's own kernel options for the live entry.
 APPEND=$(grep -m1 -E '^[[:space:]]*linux[[:space:]].*boot=live' "$CFG" |
          sed -E 's/^[[:space:]]*linux[[:space:]]+[^[:space:]]+[[:space:]]*//')
-[ -n "$APPEND" ] || APPEND="boot=live components quiet splash username=aero hostname=reviveaero"
+[ -n "$APPEND" ] || APPEND="boot=live components quiet splash username=aero user-fullname=Aero hostname=reviveaero"
 
 mkdir -p "$B/boot/grub/themes"
 rm -rf "$B/boot/grub/themes/reviveaero"

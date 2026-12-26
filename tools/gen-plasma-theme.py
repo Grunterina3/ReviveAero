@@ -11,11 +11,11 @@ Missing files fall back to Breeze, so only what we restyle is generated.
 """
 import json, sys, pathlib, subprocess
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from aerolib import Atlas, glass_frame, shadow_frame, hint, streak_overlay, write_svg, SIDES, TOKENS
+from aerolib import glass_svg, raster_frame, Atlas, glass_frame, shadow_frame, hint, write_svg, SIDES, TOKENS
 
 OUT = pathlib.Path(sys.argv[1])
 A = TOKENS["color"]["aqua"]
-VERSION = "0.2.0"
+VERSION = "0.6.0"
 
 
 def ids(prefix=""):
@@ -27,140 +27,89 @@ def border_ids(prefix=""):
     return {s: v for s, v in ids(prefix).items() if s != "center"}
 
 
-def deep_glass(alpha, gloss=True):
-    """Tinted aqua glass. gloss=True (taskbar): bright upper half ending in a
-    hard horizon. gloss=False (menus, tooltips): light at the top edge,
-    deepening downward. Saturated blues, never grey: the colour of the
-    desktop behind should still show through."""
-    if gloss:
-        return [(0, "#8ED8F8", 0.52 * alpha), (0.46, "#3A9AD6", 0.50 * alpha),
-                (0.5, "#0A4E86", 0.70 * alpha), (1, "#1A73B4", 0.64 * alpha)]
-    return [(0, "#4DB0E6", 0.74 * alpha), (0.08, "#1E7FC0", 0.74 * alpha),
-            (0.55, "#0E5C9A", 0.80 * alpha), (1, "#0A4A80", 0.86 * alpha)]
+DARK, LIGHT = "#021C33", "#FFFFFF"
 
 
-def clamp_stops(stops):
-    return [(o, c, round(min(a, 1.0), 3)) for o, c, a in stops]
+def masks(at, B, r, W, H, corners=(1, 1, 1, 1)):
+    raster_frame(at, {k: f"mask-{k}" for k in SIDES}, glass_svg(W, H, r, [(0, "#000", 1), (1, "#000", 1)], [], corners=corners), B, W, H)
 
 
-RIM_DARK = ("#021C33", 0.70)
-RIM_LIGHT = ("#FFFFFF", 0.45)
-
-
-def panel_background(alpha):
-    at = Atlas()
-    body = clamp_stops(deep_glass(alpha))
-    glass_frame(at, ids(), B=4, r=0, rims=[("#021C33", 0.60), ("#BFEFFF", 0.60)], body=body,
-                top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]),
-                mask_ids={s: f"mask-{s}" for s in SIDES})
-    shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=10, strength=0.35)
-    streak_overlay(at, 0.45)
+def panel_background(solid):
+    """The taskbar: clear tinted glass, a bright upper half with a hard
+    horizon, deep below it, light welling up from the bottom."""
+    at = Atlas(); B, W, H = 4, 104, 56
+    body = [(0, "#EAF8FF", .66), (.45, "#4FA6DC", .60), (.47, "#04335E", .74), (.80, "#0A5590", .68), (1, "#2F9FE0", .70)]
+    svg = glass_svg(W, H, 0, body, [(DARK, .62), (LIGHT, .72)], under=("#2B7FBC", .97) if solid else None)
+    raster_frame(at, ids(), svg, B, W, H); masks(at, B, 0, W, H)
+    shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=12, strength=.42)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
-def dialog_background(alpha, B=7, r=6, S=18):
-    at = Atlas()
-    body = clamp_stops(deep_glass(alpha, gloss=False))
-    glass_frame(at, ids(), B=B, r=r, rims=[RIM_DARK, RIM_LIGHT], body=body,
-                top_fill=("#3A93C9", min(0.86 * alpha, 1)), bottom_fill=(body[-1][1], body[-1][2]),
-                mask_ids={s: f"mask-{s}" for s in SIDES})
-    shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=S, strength=0.5)
-    streak_overlay(at, 0.40)
+def dialog_background(solid, B=8, r=7, S=20):
+    """Menus and popups: the same glass with light falling from the top left."""
+    at = Atlas(); W = H = 16 * B
+    body = [(0, "#D3F0FF", .66), (.16, "#5FB4E6", .62), (.30, "#1F7FC0", .66), (.72, "#0B568F", .72), (1, "#1C7DBC", .72)]
+    svg = glass_svg(W, H, r, body, [(DARK, .78), (LIGHT, .62)], under=("#2A78B2", .97) if solid else None, inner=(LIGHT, .22))
+    raster_frame(at, ids(), svg, B, W, H); masks(at, B, r, W, H)
+    shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=S, strength=.55)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
 def tasks():
-    """Task buttons on the taskbar: normal, hover, focus (active), minimized, attention."""
-    at = Atlas()
-    states = {
-        "normal":    ([("#FFFFFF", 0.30), ("#FFFFFF", 0.10)],
-                      [(0, "#FFFFFF", 0.20), (0.48, "#FFFFFF", 0.08), (0.5, "#FFFFFF", 0.0), (1, "#9FE3FF", 0.10)]),
-        "hover":     ([("#FFFFFF", 0.65), ("#C4F3FF", 0.35)],
-                      [(0, "#FFFFFF", 0.38), (0.48, "#BDEFFF", 0.18), (0.5, "#52D4FA", 0.12), (1, "#8FE6FF", 0.55)]),
-        "focus":     ([("#FFFFFF", 0.75), ("#C4F3FF", 0.45)],
-                      [(0, "#FFFFFF", 0.45), (0.48, "#8FE6FF", 0.30), (0.5, "#1FBDF0", 0.32), (1, "#8FE6FF", 0.80)]),
-        "minimized": ([("#FFFFFF", 0.18), ("#FFFFFF", 0.0)],
-                      [(0, "#FFFFFF", 0.08), (1, "#FFFFFF", 0.02)]),
-        "attention": ([("#FFE9A8", 0.80), ("#FFD66B", 0.40)],
-                      [(0, "#FFF4D0", 0.45), (0.48, "#FFD66B", 0.30), (0.5, "#F2B01E", 0.35), (1, "#FFD66B", 0.75)]),
-    }
-    for st, (rims, body) in states.items():
-        glass_frame(at, ids(st), B=5, r=4, rims=rims, body=body,
-                    top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
+    """Taskbar buttons: glass keys lit from below."""
+    at = Atlas(); B, r, W, H = 6, 4, 96, 48
+    G = lambda a, b, c, d: [(0, LIGHT, a), (.46, "#DFF5FF", b), (.48, "#5FB6E6", c), (1, "#9EE4FF", d)]
+    st = {"normal": (G(.40, .14, .04, .10), [(DARK, .50), (LIGHT, .42)], None),
+          "hover": (G(.62, .28, .16, .30), [(DARK, .60), (LIGHT, .72)], ("#B8F4FF", .95, W * .62, H * .78)),
+          "focus": (G(.58, .32, .20, .40), [(DARK, .72), (LIGHT, .88)], ("#7FE6FF", .85, W * .72, H * .66)),
+          "minimized": (G(.18, .06, .0, .04), [(DARK, .28), (LIGHT, .20)], None),
+          "attention": ([(0, "#FFF6DC", .85), (.46, "#FFD873", .60), (.48, "#F0A41C", .60), (1, "#FFC845", .75)], [("#5A3400", .75), ("#FFF2C8", .85)], ("#FFF3B8", .95, W * .66, H * .7))}
+    for k, (body, rims, glow) in st.items():
+        raster_frame(at, ids(k), glass_svg(W, H, r, body, rims, glow), B, W, H)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
 def viewitem():
-    at = Atlas()
-    states = {
-        "normal":        ([("#FFFFFF", 0.0)], [(0, "#FFFFFF", 0.0), (1, "#FFFFFF", 0.0)]),
-        "hover":         ([("#FFFFFF", 0.45), ("#FFFFFF", 0.12)],
-                          [(0, "#FFFFFF", 0.22), (0.5, "#FFFFFF", 0.10), (1, "#8FE6FF", 0.18)]),
-        "selected":      ([("#C4F3FF", 0.85), ("#FFFFFF", 0.35)],
-                          [(0, "#8FE6FF", 0.55), (0.48, "#1FBDF0", 0.45), (0.5, "#0A9FDB", 0.55), (1, "#52D4FA", 0.65)]),
-        "selected+hover": ([("#E8FCFF", 0.95), ("#FFFFFF", 0.45)],
-                          [(0, "#C4F3FF", 0.65), (0.48, "#52D4FA", 0.55), (0.5, "#1FBDF0", 0.65), (1, "#8FE6FF", 0.80)]),
-    }
-    for st, (rims, body) in states.items():
-        glass_frame(at, ids(st), B=4, r=3, rims=rims, body=body,
-                    top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
-    hint(at, "hint-tile-center", 2, 2)
+    at = Atlas(); B, r, W, H = 5, 4, 80, 40
+    G = lambda k: [(0, LIGHT, .46 * k), (.48, "#D8F4FF", .20 * k), (.5, "#5CC8F5", .18 * k), (1, "#8FE8FF", .50 * k)]
+    for k, (body, rims) in {"normal": (G(0), [(LIGHT, 0), (LIGHT, 0)]), "hover": (G(.72), [(DARK, .38), (LIGHT, .50)]),
+                            "selected": (G(1.15), [(DARK, .55), (LIGHT, .72)]), "selected+hover": (G(1.45), [(DARK, .62), (LIGHT, .85)])}.items():
+        raster_frame(at, ids(k), glass_svg(W, H, r, body, rims), B, W, H)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
 def button():
-    at = Atlas()
-    gloss = lambda top, mid, low, bot, a: [(0, top, a), (0.48, mid, a), (0.5, low, a), (1, bot, a)]
-    states = {
-        "normal":  ([RIM_DARK, ("#FFFFFF", 0.55)], gloss("#FFFFFF", "#CDEFFC", "#7CCBEE", "#B5E6FA", 0.35)),
-        "hover":   ([("#08466F", 0.8), ("#FFFFFF", 0.75)], gloss("#FFFFFF", "#9EE6FF", "#2FC7F7", "#8FE6FF", 0.60)),
-        "pressed": ([RIM_DARK, ("#04396B", 0.45)], gloss("#5FB8E6", "#1C6EA6", "#06345C", "#0D5486", 0.85)),
-        "focus":   ([("#52D4FA", 0.95), ("#FFFFFF", 0.6)], gloss("#FFFFFF", "#CDEFFC", "#7CCBEE", "#B5E6FA", 0.40)),
-    }
-    for st, (rims, body) in states.items():
-        for tb in ("", "toolbutton-"):
-            if tb and st == "normal":
-                # tool buttons are flat until hovered
-                body2 = [(o, c, 0.0) for o, c, a in body]
-                rims2 = [(c, 0.0) for c, a in rims]
-                glass_frame(at, ids(f"toolbutton-{st}"), B=5, r=4, rims=rims2, body=body2,
-                            top_fill=("#FFFFFF", 0.0), bottom_fill=("#FFFFFF", 0.0))
-                continue
-            glass_frame(at, ids(f"{tb}{st}"), B=5, r=4, rims=rims, body=body,
-                        top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
+    at = Atlas(); B, r, W, H = 6, 5, 80, 44
+    G = lambda t, m, l, b, a: [(0, t, a), (.48, m, a), (.5, l, a), (1, b, a)]
+    st = {"normal": (G("#FFFFFF", "#CDEFFC", "#6CC2EA", "#C2EFFF", .42), [(DARK, .62), (LIGHT, .62)], None),
+          "hover": (G("#FFFFFF", "#A6E6FF", "#2BB4EC", "#A6F0FF", .72), [("#06406C", .85), (LIGHT, .85)], ("#D6FBFF", .85, W * .6, H * .7)),
+          "pressed": (G("#3F94C8", "#17639C", "#052F56", "#0E5A90", .88), [(DARK, .85), ("#04294A", .55)], None),
+          "focus": (G("#FFFFFF", "#CDEFFC", "#6CC2EA", "#C2EFFF", .50), [("#2FC0F5", 1), (LIGHT, .75)], None)}
+    for k, (body, rims, glow) in st.items():
+        raster_frame(at, ids(k), glass_svg(W, H, r, body, rims, glow), B, W, H)
+        flat = k == "normal"      # tool buttons are flat until hovered
+        raster_frame(at, ids(f"toolbutton-{k}"), glass_svg(W, H, r, [(o, c, 0 if flat else a) for o, c, a in body], [(c, 0 if flat else a) for c, a in rims], None if flat else glow), B, W, H)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
 def lineedit():
-    at = Atlas()
-    states = {
-        "base":  [("#021C33", 0.65), ("#021C33", 0.20)],
-        "hover": [("#8FE6FF", 0.80), ("#021C33", 0.20)],
-        "focus": [("#52D4FA", 1.00), ("#C4F3FF", 0.55)],
-    }
-    body = [(0, "#021C33", 0.32), (0.25, "#0A3F66", 0.28), (1, "#0E5788", 0.24)]
-    for st, rims in states.items():
-        glass_frame(at, ids(st), B=4, r=3, rims=rims, body=body,
-                    top_fill=("#021C33", 0.35), bottom_fill=(body[-1][1], body[-1][2]))
+    at = Atlas(); B, r, W, H = 5, 4, 80, 36
+    for k, rims in {"base": [(DARK, .70), ("#9CC6DE", .60)], "hover": [("#0A5A94", .85), ("#8FDFFF", .80)], "focus": [("#0878BC", 1), ("#5FD6FF", .95)]}.items():
+        raster_frame(at, ids(k), glass_svg(W, H, r, [(0, "#C9DEEA", .96), (.16, "#F4FAFD", .96), (1, "#FFFFFF", .96)], rims), B, W, H)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
 
 def frame():
-    at = Atlas()
-    looks = {
-        "plain":  ([("#FFFFFF", 0.22)], [(0, "#FFFFFF", 0.0), (1, "#FFFFFF", 0.0)]),
-        "sunken": ([("#021C33", 0.55), ("#FFFFFF", 0.10)], [(0, "#021C33", 0.20), (1, "#021C33", 0.10)]),
-        "raised": ([("#FFFFFF", 0.45), ("#FFFFFF", 0.12)], [(0, "#FFFFFF", 0.14), (1, "#FFFFFF", 0.04)]),
-    }
-    for st, (rims, body) in looks.items():
-        glass_frame(at, ids(st), B=3, r=3, rims=rims, body=body,
-                    top_fill=(body[0][1], body[0][2]), bottom_fill=(body[-1][1], body[-1][2]))
+    at = Atlas(); B, r, W, H = 4, 4, 64, 64
+    for k, (body, rims) in {"plain": ([(0, LIGHT, 0), (1, LIGHT, 0)], [(LIGHT, .25)]), "sunken": ([(0, DARK, .24), (1, DARK, .10)], [(DARK, .55), (LIGHT, .14)]),
+                            "raised": ([(0, LIGHT, .22), (1, LIGHT, .05)], [(DARK, .30), (LIGHT, .45)])}.items():
+        raster_frame(at, ids(k), glass_svg(W, H, r, body, rims), B, W, H)
     hint(at, "hint-stretch-borders", 4, 4)
     return at.svg()
 
@@ -172,15 +121,15 @@ def write(rel, svg):
 def main():
     OUT.mkdir(parents=True, exist_ok=True)
     # base set: near-opaque, used when Background Contrast is off (reduced effects)
-    write("widgets/panel-background", panel_background(1.45))
-    write("dialogs/background", dialog_background(1.12))
-    write("widgets/background", dialog_background(1.12))
-    write("widgets/tooltip", dialog_background(1.12, B=5, r=4, S=10))
+    write("widgets/panel-background", panel_background(True))
+    write("dialogs/background", dialog_background(True))
+    write("widgets/background", dialog_background(True))
+    write("widgets/tooltip", dialog_background(True, B=5, r=4, S=10))
     # translucent set: blurred glass
-    write("translucent/widgets/panel-background", panel_background(1.32))
-    write("translucent/dialogs/background", dialog_background(1.0))
-    write("translucent/widgets/background", dialog_background(1.0))
-    write("translucent/widgets/tooltip", dialog_background(1.02, B=5, r=4, S=10))
+    write("translucent/widgets/panel-background", panel_background(False))
+    write("translucent/dialogs/background", dialog_background(False))
+    write("translucent/widgets/background", dialog_background(False))
+    write("translucent/widgets/tooltip", dialog_background(False, B=5, r=4, S=10))
     write("widgets/tasks", tasks())
     write("widgets/viewitem", viewitem())
     write("widgets/button", button())
@@ -200,7 +149,7 @@ def main():
         "X-Plasma-API-Minimum-Version": "6.0",
     }, indent=2) + "\n")
     (OUT / "plasmarc").write_text(
-        "[ContrastEffect]\nenabled=true\ncontrast=0.2\nintensity=1.0\nsaturation=1.6\n\n"
+        "[ContrastEffect]\nenabled=true\ncontrast=0.35\nintensity=1.15\nsaturation=1.7\n\n"
         "[AdaptiveTransparency]\nenabled=false\n\n"
         "[Settings]\nFallbackTheme=default\n")
     subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "gen-colors.py"),

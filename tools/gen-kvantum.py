@@ -40,8 +40,8 @@ def frame(at, el, state, rims, body, B=4, r=4, cw=24, ch=24):
 BUTTON = {
     "normal":   ([("#5E86A3", 0.85), ("#FFFFFF", 0.95)], gloss("#FFFFFF", "#EAF8FF", "#CDEEFC", "#E6F7FF")),
     "focused":  ([("#1F8FCB", 1.0), ("#FFFFFF", 0.95)], gloss("#F4FDFF", "#C9F1FF", "#8FE0FB", "#C4F3FF")),
-    "pressed":  ([("#08649A", 1.0), ("#5FB8E6", 0.7)], gloss("#86D6F6", "#45C2EE", "#1A9CD6", "#52C9F2")),
-    "toggled":  ([("#08649A", 1.0), ("#FFFFFF", 0.65)], gloss("#BDF0FF", "#52D4FA", "#0A9FDB", "#3CC6F5")),
+    "pressed":  ([("#08649A", 1.0), ("#5FB8E6", 0.7)], gloss("#E2F5FD", "#C0E8FA", "#93D5F4", "#BDEBFC")),
+    "toggled":  ([("#08649A", 1.0), ("#FFFFFF", 0.65)], gloss("#D5F2FD", "#ABE2F9", "#74CBF2", "#A6E5FB")),
     "disabled": ([("#A9BFCC", 0.8), ("#FFFFFF", 0.7)], soft("#F6F9FB", "#E8EFF3")),
 }
 
@@ -166,8 +166,8 @@ def build(lite):
     frame(at, "header", "pressed", [("#4BA9DA", 0.9), ("#FFFFFF", 0.6)], gloss("#C4EEFF", "#8FDCF8", "#5CC8F0", "#8FDCF8"), B=2, r=0)
     # item views
     frame(at, "itemview", "focused", [("#8FD3F0", 0.9), ("#FFFFFF", 0.8)], gloss("#F6FDFF", "#E3F7FE", "#CFF0FC", "#E0F6FE"), B=3, r=3)
-    frame(at, "itemview", "toggled", [("#1F8FCB", 0.95), ("#FFFFFF", 0.6)], gloss("#C9F2FF", "#6FD6F8", "#2FB8EC", "#6FD6F8"), B=3, r=3)
-    frame(at, "itemview", "pressed", [("#08649A", 0.95), ("#FFFFFF", 0.5)], gloss("#9BE3FA", "#3CC6F5", "#0A9FDB", "#3CC6F5"), B=3, r=3)
+    frame(at, "itemview", "toggled", [("#1F8FCB", 0.95), ("#FFFFFF", 0.6)], gloss("#F0FAFF", "#D3F1FD", "#AEE3FA", "#CFF2FE"), B=3, r=3)
+    frame(at, "itemview", "pressed", [("#08649A", 0.95), ("#FFFFFF", 0.5)], gloss("#DDF3FD", "#B9E6FA", "#8FD3F3", "#B5E9FB"), B=3, r=3)
     # tooltip, generic frame, focus, window background
     frame(at, "tooltip", "normal", [("#4E7590", 0.85), ("#FFFFFF", 0.95)], soft("#FFFFFF", "#E2F5FD", menu_a), B=4, r=4)
     frame(at, "common", "normal", [("#9DB8CA", 0.9), ("#FFFFFF", 0.9)], soft("#FFFFFF", "#FFFFFF", 0.0), B=3, r=3)

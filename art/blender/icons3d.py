@@ -1,13 +1,13 @@
 """ReviveAero 3D icons: modelled objects in a softbox studio, rendered to
 transparent PNG masters. GPL-3.0-or-later (code), CC-BY-SA-4.0 (images).
 usage: icons3d.py OUTDIR SIZE SAMPLES [name...]"""
-import sys, pathlib, io, subprocess, importlib.util
+import sys, pathlib, io, subprocess
 HERE = pathlib.Path(__file__).resolve().parent; ROOT = HERE.parent.parent
 sys.path.insert(0, str(HERE))
 from kit import *
 import cv2
 from PIL import Image
-sp = importlib.util.spec_from_file_location("gi", ROOT / "tools/gen-icons.py"); sys.path.insert(0, str(ROOT / "tools")); gi = importlib.util.module_from_spec(sp); sp.loader.exec_module(gi)
+import glyphs as gi
 OUT, SIZE, SPP = pathlib.Path(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]); ONLY = sys.argv[4:]; OUT.mkdir(parents=True, exist_ok=True)
 MAST = ROOT / "art/masters"
 lin = lambda h: tuple(((int(h[i:i + 2], 16) / 255 + .055) / 1.055) ** 2.4 for i in (1, 3, 5))

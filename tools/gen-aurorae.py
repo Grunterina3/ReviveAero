@@ -18,8 +18,8 @@ VERSION = "0.2.0"
 # ---- geometry (logical px) ----------------------------------------------
 PAD_L = PAD_R = 16       # shadow/glow padding
 PAD_T, PAD_B = 12, 20
-BORDER = 6               # glass side/bottom border
-TITLE_EDGE_T, TITLE_H, TITLE_EDGE_B = 4, 22, 4
+BORDER = 8               # glass side/bottom border
+TITLE_EDGE_T, TITLE_H, TITLE_EDGE_B = 4, 22, 5
 TITLEBAR = TITLE_EDGE_T + TITLE_H + TITLE_EDGE_B     # 30
 R_TOP, R_BOT = 8, 4      # frame corner radii
 BTN_H, BTN_W, BTN_W_CLOSE = 22, 30, 46
@@ -38,11 +38,11 @@ STREAK_TILE = 2 * MID             # streak texture size: it repeats every size/2
 # faint diagonal streaks. Inactive windows: the same glass, greyer and paler.
 STYLES = {
     "active": dict(
-        title=[(0, "#A9DEF7", 0.74), (0.46, "#6CBDE9", 0.60), (0.50, "#2F92D0", 0.56), (1, "#4AA8DF", 0.64)],
-        border=("#4AA8DF", 0.62), rim_out=("#06304F", 0.72), rim_in=("#FFFFFF", 0.60),
+        title=[(0, "#F0FAFF", 0.74), (0.45, "#B4E0F8", 0.46), (0.47, "#58B0E4", 0.42), (1, "#A2DBF7", 0.52)],
+        border=("#8CCEF2", 0.50), rim_out=("#042B4A", 0.80), rim_in=("#FFFFFF", 0.82),
         inner=("#06304F", 0.45), glow=("#52D4FA", 0.80), shadow=("#06305E", 0.50), streaks=0.75),
     "inactive": dict(
-        title=[(0, "#E4EEF4", 0.70), (0.46, "#C6D8E3", 0.56), (0.50, "#A9C1D1", 0.52), (1, "#B7CDDA", 0.58)],
+        title=[(0, "#F4FAFD", 0.62), (0.45, "#D9E9F2", 0.42), (0.47, "#B4CFDF", 0.38), (1, "#CFE3EE", 0.46)],
         border=("#AFC6D5", 0.56), rim_out=("#3E5A70", 0.50), rim_in=("#FFFFFF", 0.55),
         inner=("#4A6478", 0.32), glow=None, shadow=("#06305E", 0.26), streaks=0.35),
 }

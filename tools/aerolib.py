@@ -222,6 +222,41 @@ def streak_overlay(atlas, strength, size=512, eid="overlay"):
     hint(atlas, "hint-overlay-tile", 4, 4)
 
 
+def glass_svg(W, H, r, body, rims, glow=None, under=None, cut=None, inner=None, corners=(1, 1, 1, 1)):
+    """One pane of glass as a standalone SVG (librsvg, so blurs are allowed).
+    body: gradient stops; rims: [(color, alpha)] outside in, 1px each;
+    glow: (color, alpha, rx, ry) light welling up from the bottom edge;
+    under: solid colour beneath (reduced effects); inner: (color, alpha) inner glow."""
+    def shape(i):
+        rr = [max(0, r - i) if c else 0 for c in corners]; x0, y0, x1, y1 = i, i, W - i, H - i
+        return (f"M{x0+rr[0]} {y0}H{x1-rr[1]}A{rr[1]} {rr[1]} 0 0 1 {x1} {y0+rr[1]}V{y1-rr[2]}A{rr[2]} {rr[2]} 0 0 1 {x1-rr[2]} {y1}"
+                f"H{x0+rr[3]}A{rr[3]} {rr[3]} 0 0 1 {x0} {y1-rr[3]}V{y0+rr[0]}A{rr[0]} {rr[0]} 0 0 1 {x0+rr[0]} {y0}Z")
+    n = len(rims); st = "".join(f'<stop offset="{o}" stop-color="{c}" stop-opacity="{min(a, 1):.3f}"/>' for o, c, a in body); out = []
+    if under: out.append(f'<path d="{shape(0)}" fill="{under[0]}" fill-opacity="{under[1]}"/>')
+    out.append(f'<path d="{shape(n)}" fill="url(#b)"/>')
+    if glow: out.append(f'<g clip-path="url(#c)"><ellipse cx="{W/2}" cy="{H}" rx="{glow[2]}" ry="{glow[3]}" fill="url(#g)"/></g>')
+    if inner: out.append(f'<g clip-path="url(#c)"><path d="{shape(n)}" fill="none" stroke="{inner[0]}" stroke-opacity="{inner[1]}" stroke-width="5" filter="url(#f)"/></g>')
+    for i, (c, a) in enumerate(rims): out.append(f'<path fill-rule="evenodd" d="{shape(i)}{shape(i+1)}" fill="{c}" fill-opacity="{a}"/>')
+    gd = f'<radialGradient id="g"><stop offset="0" stop-color="{glow[0]}" stop-opacity="{glow[1]}"/><stop offset="1" stop-color="{glow[0]}" stop-opacity="0"/></radialGradient>' if glow else ""
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{W}" height="{H}"><defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1">{st}</linearGradient>{gd}'
+            f'<clipPath id="c"><path d="{shape(n)}"/></clipPath><filter id="f" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="2"/></filter></defs>{"".join(out)}</svg>')
+
+
+def raster_frame(atlas, idmap, svg, B, W, H, scale=3, gap=8):
+    """Rasterise a whole pane once and slice it into nine embedded pieces, so
+    corners, edges and centre always meet exactly."""
+    import base64, io, subprocess
+    from PIL import Image
+    full = Image.open(io.BytesIO(subprocess.run(["rsvg-convert", "-z", str(scale)], input=svg.encode(), capture_output=True, check=True).stdout)).convert("RGBA")
+    x0, y0 = atlas.reserve(W, H, gap); cx, cy = [(0, B), (B, W - 2 * B), (W - B, B)], [(0, B), (B, H - 2 * B), (H - B, B)]
+    names = [["topleft", "top", "topright"], ["left", "center", "right"], ["bottomleft", "bottom", "bottomright"]]
+    for j, (py, ph) in enumerate(cy):
+        for i, (px, pw) in enumerate(cx):
+            if names[j][i] not in idmap: continue
+            b = io.BytesIO(); full.crop((px * scale, py * scale, (px + pw) * scale, (py + ph) * scale)).save(b, "PNG")
+            atlas.add(f'<image id="{idmap[names[j][i]]}" x="{x0+px}" y="{y0+py}" width="{pw}" height="{ph}" preserveAspectRatio="none" xlink:href="data:image/png;base64,{base64.b64encode(b.getvalue()).decode()}"/>')
+
+
 def hint(atlas, eid, w, h):
     """Invisible sizing hint element (e.g. hint-top-margin)."""
     x, y = atlas.reserve(w, h, 2)

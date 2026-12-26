@@ -1,0 +1,16 @@
+{
+    "KPlugin": {
+        "Authors": [{"Name": "ReviveAero contributors"}],
+        "Category": "Application Launchers",
+        "Description": "Two-column glass start menu behind a glowing orb",
+        "Icon": "reviveaero",
+        "Id": "org.reviveaero.startmenu",
+        "License": "GPL-3.0-or-later",
+        "Name": "Glass Start Menu",
+        "Version": "0.6.0",
+        "Website": "https://github.com/Grunterina3/ReviveAero"
+    },
+    "KPackageStructure": "Plasma/Applet",
+    "X-Plasma-API-Minimum-Version": "6.0",
+    "X-Plasma-Provides": ["org.kde.plasma.launchermenu"]
+}

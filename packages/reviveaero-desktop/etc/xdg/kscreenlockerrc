@@ -1,0 +1,5 @@
+[Greeter]
+WallpaperPlugin=org.reviveaero.bubbles
+
+[Greeter][Wallpaper][org.reviveaero.bubbles][General]
+Animate=true

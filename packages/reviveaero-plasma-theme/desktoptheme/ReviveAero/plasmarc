@@ -1,8 +1,8 @@
 [ContrastEffect]
 enabled=true
-contrast=0.2
-intensity=1.0
-saturation=1.6
+contrast=0.35
+intensity=1.15
+saturation=1.7
 
 [AdaptiveTransparency]
 enabled=false

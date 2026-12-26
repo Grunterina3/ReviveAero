@@ -85,76 +85,143 @@ def S_(a, b, x): t = np.clip((x - a) / (b - a), 0, 1); return t * t * (3 - 2 * t
 def mixa(a, b, t): return np.float32(a) * (1 - t[..., None]) + np.float32(b) * t[..., None]
 
 
-def fish_pattern(kind, u, v):
-    """u: 0 snout .. 1 tail base; v: -1 belly .. 1 back. Returns linear RGB."""
-    n = 0 * u
-    if kind == "tang":
-        c = mixa((.95, .60, .010), (1.0, .62, .012), S_(-1, .8, v)); return mixa(c, (.95, .92, .80), S_(.05, .0, np.abs(v)) * S_(.90, .93, u))
-    if kind == "angel":            # emperor-style diagonal stripes, dark mask
-        st = np.sin((v * .55 + u * .28) * 40 + n * .5); c = mixa((.015, .05, .42), (1.0, .62, .02), S_(-.12, .28, st))
-        c = mixa(c, (.02, .16, .60), S_(.34, .27, u)); c = mixa(c, (.004, .008, .05), S_(.045, .025, np.abs(u - .16 - .02 * v))); c = mixa(c, (.01, .02, .10), S_(.05, .03, np.abs(u - .335 + .06 * v ** 2)))
-        c = mixa(c, (.85, .88, .92), S_(.10, .06, u)); return mixa(c, (1.0, .60, .02), S_(.93, .97, u))
-    if kind == "butterfly":
-        c = mixa((.90, .90, .84), (1.0, .66, .02), S_(.35, .85, u + v * .22)); ln = np.abs(((u * 1.0 + np.abs(v) * .20) * 13) % 1 - .5); c = mixa(c, (.25, .22, .18), S_(.10, .03, ln) * S_(.24, .32, u) * S_(.85, .7, u) * .7)
-        c = mixa(c, (.01, .01, .012), S_(.050, .035, np.abs(u - .165 - .03 * v))); return mixa(c, (.01, .01, .012), S_(.045, .025, np.abs(u - .93)))
-    c = mixa((.55, .90, .85), (.04, .42, .55), S_(-.8, .6, v)); return mixa(c, (.2, .75, .62), S_(.2, .0, np.abs(v - .1)) * .5)
+# ------------------------------------------------------------------- fish --
+# Skin and fins are painted as 2K textures (scales, gill covers, fin rays)
+# on modelled bodies. u: 0 snout .. 1 tail base; v: -1 belly .. 1 back.
+SHAPE = dict(tang=(.60, .13), angel=(.62, .17), butterfly=(.62, .12), chromis=(.40, .14))
+PROFILE = {"tang": ((0, .05, .11, .18, .30, .48, .66, .80, .90, 1), (.05, .17, .38, .64, .90, 1, .93, .62, .29, .16)),
+           "angel": ((0, .04, .10, .20, .40, .60, .78, .90, 1), (.09, .26, .50, .80, 1, .96, .68, .32, .20)),
+           "butterfly": ((0, .05, .10, .15, .26, .45, .65, .82, .92, 1), (.04, .08, .15, .40, .78, 1, .95, .60, .28, .19)),
+           "chromis": ((0, .05, .14, .34, .52, .72, .90, 1), (.08, .34, .66, 1, .96, .68, .30, .22))}
+EYE = {"tang": (.175, .52), "angel": (.150, .40), "butterfly": (.165, .34), "chromis": (.12, .30)}
 
 
-SHAPE = dict(tang=(.60, .13, .30), angel=(.62, .16, .34), butterfly=(.62, .12, .30), chromis=(.40, .14, .26))
+def wnoise(shape, cells, seed, octaves=3):
+    """Smooth noise in -1..1 (cubic-resized random grids)."""
+    import cv2
+    r = np.random.default_rng(seed); out = np.zeros(shape, np.float32); a = 1.0
+    for o in range(octaves):
+        g = r.uniform(-1, 1, (cells * 2 ** o + 3, cells * 2 ** (o + 1) + 3)).astype(np.float32)
+        out += a * cv2.resize(g, shape[::-1], interpolation=cv2.INTER_CUBIC); a *= .5
+    return out / 1.75
+
+
+def save_tex(rgb, name):
+    import cv2
+    s = np.clip(rgb, 0, 1); s = np.where(s <= .0031308, s * 12.92, 1.055 * s ** (1 / 2.4) - .055)
+    p = str(TMP / f"{name}{os.getpid()}.png"); cv2.imwrite(p, (s[::-1, :, ::-1] * 255 + .5).astype(np.uint8)); return p
+
+
+def paint_skin(kind, hu):
+    """Colour and height maps, 2048 x 1024; hu(u) is half the body height."""
+    N, M = 2048, 1024; u = np.broadcast_to(np.linspace(0, 1, N, dtype=np.float32), (M, N)).copy(); v = np.broadcast_to(np.linspace(-1, 1, M, dtype=np.float32)[:, None], (M, N)).copy()
+    x = u * .82; z = v * hu(u[0])[None, :].astype(np.float32); n1 = wnoise((M, N), 5, 3); n2 = wnoise((M, N), 24, 9, 2)
+    line = lambda d, w: S_(w, w * .35, np.abs(d))
+    gill = .285 - .055 * (v - .05) ** 2 * 1.5                         # gill cover edge
+    if kind == "angel":              # emperor angelfish: fine tilted lines, masked eye
+        q = z * 1.0 - .20 * (x - .30) - .16 * (x - .30) ** 2 + .0035 * n1; st = np.sin(q * PI2 / .0305 + .5 * n2)
+        c = mixa((.012, .045, .36), (1.0, .66, .035), S_(-.10, .22, st + .10 * n2))
+        c = mixa(c, (.010, .035, .26), S_(.05, -.25, v + .55) * S_(.9, .55, u) * .85)                  # dark belly
+        c = mixa(c, (1.0, .60, .02), S_(.90, .97, u))
+        sh = .405 - .07 * v ** 2; c = mixa(c, (.004, .008, .035), S_(.050, .040, np.abs(u - sh + .035)) * S_(-.62, -.35, v))   # shoulder patch
+        c = mixa(c, (.05, .42, .95), line(u - sh - .012, .009) * S_(-.62, -.35, v))
+        face = S_(gill + .012, gill - .004, u); c = mixa(c, mixa((.05, .22, .42), (.10, .36, .62), S_(-.6, .7, v + .3 * n1)), face)
+        mk = u - (.150 + .035 * v + .02 * v ** 2); c = mixa(c, (.004, .008, .035), S_(.050, .042, np.abs(mk)) * face)
+        for e in (-.054, .054): c = mixa(c, (.05, .50, 1.0), line(mk - e, .007) * face)
+        c = mixa(c, (.72, .78, .80), S_(.085, .045, u + .04 * v))
+    elif kind == "tang":
+        c = mixa((.93, .50, .006), (1.0, .66, .012), S_(-1, .6, v + .25 * n1)); c = mixa(c, (.72, .30, .004), S_(.2, .9, wnoise((M, N), 12, 5)) * .28)
+        c = mixa(c, (.96, .92, .82), S_(.07, .02, np.abs(v)) * S_(.885, .91, u) * S_(.985, .965, u)); c = mixa(c, (.88, .52, .10), S_(.09, .02, u) * .6)
+    elif kind == "butterfly":
+        c = mixa((.88, .88, .84), (1.0, .64, .015), S_(.38, .92, u + v * .24 + .05 * n1))
+        k = x * 1.0 + np.abs(z + .02) * .75 + .004 * n1; c = mixa(c, (.16, .15, .17), S_(.55, .92, np.cos(k * PI2 / .052)) * S_(.27, .33, u) * S_(.86, .74, u) * .72)
+        c = mixa(c, (.006, .006, .008), S_(.046, .036, np.abs(u - .165 - .035 * v))); c = mixa(c, (.98, .95, .85), line(u - .215 - .035 * v, .006))
+        c = mixa(c, (.006, .006, .008), S_(.040, .030, np.abs(u - .925))); c = mixa(c, (1.0, .60, .02), S_(.965, .975, u)); c = mixa(c, (.75, .52, .22), S_(.07, .02, u) * .7)
+    else:
+        c = mixa((.60, .92, .86), (.035, .40, .56), S_(-.8, .6, v + .2 * n1)); c = mixa(c, (.2, .80, .70), S_(.25, .0, np.abs(v - .1)) * .5)
+    # overlapping scales
+    sx, sz = (.0115, .0100) if kind != "chromis" else (.018, .015)
+    H1 = lambda a, b: (np.sin(a * 127.1 + b * 311.7) * 43758.5453) % 1; body = S_(gill + .0, gill + .05, u)
+    gx, gz = x / sx + .10 * n2, z / sz; r = np.ones_like(gx); cx, row = np.zeros_like(gx), np.zeros_like(gx); done = np.zeros(gx.shape, bool); i0 = np.floor(gx)
+    for di in (-1, 0, 1, 2):              # rounded scales; those nearer the head lie on top
+        ci = i0 + di; off = .5 * (ci % 2); cj = np.round(gz - off) + off; d = np.hypot((gx - ci) * .62, (gz - cj) * 1.0) / .80
+        hit = (d < 1) & ~done; r = np.where(hit, d, r); cx = np.where(hit, ci, cx); row = np.where(hit, cj, row); done |= hit
+    dome = np.clip(1 - r * r, 0, 1); edge = S_(.70, 1.0, r)
+    c = c * (1 + ((H1(cx, row) - .5) * .16 - edge * .26 + (dome - .5) * .12) * (.25 + .75 * body))[..., None]
+    g = np.abs(u - gill); gm = S_(.95, .7, np.abs(v)); c = c * (1 - .50 * S_(.010, .001, g) * gm)[..., None] * (1 + .16 * S_(.030, .008, np.abs(u - gill + .020)) * gm)[..., None]
+    lat = np.abs(v - (.42 - .5 * (u - .45) ** 2 - .28 * S_(.6, 1, u))); c = c * (1 - .16 * S_(.020, .004, lat) * body)[..., None]        # lateral line
+    mo = np.abs(v + .30 + 2.2 * u); c = c * (1 - .75 * S_(.10, .02, mo) * S_(.055, .045, u))[..., None]                                  # mouth
+    ex, ev = EYE[kind]; d = np.hypot((u - ex) * .82, z - ev * float(hu(np.array([ex]))[0])); c = c * (1 - .35 * S_(.040, .026, d))[..., None]
+    c = c * (.80 + .20 * S_(-1.0, .1, v))[..., None]
+    hgt = dome * (.30 + .70 * body) * .55 + .45 * S_(-.012, .004, gill - u + .0) * gm - .5 * S_(.10, .02, mo) * S_(.055, .045, u)
+    return save_tex(c, kind + "skin"), save_tex(np.repeat(np.clip(hgt * .8 + .1, 0, 1)[..., None] ** 2.2, 3, 2), kind + "hgt")
+
+
+def paint_fin(kind, part, rays):
+    """Rayed fin; t (x axis) along the root, s (y axis) from root to tip."""
+    N, M = 1536, 384; t = np.broadcast_to(np.linspace(0, 1, N, dtype=np.float32), (M, N)); s = np.broadcast_to(np.linspace(0, 1, M, dtype=np.float32)[:, None], (M, N)); n1 = wnoise((M, N), 4, 7)
+    fc = {"tang": (1.0, .62, .012), "angel": (.012, .05, .34), "butterfly": (1.0, .64, .03), "chromis": (.12, .58, .62)}[kind]
+    c = np.broadcast_to(np.float32(fc), (M, N, 3)).copy()
+    if kind == "angel" and part == "tail": c[:] = (1.0, .60, .02)
+    if kind == "angel" and part == "dorsal":
+        c = mixa(c, (1.0, .64, .04), S_(-.05, .25, np.sin((s * 3.1 + t * 2.6 + .06 * n1) * PI2)) * S_(.10, .22, t) * S_(1.0, .82, s)); c = mixa(c, (.05, .42, .95), S_(.93, .965, s))
+    if kind == "angel" and part == "anal": c = mixa(c, (.05, .36, .85), S_(.35, .8, np.sin((s * 4.6 + .1 * n1) * PI2)) * .8); c = mixa(c, (.05, .42, .95), S_(.93, .965, s))
+    if kind == "butterfly" and part in ("dorsal", "anal"): c = mixa(c, (.006, .006, .008), S_(.86, .89, s) * S_(.975, .955, s)); c = mixa(c, (.95, .90, .75), S_(.97, .985, s))
+    if kind == "butterfly" and part == "tail": c = mixa(c, (.006, .006, .008), S_(.055, .035, np.abs(s - .72))); c = mixa(c, (.85, .84, .78), S_(.78, .82, s))
+    ph = t * rays; br = np.abs(np.sin(ph * PI2 / 2)) ** 1.5 * S_(.95, .45, s) + np.abs(np.sin(ph * PI2)) ** 1.5 * S_(.25, .8, s); ray = S_(.75, 1.0, br); web = S_(0, .5, np.abs((ph % 1) - .5) * 2)
+    seg = .5 + .5 * np.sin(s * 95 + 3 * n1); c = c * (.74 + .30 * ray + .10 * web - .07 * seg * ray + .06 * n1)[..., None] * (1.05 - .22 * S_(.25, 0, s))[..., None]
+    return save_tex(c, kind + part), save_tex(np.repeat(np.clip(.25 + .6 * ray, 0, 1)[..., None] ** 2.2, 3, 2), kind + part + "h")
+
+
+def tex_mat(name, col, hgt, bump, dist, rough, coat, trans=0.0, sss=0.0, k=.5, clear=0.0):
+    m = Mat(name); at = m.t.nodes.new("ShaderNodeAttribute"); at.attribute_name = "tuv"; im = {}
+    for key, p in (("c", col), ("h", hgt)):
+        nd = m.t.nodes.new("ShaderNodeTexImage"); nd.image = bpy.data.images.load(p); nd.image.pack(); nd.extension = "EXTEND"; nd.interpolation = "Cubic"; m.t.links.new(at.outputs["Vector"], nd.inputs["Vector"]); im[key] = nd
+    bp = m.n("Bump", Strength=bump, Distance=dist); m.t.links.new(im["h"].outputs["Color"], bp.inputs["Height"]); cc = caustic_col(m, im["c"].outputs["Color"], k, 1.6)
+    p = m.n("BsdfPrincipled", Roughness=rough); p.inputs["Coat Weight"].default_value = coat; p.inputs["Coat Roughness"].default_value = .12; p.inputs["Subsurface Weight"].default_value = sss; p.inputs["Subsurface Radius"].default_value = (.03, .02, .01)
+    m.link(cc, p.inputs["Base Color"]); m.t.links.new(bp.outputs[0], p.inputs["Normal"])
+    if not trans: return m.surf(p)
+    tl = m.n("BsdfTranslucent"); m.t.links.new(im["c"].outputs["Color"], tl.inputs["Color"]); both = m.mix(p, tl, trans); return m.surf(m.mix(both, m.n("BsdfTransparent"), clear) if clear else both)
 
 
 def fish(kind, rng, swim=.12):
-    """Unit-length fish pointing to -X. Real mesh: body, rayed fins, eyes."""
+    """Unit-length fish pointing to -X: painted body, rayed fins, wet eyes."""
     from scipy.interpolate import PchipInterpolator as PI
-    D, wid, _ = SHAPE[kind]; nu, nv = 260, 120; u = np.linspace(0, 1, nu) ** 1.15
-    pu, ph = {"tang": ((0, .05, .11, .18, .30, .48, .66, .80, .90, 1), (.05, .17, .38, .64, .90, 1, .93, .62, .29, .16)),
-              "angel": ((0, .04, .10, .20, .40, .60, .78, .90, 1), (.07, .24, .50, .80, 1, .96, .68, .32, .20)),
-              "butterfly": ((0, .05, .10, .15, .26, .45, .65, .82, .92, 1), (.04, .08, .15, .40, .78, 1, .95, .60, .28, .19)),
-              "chromis": ((0, .05, .14, .34, .52, .72, .90, 1), (.08, .34, .66, 1, .96, .68, .30, .22))}[kind]
-    h = D * .5 * PI(pu, ph)(u); w = wid * .5 * PI((0, .05, .15, .30, .5, .75, .92, 1), (.10, .34, .78, 1, .88, .45, .16, .09))(u); h[0] *= .3; w[0] *= .3
+    D, wid = SHAPE[kind]; nu, nv = 260, 160; u = np.linspace(0, 1, nu) ** 1.15; hf = PI(*PROFILE[kind]); hu = lambda q: D * .5 * hf(q)
+    h = hu(u); w = wid * .5 * PI((0, .05, .15, .30, .5, .75, .92, 1), (.12, .36, .78, 1, .88, .45, .16, .08))(u); h[0] *= .3; w[0] *= .3
     X = -.44 + .82 * u; bend = lambda x: swim * (np.maximum(x + .1, 0) ** 2) * 1.6
-    a = np.linspace(0, PI2, nv, endpoint=False); ca, sa = np.cos(a), np.sin(a); V, C = [], []
+    a = np.linspace(0, PI2, nv, endpoint=False); a = a - .22 * np.sin(2 * a) * 0; ca, sa = np.cos(a), np.sin(a); V = []
     for i in range(nu): V.append(np.stack([np.full(nv, X[i]), bend(X[i]) + w[i] * np.sign(ca) * np.abs(ca) ** .85, h[i] * sa * np.where(sa < 0, .94, 1)], 1))
     V = np.concatenate(V); U = np.repeat(u, nv); Vv = np.tile(sa, nu); i = np.arange(nv); j = (i + 1) % nv
     F = np.concatenate([np.stack([k * nv + i, k * nv + j, (k + 1) * nv + j, (k + 1) * nv + i], 1) for k in range(nu - 1)])
-    col = fish_pattern(kind, U, Vv)
-    m = Mat("fishskin"); at = m.t.nodes.new("ShaderNodeAttribute"); at.attribute_name = "col"; uv = m.t.nodes.new("ShaderNodeAttribute"); uv.attribute_name = "suv"
-    sc = m.t.nodes.new("ShaderNodeTexVoronoi"); sc.inputs["Scale"].default_value = 1.0; m.link(uv.outputs["Vector"], sc.inputs["Vector"])
-    bp = m.n("Bump", Strength=.22, Distance=.004); m.t.links.new(sc.outputs["Distance"], bp.inputs["Height"])
-    p = m.n("BsdfPrincipled", Roughness=.30); p.inputs["Coat Weight"].default_value = .5; p.inputs["Subsurface Weight"].default_value = .12; p.inputs["Subsurface Radius"].default_value = (.03, .02, .01)
-    m.link(caustic_col(m, at.outputs["Color"], .55, 1.6), p.inputs["Base Color"]); m.t.links.new(bp.outputs[0], p.inputs["Normal"]); skin = m.surf(p)
-    body = mesh("fish", V, F, skin, attrs={"col": col, "suv": np.stack([U * 62, Vv * 62 * D * .75, 0 * U], 1)})
-    # fins: thin rayed membranes
-    fm = Mat("fin"); fa = fm.t.nodes.new("ShaderNodeAttribute"); fa.attribute_name = "col"; dp = fm.n("BsdfPrincipled", Base_Color=fa.outputs["Color"], Roughness=.35); tl = fm.n("BsdfTranslucent", Color=fa.outputs["Color"]); tr = fm.n("BsdfTransparent")
-    fa2 = fm.attr("alpha"); fin = fm.surf(fm.mix(tr, fm.mix(dp, tl, .45), fa2.outputs["Fac"]))
-    fc = {"tang": (1.0, .70, .03), "angel": (.02, .10, .45), "butterfly": (1.0, .68, .04), "chromis": (.25, .75, .75)}[kind]; tc = {"angel": (1.0, .62, .03)}.get(kind, fc)
-    def membrane(root, tip, c, rays=16, y0=0.0, name="fin"):
-        """root(t), tip(t) -> (x, z); y follows the body bend."""
-        M, K = 90, 14; V, C, A = [], [], []
+    skin = tex_mat("skin-" + kind, *paint_skin(kind, hu), .55, .006, .34, .35, sss=.10)
+    body = mesh("fish", V, F, skin, attrs={"tuv": np.stack([U, (Vv + 1) / 2, 0 * U], 1)})
+    H = lambda uu, s: float(hu(uu)) * s; XX = lambda uu: -.44 + .82 * uu; mats = {}
+    def membrane(part, root, tip, rays, M=150, K=22, y=None, scallop=.010):
+        """root(t), tip(t) -> (x, z); the edge dips between rays, y follows the bend."""
+        if part not in mats: mats[part] = tex_mat("fin-" + kind + part, *paint_fin(kind, part, rays), .5, .006, .42, .15, trans=.42, clear=.42 if part == 'pec' else 0)
+        V, T = [], []
         for q in range(M):
-            t = q / (M - 1); r, e = np.array(root(t)), np.array(tip(t))
+            t = q / (M - 1); r, e = np.array(root(t), float), np.array(tip(t), float); d = e - r; L = np.linalg.norm(d) + 1e-9; e = e - d / L * scallop * (.5 - .5 * abs(math.cos(t * rays * math.pi)))
             for k in range(K):
-                s = k / (K - 1); pt = r * (1 - s) + e * s; ray = .5 + .5 * math.cos(t * rays * PI2); V.append((pt[0], bend(pt[0]) + y0 * s + .003 * ray * s, pt[1])); C.append(np.float32(c) * (.72 + .38 * ray) * (1 - .15 * s)); A.append((.96 - .42 * s) * (.80 + .20 * ray) + .1 * (s > .93))
-        F = [(q * K + k, q * K + k + 1, (q + 1) * K + k + 1, (q + 1) * K + k) for q in range(M - 1) for k in range(K - 1)]
-        o = mesh(name, V, F, fin, attrs={"col": np.array(C), "alpha": np.array(A)}); o.parent = body; return o
-    H = lambda uu, s: float(np.interp(uu, u, h)) * s; XX = lambda uu: -.44 + .82 * uu
-    lf = {"tang": .10, "angel": .11, "butterfly": .10, "chromis": .09}[kind]
-    membrane(lambda t: (XX(.20 + .74 * t), H(.20 + .74 * t, .96)), lambda t: (XX(.27 + .78 * t), H(.20 + .74 * t, .96) + lf * (math.sin(math.pi * min(1, t * .93 + .10)) ** .55) * (1 + .5 * t)), fc, 20)
-    membrane(lambda t: (XX(.46 + .48 * t), -H(.46 + .48 * t, .90)), lambda t: (XX(.52 + .53 * t), -H(.46 + .48 * t, .90) - lf * (math.sin(math.pi * min(1, t * .90 + .12)) ** .55) * (1 + .4 * t)), fc, 13)
-    fk = {"chromis": .10, "tang": .035}.get(kind, .012); th = .055 * D * 1.3
-    membrane(lambda t: (.375, th * (2 * t - 1)), lambda t: (.57 - fk * (1 - (2 * t - 1) ** 2) * 1.2 + .015 * abs(2 * t - 1), (.17 if kind != "chromis" else .15) * (2 * t - 1)), tc, 11)
-    for sg in (-1, 1):             # pectoral fins
-        M, K = 40, 10; V, C, A = [], [], []; r = np.array([XX(.34), sg * (np.interp(.34, u, w) * .96), -.02])
-        for q in range(M):
-            t = q / (M - 1); an = -.55 + 1.0 * t; ln = .16 * (.65 + .5 * math.sin(math.pi * (t * .8 + .1)))
-            for k in range(K): s = k / (K - 1); ray = .5 + .5 * math.cos(t * 9 * PI2); V.append(r + np.array([ln * s * math.cos(an), sg * (.055 * s), ln * s * math.sin(an) + (t - .5) * .03])); C.append(np.float32(fc) * (.8 + .3 * ray)); A.append((.75 - .4 * s) * (.75 + .25 * ray))
-        o = mesh("pec", V, [(q * K + k, q * K + k + 1, (q + 1) * K + k + 1, (q + 1) * K + k) for q in range(M - 1) for k in range(K - 1)], fin, attrs={"col": np.array(C), "alpha": np.array(A)}); o.parent = body
-    ex, ez = {"tang": (.175, .16), "angel": (.155, .13), "butterfly": (.165, .10), "chromis": (.12, .08)}[kind]; R = .023 if kind != "chromis" else .026
-    gm = principled("eyeblack", (.004, .005, .007), .04, coat=1.0); im = principled("iris", {"tang": (.10, .08, .05), "angel": (.75, .40, .03)}.get(kind, (.45, .38, .22)), .15, coat=1.0)
+                s = k / (K - 1); pt = r * (1 - s) + e * s; cur = (0, 0) if y is None else y(t, s); V.append((pt[0], bend(pt[0]) + (cur[0] if y else .006 * math.sin(t * 7 + s * 2) * s), pt[1])); T.append((t, s, 0))
+        o = mesh("fin", V, [(q * K + k, q * K + k + 1, (q + 1) * K + k + 1, (q + 1) * K + k) for q in range(M - 1) for k in range(K - 1)], mats[part], attrs={"tuv": np.array(T)}); o.parent = body; return o
+    lf = {"tang": .095, "angel": .10, "butterfly": .10, "chromis": .085}[kind]; prof = lambda t, a: (math.sin(math.pi * min(1, max(0, t * .90 + a))) ** .6) * (.75 + .6 * t)
+    membrane("dorsal", lambda t: (XX(.22 + .73 * t), H(.22 + .73 * t, .93)), lambda t: (XX(.235 + .80 * t), H(.22 + .73 * t, .93) + lf * prof(t, .06) + .004), 24)
+    membrane("anal", lambda t: (XX(.50 + .45 * t), -H(.50 + .45 * t, .87)), lambda t: (XX(.53 + .52 * t), -H(.50 + .45 * t, .87) - lf * prof(t, .10) * .95 - .004), 16)
+    fk = {"chromis": .11, "tang": .035}.get(kind, .004); th = float(h[-1]) * .92; ty = .165 if kind != "chromis" else .15
+    membrane("tail", lambda t: (.372, th * (2 * t - 1)), lambda t: (.565 - fk * (1 - (2 * t - 1) ** 2) * 1.2 - (.025 * abs(2 * t - 1) ** 3 if kind != "chromis" else 0), ty * math.sin((2 * t - 1) * 1.35) / math.sin(1.35)), 13)
+    for sg in (-1, 1):                                                                # pectoral and pelvic fins
+        r0 = np.array([XX(.335), -.045]); y0 = float(np.interp(.335, u, w)) * .95
+        tip = lambda t: r0 + np.array([.135 * (.50 + .60 * math.sin(math.pi * (t * .75 + .12))) * math.cos(-.75 + 1.25 * t), .135 * (.50 + .60 * math.sin(math.pi * (t * .75 + .12))) * math.sin(-.75 + 1.25 * t)])
+        membrane("pec", lambda t: r0 + np.array([0, (t - .5) * .045]), tip, 11, 90, 14, y=lambda t, s, sg=sg: (sg * (y0 + .060 * s - .02 * s * s),), scallop=.003)
+        b0 = np.array([XX(.36), -H(.36, .86)]); y1 = float(np.interp(.36, u, w)) * .30
+        membrane("pelvic", lambda t: b0 + np.array([.05 * t, .006 * t]), lambda t: b0 + np.array([.06 + .11 * (1 - t), -.105 * (1 - t) ** .8 - .012]), 6, 60, 12, y=lambda t, s, sg=sg: (sg * (y1 + .03 * s),), scallop=.004)
+    ex, ev = EYE[kind]; R = .025 if kind != "chromis" else .027; z = H(ex, ev); yb = float(np.interp(ex, u, w)) * (1 - ev ** 2) ** .425
+    gm = principled("pupil", (.002, .003, .004), .03, coat=1.0); im = principled("iris", {"tang": (.16, .10, .05), "angel": (.70, .36, .03), "butterfly": (.05, .04, .035)}.get(kind, (.45, .38, .22)), .12, coat=1.0)
     for sg in (-1, 1):
-        y = sg * (np.interp(ex, u, w) * .93); z = H(ex, 1) * ez / .30
-        for rr, mt, dy in ((R, im, -.45), (R * .80, gm, -.02)):
-            o = sphere((XX(ex), y + sg * rr * dy, z), rr, mt, 32); o.scale = (1, .62, 1); o.parent = body
+        for rr, mt, off in ((R, im, -.52), (R * .74, gm, -.18)):
+            o = sphere((XX(ex), sg * (yb + rr * off), z), rr, mt, 48); o.scale = (1, .80, 1); o.parent = body
     return body
 
 

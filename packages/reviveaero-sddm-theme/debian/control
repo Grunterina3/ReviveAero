@@ -2,7 +2,7 @@ Source: reviveaero-sddm-theme
 Section: x11
 Priority: optional
 Maintainer: ReviveAero Maintainers <maintainers@reviveaero.invalid>
-Build-Depends: debhelper-compat (= 13), librsvg2-bin
+Build-Depends: debhelper-compat (= 13)
 Standards-Version: 4.7.2
 Homepage: https://github.com/Grunterina3/ReviveAero
 Rules-Requires-Root: no

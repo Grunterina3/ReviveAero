@@ -1,6 +1,5 @@
 #!/usr/bin/make -f
-# Logos are kept as SVG sources (the preferred form for modification) and
-# rendered to PNG at build time.
+# The orb is a 3D render (art/blender/icons3d.py); sizes are resampled here.
 SIZES := 16 22 24 32 48 64 128 256 512
 
 %:
@@ -8,16 +7,12 @@ SIZES := 16 22 24 32 48 64 128 256 512
 
 override_dh_auto_build:
 	mkdir -p build
-	set -e; for s in $(SIZES); do \
-	  if [ $$s -le 48 ]; then src=_design/logo/reviveaero-droplet.svg; \
-	  else src=_design/logo/reviveaero-emblem.svg; fi; \
-	  mkdir -p build/hicolor/$${s}x$${s}/apps; \
-	  rsvg-convert -w $$s -h $$s $$src -o build/hicolor/$${s}x$${s}/apps/reviveaero.png; \
-	done
-	mkdir -p build/hicolor/scalable/apps build/hicolor/symbolic/apps
-	cp _design/logo/reviveaero-emblem.svg build/hicolor/scalable/apps/reviveaero.svg
+	python3 -c 'import sys, pathlib; from PIL import Image; im = Image.open("_design/art/emblem.png"); \
+	  [(pathlib.Path(f"build/hicolor/{s}x{s}/apps").mkdir(parents=True), \
+	    im.resize((int(s), int(s)), Image.LANCZOS).save(f"build/hicolor/{s}x{s}/apps/reviveaero.png")) for s in sys.argv[1:]]' $(SIZES)
+	mkdir -p build/hicolor/symbolic/apps
 	cp _design/logo/reviveaero-symbolic.svg build/hicolor/symbolic/apps/reviveaero-symbolic.svg
-	rsvg-convert -w 1000 _design/logo/reviveaero-wordmark.svg -o build/reviveaero-wordmark.png
+	cp _design/art/wordmark.png build/reviveaero-wordmark.png
 	sed 's/@VERSION@/$(shell dpkg-parsechangelog -S Version)/' kcm-about-distrorc.in > build/kcm-about-distrorc
 
 override_dh_auto_clean:

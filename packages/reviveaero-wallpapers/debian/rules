@@ -1,10 +1,10 @@
 #!/usr/bin/make -f
-# Wallpapers are rendered from C sources at build time (src/*.c).
+# masters/*.jpg are 3D renders made by art/blender and art/sky.
 %:
 	dh $@
 
 override_dh_auto_build:
-	python3 wallpapers.py _design/scenes build/wallpapers
+	python3 wallpapers.py masters build/wallpapers
 
 override_dh_auto_clean:
 	rm -rf build

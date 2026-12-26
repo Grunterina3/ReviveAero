@@ -1,7 +1,8 @@
 name: Render artwork
 
 # Ray-traces the wallpaper masters at 4K, one scene per machine, and collects
-# them on the art-masters branch. Runs on a push to the render branch.
+# them on the art-masters branch. Runs on a push to the render branch; put
+# "[render: lagoon city]" in the commit message to redo only those scenes.
 
 on:
   workflow_dispatch:
@@ -12,22 +13,29 @@ permissions:
   contents: write
 
 jobs:
+  plan:
+    runs-on: ubuntu-24.04
+    outputs:
+      scenes: ${{ steps.p.outputs.scenes }}
+    steps:
+      - id: p
+        env:
+          MSG: ${{ github.event.head_commit.message }}
+        run: |
+          python3 - >> "$GITHUB_OUTPUT" <<'PY'
+          import json, os, re
+          spp = dict(hills=48, city=56, bubbles=96, ribbons=1, lagoon=72, dew=96, clouds=56, ocean=56, aurora=56)
+          m = re.search(r"\[render: ([a-z ]+)\]", os.environ["MSG"] or "")
+          pick = [s for s in (m.group(1).split() if m else spp) if s in spp]
+          print("scenes=" + json.dumps({"include": [{"scene": s, "spp": spp[s]} for s in pick]}))
+          PY
   render:
+    needs: plan
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     strategy:
       fail-fast: false
-      matrix:
-        include:
-          - {scene: hills, spp: 48}
-          - {scene: city, spp: 56}
-          - {scene: bubbles, spp: 96}
-          - {scene: ribbons, spp: 1}
-          - {scene: lagoon, spp: 72}
-          - {scene: dew, spp: 96}
-          - {scene: clouds, spp: 56}
-          - {scene: ocean, spp: 56}
-          - {scene: aurora, spp: 56}
+      matrix: ${{ fromJSON(needs.plan.outputs.scenes) }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -49,6 +57,8 @@ jobs:
       - uses: actions/download-artifact@v4
         with: {pattern: art-*, merge-multiple: true, path: a}
       - run: |
+          R="https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY"
+          git clone -q --depth 1 -b art-masters "$R" old 2>/dev/null && cp -n old/*.jpg a/ || true
           cd a && ls -la && git init -q && git checkout -q -b m && git add -A
           git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Artwork masters from $GITHUB_SHA"
           git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" m:art-masters

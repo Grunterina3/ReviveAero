@@ -1,3 +1,11 @@
 #!/usr/bin/make -f
+# masters/*.png are 3D renders made by art/blender/icons3d.py; icons.py
+# resamples them per size and draws the toolbar icons.
 %:
 	dh $@
+
+override_dh_auto_build:
+	python3 icons.py masters build
+
+override_dh_auto_clean:
+	rm -rf build

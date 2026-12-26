@@ -11,8 +11,8 @@ Package: reviveaero-wallpapers
 Architecture: all
 Multi-Arch: foreign
 Depends: ${misc:Depends}
-Description: original sky, water and bubble wallpapers
- Nine original, photo-styled wallpapers rendered from C sources at build
- time: Morning Hills, Dewdrops, Rising Bubbles, Aqua Bokeh, Above the
- Clouds, Coral Lagoon, Aurora, Ocean Horizon and Garden Skyline.
+Description: original 3D-rendered sky, water and city wallpapers
+ Nine original wallpapers modelled and ray traced for ReviveAero: Morning
+ Hills, Garden Skyline, Coral Lagoon, Ocean Horizon, Rising Bubbles,
+ Dewdrops, Above the Clouds, Aurora and Aqua Ribbons.
  1080p, 1200p and 4K.

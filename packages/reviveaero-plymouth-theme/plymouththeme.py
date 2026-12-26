@@ -3,13 +3,13 @@
 
 usage: plymouththeme.py DESIGN_DIR OUTDIR    (writes OUTDIR/reviveaero/)
 
-The splash: the deep-water backdrop, the ReviveAero orb with a pulsing aqua
+The splash: the light-ribbon backdrop, the ReviveAero orb with a pulsing aqua
 halo, and a soft band of light sweeping across the orb's glass. The sweep is
 pre-rendered into frames (Plymouth scripts can't mask images). Also handles
 the disk-encryption password prompt and boot messages.
-Needs: a C compiler, rsvg-convert, python3-pil.
+Needs: python3-pil.
 """
-import io, os, pathlib, shutil, subprocess, sys, tempfile
+import pathlib, shutil, sys
 from PIL import Image, ImageChops, ImageDraw, ImageFilter
 
 DESIGN, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]) / "reviveaero"
@@ -17,13 +17,8 @@ FRAMES = 48       # one sweep cycle; the script advances a frame every 3 refresh
 SIZE = 320
 
 
-def svg_png(path, w):
-    return Image.open(io.BytesIO(subprocess.run(["rsvg-convert", "-w", str(w), str(path)],
-                                                capture_output=True, check=True).stdout)).convert("RGBA")
-
-
 def sweep_frames():
-    orb = svg_png(DESIGN / "logo/reviveaero-emblem.svg", SIZE)
+    orb = Image.open(DESIGN / "art/emblem.png").convert("RGBA").resize((SIZE, SIZE), Image.LANCZOS)
     alpha = orb.getchannel("A")
     frames = []
     sweep_len = 32
@@ -196,7 +191,7 @@ Plymouth.SetDisplayNormalFunction(normal_callback);
 
 PLYMOUTH = """[Plymouth Theme]
 Name=ReviveAero
-Description=A glowing glass orb with a soft light sweep over deep water
+Description=A glowing glass orb with a soft light sweep over ribbons of light
 ModuleName=script
 
 [script]
@@ -209,12 +204,7 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     OUT.mkdir(parents=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = pathlib.Path(tmp)
-        exe = tmp / "boot"
-        subprocess.run([os.environ.get("CC", "cc"), "-O2", "-ffast-math", "-o", str(exe), str(DESIGN / "scenes/boot.c"), "-lm"], check=True)
-        subprocess.run([str(exe), "1920", "1080", "7", str(tmp / "bg.ppm")], check=True)
-        Image.open(tmp / "bg.ppm").convert("RGB").save(OUT / "background.png")
+    Image.open(DESIGN / "art/boot.jpg").convert("RGB").save(OUT / "background.png")
     for i, f in enumerate(sweep_frames()):
         f.save(OUT / f"orb-{i}.png")
     glow().save(OUT / "glow.png")

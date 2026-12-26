@@ -27,6 +27,6 @@ lb config noauto \
     --iso-publisher "ReviveAero project" \
     --iso-volume "ReviveAero" \
     --image-name reviveaero \
-    --bootappend-live "boot=live components quiet splash username=aero hostname=reviveaero" \
+    --bootappend-live "boot=live components quiet splash username=aero user-fullname=Aero hostname=reviveaero" \
     --chroot-squashfs-compression-type xz \
     "${@}"

@@ -27,15 +27,16 @@ PT = REPO / "packages/reviveaero-plasma-theme/desktoptheme/ReviveAero"
 AUR_NAME = "ReviveAeroLite" if REDUCED else "ReviveAero"
 AUR = REPO / "packages/reviveaero-window-decoration/aurorae/themes" / AUR_NAME
 LOGO = REPO / "design/logo"
-ICONS = REPO / "packages/reviveaero-icon-theme/ReviveAero/scalable"
+sys.path.insert(0, str(REPO / "packages/reviveaero-icon-theme"))
+from icons import OBJECTS, resample                                        # noqa: E402
+MASTERS = REPO / "packages/reviveaero-icon-theme/masters"
 
 
 def app_icon(name):
-    for ctx in ("apps", "places", "devices", "mimetypes"):
-        f = ICONS / ctx / f"{name}.svg"
-        if f.exists():
-            return f.resolve()
-    return LOGO / "reviveaero-droplet.svg"
+    for m, places in OBJECTS.items():
+        if any(name in n.split() for n in places.values()) and (MASTERS / f"{m}.png").exists():
+            return MASTERS / f"{m}.png"
+    return REPO / "design/art/orb.png"
 
 
 def theme(rel):
@@ -45,9 +46,13 @@ def theme(rel):
 
 
 def scene_png():
-    wp = pathlib.Path("/tmp/reviveaero-preview-wallpaper.png")
-    subprocess.run([str(REPO / "tools/wallpapers/render.sh"), "hills", str(W), str(H), str(wp)], check=True)
-    return wp.read_bytes()
+    wp = pathlib.Path(next((a.split("=", 1)[1] for a in sys.argv if a.startswith("--wallpaper=")), REPO / "art/masters/hills.jpg"))
+    im = Image.open(wp).convert("RGB")
+    k = max(W / im.width, H / im.height)
+    im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS)
+    x, y = (im.width - W) // 2, (im.height - H) // 2
+    b = io.BytesIO(); im.crop((x, y, x + W, y + H)).save(b, "PNG")
+    return b.getvalue()
 
 
 def vector_scene_png():
@@ -95,6 +100,10 @@ def text(x, y, s, size=10, weight=QFont.Normal, color="#FFFFFF", shadow="#02223D
 
 
 def icon(path, x, y, size):
+    if str(path).endswith(".png"):
+        size = int(size)
+        p.drawImage(QPointF(x, y), pil_to_qimage(resample(Image.open(path).convert("RGBA"), size)))
+        return
     r = load(path); r.render(p, QRectF(x, y, size, size))
 
 
@@ -128,7 +137,7 @@ def window(cx, cy, cw, ch, title, active=True, client=None):
         load(AUR / f"{kind}.svg").render(p, state, QRectF(x, fy + TE_T, bw, int(rc["ButtonHeight"])))
         x -= int(rc["ButtonSpacing"])
     # window icon + title (Aurorae draws the text with a 1px white shadow)
-    icon(LOGO / "reviveaero-droplet.svg", fx + int(rc["TitleEdgeLeft"]) + 2, fy + TE_T + 2, 18)
+    icon(app_icon("systemsettings" if active else "folder"), fx + int(rc["TitleEdgeLeft"]) + 2, fy + TE_T + 2, 18)
     tc = rc["ActiveTextColor" if active else "InactiveTextColor"].split(",")
     text(fx + 34, fy + TE_T, title, size=10, weight=QFont.DemiBold,
          color=QColor(int(tc[0]), int(tc[1]), int(tc[2])).name(), shadow="#FFFFFF", h=TH)
@@ -147,23 +156,23 @@ HOVER_CLOSE = True
 window(W - cw - 120, 130, cw, ch, "ReviveAero widget gallery", active=True, client=client)
 
 # ------------------------------------------------------------------ panel ---
-PANEL_H = 44
+PANEL_H = 48
 panel = QRectF(0, H - PANEL_H, W, PANEL_H)
 glass_backdrop(rounded(panel, 0))
 pb = theme("widgets/panel-background.svgz")
 Frame(pb, "shadow").paint(p, QRectF(-10, H - PANEL_H - Frame(pb, "shadow").top, W + 20, PANEL_H + 20), borders=("top",))
 Frame(pb).paint(p, panel, borders=("top",))
 # orb launcher (Kickoff with the emblem icon), hovered
-icon(LOGO / "reviveaero-emblem.svg", 6, H - PANEL_H + 1, 42)
+p.drawImage(QRectF(4, H - PANEL_H - 5, 56, 56), QImage(str(REPO / "packages/reviveaero-plasma-widgets/plasmoids/org.reviveaero.startmenu/contents/images/orb-hover.png")))
 
 TASKS = load(PT / "widgets/tasks.svgz")
 tasks = [("focus", "ReviveAero widget gallery", "preferences-system"), ("normal", "Files — Home", "system-file-manager"), ("hover", "Web Browser", "internet-web-browser"), ("minimized", "Konsole", "utilities-terminal"), ("attention", "Updates", "system-software-install")]
-x = 60
+x = 68
 for state, label, ic in tasks:
     r = QRectF(x, H - PANEL_H + 3, 196, PANEL_H - 6)
     Frame(TASKS, state).paint(p, r)
-    icon(app_icon(ic), x + 8, H - PANEL_H + 9, 26)
-    text(x + 38, H - PANEL_H + 3, label, size=9.5, w=150, h=PANEL_H - 6)
+    icon(app_icon(ic), x + 8, H - PANEL_H + 8, 32)
+    text(x + 46, H - PANEL_H + 3, label, size=9.5, w=142, h=PANEL_H - 6)
     if state == "hover":
         hover_task = r
     x += 200

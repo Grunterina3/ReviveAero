@@ -26,8 +26,7 @@ def band(center, width, strength, soft=1.0):
 
 # A broad soft sheen with thin bright edges, then a pair of narrow streaks,
 # irregularly spaced so the repetition is hard to spot.
-a = (band(0.12, 0.090, 0.50, 0.7) + band(0.19, 0.007, 0.80) + band(0.205, 0.004, 0.50)
-     + band(0.60, 0.006, 0.45) + band(0.625, 0.050, 0.20, 0.7))
+a = (band(0.14, 0.100, 0.55, 0.55) + band(0.27, 0.030, 0.35, 0.6) + band(0.62, 0.055, 0.28, 0.6))
 # Fade the bands in and out along their length (still seamless: integer frequencies).
 fade = 0.55 + 0.30 * np.sin(2 * np.pi * t + 0.7) + 0.15 * np.sin(2 * np.pi * 2 * t + 2.1)
 a = np.clip(a * np.clip(fade, 0.15, 1.0), 0, 1)

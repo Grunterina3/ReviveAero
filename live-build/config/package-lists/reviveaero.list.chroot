@@ -69,6 +69,7 @@ avahi-daemon
 # --- Boot visuals ------------------------------------------------------------------
 plymouth
 plymouth-label
+plymouth-themes
 
 # --- Installer and the tools it needs on the live system -----------------------------
 calamares

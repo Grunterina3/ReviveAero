@@ -2,12 +2,12 @@
 """Build the ReviveAero GRUB theme.
 
 usage: grubtheme.py DESIGN_DIR OUTDIR
-  DESIGN_DIR  the repository's design/ folder (scenes + logo)
+  DESIGN_DIR  the repository's design/ folder (art/)
   OUTDIR      receives reviveaero/{theme.txt, *.png, *.pf2, icons/}
 
-Needs: a C compiler, rsvg-convert, python3-pil, grub-mkfont, fonts-open-sans.
+Needs: rsvg-convert, python3-pil, grub-mkfont, fonts-open-sans.
 """
-import io, os, pathlib, shutil, subprocess, sys, tempfile
+import io, pathlib, shutil, subprocess, sys
 from PIL import Image, ImageFilter
 
 DESIGN, OUT = pathlib.Path(sys.argv[1]), pathlib.Path(sys.argv[2]) / "reviveaero"
@@ -87,21 +87,17 @@ def main():
     if OUT.exists():
         shutil.rmtree(OUT)
     (OUT / "icons").mkdir(parents=True)
-    with tempfile.TemporaryDirectory() as tmp:
-        tmp = pathlib.Path(tmp)
-        exe = tmp / "boot"
-        subprocess.run([os.environ.get("CC", "cc"), "-O2", "-ffast-math", "-o", str(exe), str(DESIGN / "scenes/boot.c"), "-lm"], check=True)
-        subprocess.run([str(exe), "1920", "1080", "7", str(tmp / "bg.ppm")], check=True)
-        Image.open(tmp / "bg.ppm").convert("RGB").save(OUT / "background.png", optimize=False)
+    Image.open(DESIGN / "art/boot.jpg").convert("RGB").save(OUT / "background.png")
 
     # glowing orb: the emblem over a soft aqua halo
-    emblem = svg_png((DESIGN / "logo/reviveaero-emblem.svg").read_text(), 132)
+    art = Image.open(DESIGN / "art/emblem.png")
+    emblem = art.resize((156, 156), Image.LANCZOS)
     halo = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
     disc = Image.new("RGBA", (200, 200), (0, 0, 0, 0))
     from PIL import ImageDraw
-    ImageDraw.Draw(disc).ellipse((36, 36, 164, 164), fill=(82, 212, 250, 200))
+    ImageDraw.Draw(disc).ellipse((30, 30, 170, 170), fill=(82, 212, 250, 170))
     halo = Image.alpha_composite(halo, disc.filter(ImageFilter.GaussianBlur(18)))
-    halo.alpha_composite(emblem, (34, 32))
+    halo.alpha_composite(emblem, (22, 20))
     halo.save(OUT / "orb.png")
 
     # glass menu panel, selection highlight, countdown bar, scrollbar
@@ -115,7 +111,7 @@ def main():
     nine("scrollbar_thumb", glass_svg(16, 4, [(0, "#C4F3FF", 1), (1, "#1FA8E6", 1)], "#04396B", "#FFFFFF"), 16, 5)
 
     # menu entry icons, by GRUB --class
-    emblem32 = svg_png((DESIGN / "logo/reviveaero-droplet.svg").read_text(), 32)
+    emblem32 = art.resize((32, 32), Image.LANCZOS)
     for cls in ("reviveaero", "debian", "gnu-linux", "linux", "gnu", "os"):
         emblem32.save(OUT / "icons" / f"{cls}.png")
     for cls, kind in (("recovery", "wrench"), ("memtest", "chip"), ("uefi-firmware", "gear"), ("efi", "gear"),
@@ -140,11 +136,11 @@ desktop-image: "background.png"
 desktop-image-scale-method: "crop"
 desktop-color: "#06305E"
 terminal-font: "Open Sans Regular 16"
-terminal-box: "menu_*.png"
-terminal-left: "15%"
-terminal-top: "20%"
-terminal-width: "70%"
-terminal-height: "60%"
+terminal-border: "0"
+terminal-left: "0"
+terminal-top: "0"
+terminal-width: "100%"
+terminal-height: "100%"
 message-font: "Open Sans Regular 16"
 message-color: "#E8FCFF"
 

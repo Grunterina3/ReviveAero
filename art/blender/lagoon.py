@@ -28,6 +28,9 @@ F = {k: fish(k, rng, sw) for k, sw in (("tang", .10), ("angel", -.10), ("butterf
 place(F["tang"], (-1.45, 5.6, 2.40), 1.25, yaw=188, pitch=5); place(copy_tree(F["tang"]), (-3.0, 8.2, 3.2), 1.25, yaw=200, pitch=-6); place(copy_tree(F["tang"]), (-.2, 10.5, 2.7), 1.2, yaw=170, pitch=4)
 place(F["angel"], (1.75, 6.0, 1.85), 1.35, yaw=-14, pitch=4)
 place(F["butterfly"], (.15, 5.2, 1.15), .70, yaw=195, pitch=-7); place(copy_tree(F["butterfly"]), (-.62, 5.7, .85), .66, yaw=205, pitch=5); place(copy_tree(F["butterfly"]), (3.0, 7.2, 3.05), .85, yaw=8, pitch=-5)
+# soft fill from beside the camera, like an underwater photographer's strobe
+fl = bpy.data.lights.new("fill", "AREA"); fl.shape = "DISK"; fl.size = 2.4; fl.energy = 190; fl.specular_factor = .3; fl.color = (1, .96, .88); fo = bpy.data.objects.new("fill", fl); bpy.context.collection.objects.link(fo); fo.location = (-.6, -.8, 3.4)
+fo.rotation_euler = (Vector((0, 6.4, 1.9)) - fo.location).to_track_quat("-Z", "Y").to_euler()
 first = True
 for i in range(34):
     p = (2.0 + rng.normal(0, 1.7), 11 + rng.normal(0, 1.5), 4.3 + rng.normal(0, .7)); o = F["chromis"] if first else copy_tree(F["chromis"]); first = False; place(o, p, rng.uniform(.40, .56), yaw=rng.normal(-8, 10), pitch=rng.normal(3, 7))
