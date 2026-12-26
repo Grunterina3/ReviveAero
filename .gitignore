@@ -8,3 +8,6 @@ live-build/*.iso
 live-build/*.log
 live-build/config/packages.chroot/*.deb
 __pycache__/
+__pycache__/
+art/masters
+art/icons

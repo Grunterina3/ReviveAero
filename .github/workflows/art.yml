@@ -1,0 +1,54 @@
+name: Render artwork
+
+# Ray-traces the wallpaper masters at 4K, one scene per machine, and collects
+# them on the art-masters branch. Runs on a push to the render branch.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [render]
+
+permissions:
+  contents: write
+
+jobs:
+  render:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - {scene: hills, spp: 48}
+          - {scene: city, spp: 56}
+          - {scene: bubbles, spp: 96}
+          - {scene: ribbons, spp: 1}
+          - {scene: lagoon, spp: 72}
+          - {scene: dew, spp: 96}
+          - {scene: clouds, spp: 56}
+          - {scene: ocean, spp: 56}
+          - {scene: aurora, spp: 56}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.13'}
+      - name: Render
+        run: |
+          sudo apt-get update -q && sudo apt-get install -yq libxi6 libxxf86vm1 libxfixes3 libxrender1 libgl1 libegl1 libsm6 libxkbcommon0 >/dev/null
+          pip install -q bpy opencv-python-headless scipy pillow
+          export ART_TMP=/tmp/r SKY=/tmp/r/sky; mkdir -p $ART_TMP out
+          for p in sky aurora; do gcc -O3 -march=native -ffast-math -fopenmp art/sky/$p.c -lm -o $ART_TMP/$p; done
+          tools/ci-run.sh "Render ${{ matrix.scene }}" python3 art/blender/${{ matrix.scene }}.py out/${{ matrix.scene }}.jpg 3840 2160 ${{ matrix.spp }}
+      - uses: actions/upload-artifact@v4
+        with: {name: "art-${{ matrix.scene }}", path: out/}
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v4
+        with: {pattern: art-*, merge-multiple: true, path: a}
+      - run: |
+          cd a && ls -la && git init -q && git checkout -q -b m && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Artwork masters from $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" m:art-masters
