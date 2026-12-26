@@ -1,14 +1,19 @@
 name: Boot test in QEMU
 
-# Draft from phase 1, finalised in phase 6: boots the newest ISO artifact,
-# captures screenshots at each stage and uploads them for review.
+# Boots an ISO on BIOS and UEFI, photographs each stage, and pushes the
+# pictures to the screenshots-bios / screenshots-uefi branches.
+# Runs by hand, after every ISO build (called from iso.yml), or on a push to
+# the boot-test branch (which tests the newest ISO built so far).
 
 on:
   workflow_dispatch:
-    inputs:
-      run_id:
-        description: "Run ID of the 'Build ISO' run whose ISO to test"
-        required: true
+  workflow_call:
+  push:
+    branches: [boot-test]
+
+permissions:
+  contents: write
+  actions: read
 
 jobs:
   boot:
@@ -20,25 +25,24 @@ jobs:
         firmware: [bios, uefi]
     steps:
       - uses: actions/checkout@v4
-
       - name: Enable KVM
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm.rules
           sudo udevadm control --reload-rules && sudo udevadm trigger --name-match=kvm
-
       - name: Install QEMU
-        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 ovmf imagemagick
-
-      - uses: actions/download-artifact@v4
-        with:
-          name: reviveaero-iso
-          run-id: ${{ inputs.run_id }}
-          github-token: ${{ github.token }}
-
-      - name: Boot and capture screenshots
-        run: tools/qemu-screenshots.sh "$(ls *.iso | head -1)" "${{ matrix.firmware }}" shots
-
-      - uses: actions/upload-artifact@v4
-        with:
-          name: screenshots-${{ matrix.firmware }}
-          path: shots/
+        run: sudo apt-get update && sudo apt-get install -y qemu-system-x86 qemu-system-modules-opengl ovmf python3-pil
+      - name: Fetch the newest ISO
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          id=$(gh api "repos/$GITHUB_REPOSITORY/actions/artifacts?name=reviveaero-iso&per_page=1" --jq '.artifacts[0].id')
+          gh api "repos/$GITHUB_REPOSITORY/actions/artifacts/$id/zip" > iso.zip
+          unzip -q iso.zip && rm iso.zip && ls -la *.iso
+      - name: Boot and photograph
+        run: tools/ci-run.sh "Boot test" timeout 1500 python3 tools/boot-test.py "$(ls *.iso | head -1)" "${{ matrix.firmware }}" shots
+      - name: Publish pictures to a branch
+        if: always()
+        run: |
+          cd shots && git init -q && git checkout -q -b s && git add -A
+          git -c user.name=ci -c user.email=ci@users.noreply.github.com commit -qm "Boot test ${{ matrix.firmware }} from $GITHUB_SHA"
+          git push -qf "https://x-access-token:${{ github.token }}@github.com/$GITHUB_REPOSITORY" s:screenshots-${{ matrix.firmware }}
