@@ -1,0 +1,400 @@
+Dec 26 02:20:42 reviveaero dbus-daemon[1252]: [system] Successfully activated service 'org.freedesktop.PackageKit'
+Dec 26 02:20:42 reviveaero systemd[1]: Started packagekit.service - PackageKit Daemon.
+Dec 26 02:20:42 reviveaero plasmashell[1521]: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/main.qml:310:13: QML Image: Cannot open: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/start-here-kde-symbolic
+Dec 26 02:20:42 reviveaero plasmashell[1521]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x55f793787400
+Dec 26 02:20:43 reviveaero plasmashell[1521]: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/main.qml:310:13: QML Image: Cannot open: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/reviveaero
+Dec 26 02:20:43 reviveaero reviveaero-welcome[1721]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:20:43 reviveaero reviveaero-welcome[1721]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:20:43 reviveaero kwin_wayland_wrapper[1392]: Module 'org.kde.kwin.decoration' does not contain a module identifier directive - it cannot be protected from external registrations.
+Dec 26 02:20:43 reviveaero kded6[1496]: qt.dbus.integration: QDBusConnection: name 'org.freedesktop.UPower' had owner '' but we thought it was ':1.28'
+Dec 26 02:20:43 reviveaero kded6[1496]: kf.modemmanagerqt: Failed enumerating MM objects: "org.freedesktop.DBus.Error.ServiceUnknown"
+Dec 26 02:20:43 reviveaero kded6[1496]:  "The name org.freedesktop.ModemManager1 was not provided by any .service files"
+Dec 26 02:20:43 reviveaero dbus-daemon[1252]: [system] Activating via systemd: service name='org.bluez' unit='dbus-org.bluez.service' requested by ':1.27' (uid=1000 pid=1496 comm="/usr/bin/kded6")
+Dec 26 02:20:43 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.bluez.obex' unit='obex.service' requested by ':1.21' (uid=1000 pid=1496 comm="/usr/bin/kded6")
+Dec 26 02:20:43 reviveaero systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+Dec 26 02:20:43 reviveaero systemd[1332]: Starting obex.service - Bluetooth OBEX service...
+Dec 26 02:20:43 reviveaero kded6[1496]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+Dec 26 02:20:43 reviveaero obexd[1897]: OBEX daemon 5.82
+Dec 26 02:20:43 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.bluez.obex'
+Dec 26 02:20:43 reviveaero systemd[1332]: Started obex.service - Bluetooth OBEX service.
+Dec 26 02:20:43 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.55' (uid=1000 pid=1897 comm="/usr/libexec/bluetooth/obexd")
+Dec 26 02:20:43 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activation via systemd failed for unit 'evolution-source-registry.service': Unit evolution-source-registry.service not found.
+Dec 26 02:20:43 reviveaero obexd[1897]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Dec 26 02:20:43 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.gnome.evolution.dataserver.Sources5' unit='evolution-source-registry.service' requested by ':1.55' (uid=1000 pid=1897 comm="/usr/libexec/bluetooth/obexd")
+Dec 26 02:20:43 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activation via systemd failed for unit 'evolution-source-registry.service': Unit evolution-source-registry.service not found.
+Dec 26 02:20:43 reviveaero obexd[1897]: Unable to acquire registry: Error calling StartServiceByName for org.gnome.evolution.dataserver.Sources5: Unit evolution-source-registry.service not found.
+Dec 26 02:20:44 reviveaero plasmashell[1521]: kde.plasmashell: Activity added twice "43521029-a98c-4317-b020-68cad3f167bc"
+Dec 26 02:20:44 reviveaero plasmashell[1521]: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/main.qml:310:13: QML Image: Cannot open: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/reviveaero
+Dec 26 02:20:46 reviveaero plasmashell[1521]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x55f7962bc080
+Dec 26 02:20:46 reviveaero plasmashell[1521]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x55f7962bc080
+Dec 26 02:20:46 reviveaero plasmashell[1521]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+Dec 26 02:20:46 reviveaero systemd[1332]: Finished plasma-ksplash.service - Splash screen shown during boot.
+Dec 26 02:20:46 reviveaero systemd[1332]: plasma-ksplash.service: Consumed 3.077s CPU time, 126.7M memory peak.
+Dec 26 02:21:02 reviveaero systemd[1]: systemd-hostnamed.service: Deactivated successfully.
+Dec 26 02:21:02 reviveaero PackageKit[1816]: get-updates transaction /1_ecdbacad from uid 1000 finished with success after 64ms
+Dec 26 02:21:03 reviveaero systemd[1]: systemd-localed.service: Deactivated successfully.
+Dec 26 02:21:06 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c journalctl -b --no-pager -p warning | tail -150; echo ---; journalctl -b --no-pager | grep -iE 'plasmashell|kwin|qml|sddm|aurorae|kvantum|reviveaero' | tail -300; echo ---; systemctl --failed --no-pager; echo ---; cat /home/aero/.config/kwinrc /home/aero/.config/kdeglobals /home/aero/.config/Kvantum/kvantum.kvconfig /home/aero/.config/plasma-org.kde.plasma.desktop-appletsrc"
+Dec 26 02:21:06 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 1947
+Dec 26 02:21:06 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 1947
+Dec 26 02:21:06 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c pkill -f reviveaero-welcome"
+Dec 26 02:21:06 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 1956
+Dec 26 02:21:06 reviveaero systemd[1332]: app-org.reviveaero.welcome\x2dautostart@autostart.service: Consumed 1.895s CPU time, 171.4M memory peak.
+Dec 26 02:21:07 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 1956
+Dec 26 02:21:07 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c '(kwriteconfig6 --file kwinrc --group Compositing --key LatencyPolicy Low; reviveaero-effects on) >/dev/null 2>&1'"
+Dec 26 02:21:07 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 1962
+Dec 26 02:21:07 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 1962
+Dec 26 02:21:08 reviveaero kded6[1496]: kf.bluezqt: PendingCall Error: "Did not receive a reply. Possible causes include: the remote application did not send a reply, the message bus security policy blocked the reply, the reply timeout expired, or the network connection was broken."
+Dec 26 02:21:08 reviveaero dbus-daemon[1252]: [system] Failed to activate service 'org.bluez': timed out (service_start_timeout=25000ms)
+Dec 26 02:21:19 reviveaero plasmashell[1521]: The cached device pixel ratio value was stale on window update.  Please file a QTBUG which explains how to reproduce.
+Dec 26 02:21:20 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c 'dolphin /usr/share/wallpapers >/dev/null 2>&1 &'"
+Dec 26 02:21:31 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c 'systemsettings kcm_colors >/dev/null 2>&1 &'"
+Dec 26 02:21:43 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c 'konsole >/dev/null 2>&1 &'"
+Dec 26 02:21:44 reviveaero systemd[1332]: Started app-org.kde.konsole-2102.scope.
+Dec 26 02:21:51 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c 'kate >/dev/null 2>&1 &'"
+Dec 26 02:22:01 reviveaero plasmashell[1521]: The cached device pixel ratio value was stale on window update.  Please file a QTBUG which explains how to reproduce.
+Dec 26 02:22:03 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c pkill kate; pkill konsole; pkill systemsettings; pkill dolphin"
+Dec 26 02:22:03 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2158
+Dec 26 02:22:04 reviveaero plasmashell[1521]: The cached device pixel ratio value was stale on window update.  Please file a QTBUG which explains how to reproduce.
+Dec 26 02:22:04 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2158
+Dec 26 02:22:04 reviveaero plasmashell[1521]: The cached device pixel ratio value was stale on window update.  Please file a QTBUG which explains how to reproduce.
+Dec 26 02:22:07 reviveaero plasmashell[1521]: The cached device pixel ratio value was stale on window update.  Please file a QTBUG which explains how to reproduce.
+Dec 26 02:22:11 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c 'reviveaero-welcome >/dev/null 2>&1 &'"
+Dec 26 02:22:21 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c pkill -f reviveaero-welcome"
+Dec 26 02:22:21 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2201
+Dec 26 02:22:21 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2201
+Dec 26 02:22:21 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c export XDG_RUNTIME_DIR=/run/user/$(id -u aero) WAYLAND_DISPLAY=wayland-0 DISPLAY=:0 XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland HOME=/home/aero DBUS_SESSION_BUS_ADDRESS=unix:path=/run/user/$(id -u aero)/bus; cd /home/aero; eval $(tr '\0' '\n' < /proc/$(pgrep -u aero -x plasmashell | head -1)/environ | grep -E '^(QT_STYLE|XDG_CONFIG_DIRS|XDG_DATA_DIRS|XAUTHORITY|WAYLAND_DISPLAY)=' | sed 's/^/export /'); setpriv --reuid aero --regid $(id -g aero) --init-groups sh -c 'reviveaero-install >/dev/null 2>&1 &'"
+Dec 26 02:22:21 reviveaero sudo[2221]:     aero : PWD=/home/aero ; USER=root ; COMMAND=/usr/bin/mv /etc/fstab /etc/fstab.reviveaero-live
+Dec 26 02:22:21 reviveaero sudo[2221]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 26 02:22:21 reviveaero sudo[2221]: pam_unix(sudo:session): session closed for user root
+Dec 26 02:22:21 reviveaero sudo[2224]:     aero : PWD=/home/aero ; USER=root ; COMMAND=/usr/bin/sh -c 'mkdir -p /root/.config/Kvantum &&#012    [ -s /root/.config/Kvantum/kvantum.kvconfig ] ||#012    printf "[General]\\ntheme=ReviveAero\\n" > /root/.config/Kvantum/kvantum.kvconfig'
+Dec 26 02:22:21 reviveaero sudo[2224]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 26 02:22:21 reviveaero sudo[2224]: pam_unix(sudo:session): session closed for user root
+Dec 26 02:22:21 reviveaero sudo[2229]:     aero : PWD=/home/aero ; USER=root ; COMMAND=/usr/bin/true
+Dec 26 02:22:21 reviveaero sudo[2229]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 26 02:22:21 reviveaero sudo[2229]: pam_unix(sudo:session): session closed for user root
+Dec 26 02:22:21 reviveaero sudo[2232]:     aero : PWD=/home/aero ; USER=root ; ENV=WAYLAND_DISPLAY=wayland-0 XDG_RUNTIME_DIR=/run/user/1000 DISPLAY=:0 XAUTHORITY=/run/user/1000/xauth_vsmUiO XDG_CURRENT_DESKTOP=KDE KDE_FULL_SESSION=true KDE_SESSION_VERSION=6 QT_QPA_PLATFORM=wayland ; COMMAND=/usr/bin/calamares
+Dec 26 02:22:21 reviveaero sudo[2232]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 26 02:22:22 reviveaero dbus-daemon[1252]: [system] Activating via systemd: service name='org.freedesktop.locale1' unit='dbus-org.freedesktop.locale1.service' requested by ':1.54' (uid=0 pid=2234 comm="calamares")
+Dec 26 02:22:22 reviveaero systemd[1]: Starting systemd-localed.service - Locale Service...
+Dec 26 02:22:22 reviveaero systemd[1]: Started systemd-localed.service - Locale Service.
+Dec 26 02:22:22 reviveaero dbus-daemon[1252]: [system] Successfully activated service 'org.freedesktop.locale1'
+Dec 26 02:22:23 reviveaero dbus-daemon[1252]: [system] Activating service name='org.kde.kpmcore.helperinterface' requested by ':1.54' (uid=0 pid=2234 comm="calamares") (using servicehelper)
+Dec 26 02:22:23 reviveaero org.kde.kpmcore.helperinterface[2259]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Dec 26 02:22:23 reviveaero org.kde.kpmcore.helperinterface[2259]: Qt depends on a UTF-8 locale, and has switched to "C.UTF-8" instead.
+Dec 26 02:22:23 reviveaero org.kde.kpmcore.helperinterface[2259]: If this causes problems, reconfigure your locale. See the locale(1) manual
+Dec 26 02:22:23 reviveaero org.kde.kpmcore.helperinterface[2259]: for more information.
+Dec 26 02:22:23 reviveaero dbus-daemon[1252]: [system] Successfully activated service 'org.kde.kpmcore.helperinterface'
+Dec 26 02:22:23 reviveaero dbus-daemon[1252]: [system] Rejected send message, 5 matched rules; type="method_call", sender=":1.54" (uid=0 pid=2234 comm="calamares") interface="org.freedesktop.locale1" member="SetX11Keyboard" error name="(unset)" requested_reply="0" destination="org.freedesktop.locale1" (uid=0 pid=2250 comm="/usr/lib/systemd/systemd-localed")
+Dec 26 02:22:23 reviveaero kernel: I/O error, dev fd0, sector 0 op 0x0:(READ) flags 0x0 phys_seg 1 prio class 2
+Dec 26 02:22:23 reviveaero kernel: floppy: error 10 while reading block 0
+Dec 26 02:22:24 reviveaero kernel: SGI XFS with ACLs, security attributes, realtime, quota, no debug enabled
+Dec 26 02:22:24 reviveaero kernel: JFS: nTxBlock = 8192, nTxLock = 65536
+Dec 26 02:22:24 reviveaero kernel: QNX4 filesystem 0.2.3 registered.
+Dec 26 02:22:24 reviveaero kernel: raid6: avx512x4 gen() 40086 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: avx512x2 gen() 42819 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: avx512x1 gen() 40572 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: avx2x4   gen() 43113 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: avx2x2   gen() 45768 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: avx2x1   gen() 37905 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: using algorithm avx2x2 gen() 45768 MB/s
+Dec 26 02:22:24 reviveaero kernel: raid6: .... xor() 33185 MB/s, rmw enabled
+Dec 26 02:22:24 reviveaero kernel: raid6: using avx512x2 recovery algorithm
+Dec 26 02:22:24 reviveaero kernel: xor: automatically using best checksumming function   avx       
+Dec 26 02:22:25 reviveaero kernel: Btrfs loaded, zoned=yes, fsverity=yes
+Dec 26 02:22:42 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c pkill calamares"
+Dec 26 02:22:42 reviveaero sudo[2232]: pam_unix(sudo:session): session closed for user root
+Dec 26 02:22:42 reviveaero sudo[2401]:     aero : PWD=/home/aero ; USER=root ; COMMAND=/usr/bin/mv /etc/fstab.reviveaero-live /etc/fstab
+Dec 26 02:22:42 reviveaero sudo[2401]: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+Dec 26 02:22:42 reviveaero sudo[2401]: pam_unix(sudo:session): session closed for user root
+Dec 26 02:22:42 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2395
+Dec 26 02:22:42 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2395
+Dec 26 02:22:44 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c loginctl lock-sessions"
+Dec 26 02:22:44 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2404
+Dec 26 02:22:44 reviveaero kwin_wayland_wrapper[1392]: kf.notifications: No event config could be found for event id "locked" under notifyrc file for app "ksmserver"
+Dec 26 02:22:45 reviveaero kwin_wayland_wrapper[2407]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:45 reviveaero kwin_wayland_wrapper[2407]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM unable to dlopen(pam_sss.so): /usr/lib/security/pam_sss.so: cannot open shared object file: No such file or directory
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM adding faulty module: pam_sss.so
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM unable to dlopen(pam_kwallet5.so): /usr/lib/security/pam_kwallet5.so: cannot open shared object file: No such file or directory
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM adding faulty module: pam_kwallet5.so
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM unable to dlopen(pam_fprintd.so): /usr/lib/security/pam_fprintd.so: cannot open shared object file: No such file or directory
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM adding faulty module: pam_fprintd.so
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM unable to dlopen(pam_kwallet5.so): /usr/lib/security/pam_kwallet5.so: cannot open shared object file: No such file or directory
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM adding faulty module: pam_kwallet5.so
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM unable to dlopen(pam_kwallet5.so): /usr/lib/security/pam_kwallet5.so: cannot open shared object file: No such file or directory
+Dec 26 02:22:45 reviveaero kscreenlocker_greet[2407]: PAM adding faulty module: pam_kwallet5.so
+Dec 26 02:22:45 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2404
+Dec 26 02:22:51 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c rm -f /etc/sddm.conf.d/zz-reviveaero-live.conf; systemctl restart sddm"
+Dec 26 02:22:52 reviveaero sddm[1309]: Signal received: SIGTERM
+Dec 26 02:22:52 reviveaero systemd[1]: Stopping sddm.service - Simple Desktop Display Manager...
+Dec 26 02:22:52 reviveaero sddm-helper[1325]: Signal received: SIGTERM
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped target plasma-workspace-wayland.target.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped target plasma-workspace.target - KDE Plasma Workspace.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping app-org.kde.discover.notifier@autostart.service - Discover...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping drkonqi-coredump-pickup.service - Consume pending crashes using DrKonqi...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-gmenudbusmenuproxy.service - Proxies GTK DBus menus to a Plasma readable format...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-kaccess.service - KAccess...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-polkit-agent.service - KDE PolicyKit Authentication Agent...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-powerdevil.service - Powerdevil...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-xembedsniproxy.service - Handle legacy xembed system tray icons...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping xdg-desktop-portal.service - Portal service...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping xdg-document-portal.service - flatpak document portal service...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping xdg-permission-store.service - sandboxed app permission store...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped drkonqi-coredump-pickup.service - Consume pending crashes using DrKonqi.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped xdg-permission-store.service - sandboxed app permission store.
+Dec 26 02:22:52 reviveaero polkitd[1281]: Unregistered Authentication Agent for unix-session:1 (system bus name :1.43, object path /org/kde/PolicyKit1/AuthenticationAgent, locale en_US.UTF-8) (disconnected from bus)
+Dec 26 02:22:52 reviveaero systemd[1]: run-user-1000-doc.mount: Deactivated successfully.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-gmenudbusmenuproxy.service - Proxies GTK DBus menus to a Plasma readable format.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped xdg-desktop-portal.service - Portal service.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-polkit-agent.service - KDE PolicyKit Authentication Agent.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-xembedsniproxy.service - Handle legacy xembed system tray icons.
+Dec 26 02:22:52 reviveaero sddm-helper[1325]: pam_unix(sddm-autologin:session): session closed for user aero
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped app-org.kde.discover.notifier@autostart.service - Discover.
+Dec 26 02:22:52 reviveaero sddm-helper[1325]: [PAM] Closing session
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped target graphical-session.target - Current graphical user session.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-kactivitymanagerd.service - KActivityManager Activity manager Service...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-kaccess.service - KAccess.
+Dec 26 02:22:52 reviveaero sddm-helper[1325]: Failed to write utmpx:  No such file or directory
+Dec 26 02:22:52 reviveaero sddm-helper[1325]: [PAM] Ended.
+Dec 26 02:22:52 reviveaero systemd-logind[1256]: Session 1 logged out. Waiting for processes to exit.
+Dec 26 02:22:52 reviveaero sddm[1309]: Auth: sddm-helper exited with 255
+Dec 26 02:22:52 reviveaero systemd[1]: session-1.scope: Deactivated successfully.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped xdg-document-portal.service - flatpak document portal service.
+Dec 26 02:22:52 reviveaero systemd[1]: sddm.service: Deactivated successfully.
+Dec 26 02:22:52 reviveaero systemd[1]: Stopped sddm.service - Simple Desktop Display Manager.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-kactivitymanagerd.service - KActivityManager Activity manager Service.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-powerdevil.service - Powerdevil.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped target plasma-core.target - KDE Plasma Workspace Core.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-kded6.service - KDE Daemon 6...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-plasmashell.service - KDE Plasma Workspace...
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+Dec 26 02:22:52 reviveaero systemd-logind[1256]: Removed session 1.
+Dec 26 02:22:52 reviveaero systemd[1]: Started sddm.service - Simple Desktop Display Manager.
+Dec 26 02:22:52 reviveaero plasmashell[1521]: file:///usr/share/plasma/plasmoids/org.kde.plasma.notifications/contents/ui/global/Globals.qml:130: TypeError: Cannot read property 'screenGeometry' of null
+Dec 26 02:22:52 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2434
+Dec 26 02:22:52 reviveaero plasmashell[1521]: file:///usr/share/plasma/plasmoids/org.kde.plasma.notifications/contents/ui/global/Globals.qml:260: TypeError: Cannot read property 'plasmoid' of undefined
+Dec 26 02:22:52 reviveaero sddm[2463]: Initializing...
+Dec 26 02:22:52 reviveaero sddm[2463]: Starting...
+Dec 26 02:22:52 reviveaero sddm[2463]: Logind interface found
+Dec 26 02:22:52 reviveaero sddm[2463]: Adding new display...
+Dec 26 02:22:52 reviveaero sddm[2463]: Loaded empty theme configuration
+Dec 26 02:22:52 reviveaero sddm[2463]: Xauthority path: "/run/sddm/xauth_rZkeWK"
+Dec 26 02:22:52 reviveaero sddm[2463]: Using VT 1
+Dec 26 02:22:52 reviveaero sddm[2463]: Reading from "/usr/local/share/wayland-sessions/plasma.desktop"
+Dec 26 02:22:52 reviveaero sddm[2463]: Reading from "/usr/share/wayland-sessions/plasma.desktop"
+Dec 26 02:22:52 reviveaero sddm[2463]: Session "/usr/share/wayland-sessions/plasma.desktop" selected, command: "/usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland" for VT 1
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-kded6.service - KDE Daemon 6.
+Dec 26 02:22:52 reviveaero systemd[1332]: plasma-kded6.service: Consumed 2.261s CPU time, 85.6M memory peak.
+Dec 26 02:22:52 reviveaero sddm-helper[2465]: [PAM] Starting...
+Dec 26 02:22:52 reviveaero sddm-helper[2465]: [PAM] Authenticating...
+Dec 26 02:22:52 reviveaero sddm-helper[2465]: [PAM] returning.
+Dec 26 02:22:52 reviveaero sddm[2463]: Authentication for user  "aero"  successful
+Dec 26 02:22:52 reviveaero sddm-helper[2465]: pam_unix(sddm-autologin:session): session opened for user aero(uid=1000) by aero(uid=0)
+Dec 26 02:22:52 reviveaero systemd-logind[1256]: New session 3 of user aero.
+Dec 26 02:22:52 reviveaero systemd[1]: Started session-3.scope - Session 3 of User aero.
+Dec 26 02:22:52 reviveaero systemd[1]: Started getty@tty2.service - Getty on tty2.
+Dec 26 02:22:52 reviveaero sddm-helper[2465]: Starting Wayland user session: "/etc/sddm/wayland-session" "/usr/lib/x86_64-linux-gnu/libexec/plasma-dbus-run-session-if-needed /usr/bin/startplasma-wayland"
+Dec 26 02:22:52 reviveaero sddm-helper[2469]: Jumping to VT 1
+Dec 26 02:22:52 reviveaero sddm-helper[2469]: VT mode didn't need to be fixed
+Dec 26 02:22:52 reviveaero sddm[2463]: Session started true
+Dec 26 02:22:52 reviveaero sddm-helper[2465]: Failed to write utmpx:  No such file or directory
+Dec 26 02:22:52 reviveaero wireplumber[1355]: spa.bluez5: BlueZ system service is not available
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-plasmashell.service - KDE Plasma Workspace.
+Dec 26 02:22:52 reviveaero systemd[1332]: plasma-plasmashell.service: Consumed 9.056s CPU time, 553.4M memory peak.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-ksmserver.service - KDE Session Management Server...
+Dec 26 02:22:52 reviveaero login[2468]: pam_unix(login:session): session opened for user aero(uid=1000) by aero(uid=0)
+Dec 26 02:22:52 reviveaero systemd-logind[1256]: New session 4 of user aero.
+Dec 26 02:22:52 reviveaero systemd[1]: Started session-4.scope - Session 4 of User aero.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-ksmserver.service - KDE Session Management Server.
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopping plasma-kwin_wayland.service - KDE Window Manager...
+Dec 26 02:22:52 reviveaero systemd[1332]: Reload requested from client PID 2469 ('startplasma-way')...
+Dec 26 02:22:52 reviveaero systemd[1332]: Reloading...
+Dec 26 02:22:52 reviveaero kwin_wayland_wrapper[1392]: QThreadStorage: Thread 0x55faabd0d4c0 exited after QThreadStorage 8 destroyed
+Dec 26 02:22:52 reviveaero systemd[1332]: Reloading finished in 88 ms.
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating service name='org.kde.KSplash' requested by ':1.68' (uid=1000 pid=2469 comm="/usr/bin/startplasma-wayland")
+Dec 26 02:22:52 reviveaero systemd[1332]: Stopped plasma-kwin_wayland.service - KDE Window Manager.
+Dec 26 02:22:52 reviveaero systemd[1332]: plasma-kwin_wayland.service: Consumed 36.816s CPU time, 835.9M memory peak.
+Dec 26 02:22:52 reviveaero systemd[1332]: drkonqi-sentry-postman.timer - Submitting pending crash events skipped, unmet condition check ConditionPathExistsGlob=/home/aero/.cache/drkonqi/sentry-envelopes/*
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting plasma-kglobalaccel.service - KDE Global Shortcuts Server...
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting plasma-kwin_wayland.service - KDE Window Manager...
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries...
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting kde-baloo.service - Baloo File Indexer Daemon...
+Dec 26 02:22:52 reviveaero systemd[1332]: Finished xdg-desktop-portal-rewrite-launchers.service - Rewrite dynamic launcher portal entries.
+Dec 26 02:22:52 reviveaero systemd[1332]: Reached target graphical-session-pre.target - Session services which should run early before the graphical session is brought up.
+Dec 26 02:22:52 reviveaero systemd[1332]: Started plasma-kwin_wayland.service - KDE Window Manager.
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting plasma-kcminit.service - KDE Config Module Initialization...
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting plasma-ksplash.service - Splash screen shown during boot...
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Desktop' unit='xdg-desktop-portal.service' requested by ':1.71' (uid=1000 pid=2510 comm="/usr/bin/kcminit_startup")
+Dec 26 02:22:52 reviveaero baloo_file[2505]: Baloo File Indexing has been disabled
+Dec 26 02:22:52 reviveaero systemd[1332]: Started plasma-kglobalaccel.service - KDE Global Shortcuts Server.
+Dec 26 02:22:52 reviveaero systemd[1332]: Started kde-baloo.service - Baloo File Indexer Daemon.
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting xdg-desktop-portal.service - Portal service...
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.PermissionStore' unit='xdg-permission-store.service' requested by ':1.73' (uid=1000 pid=2514 comm="/usr/libexec/xdg-desktop-portal")
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting xdg-permission-store.service - sandboxed app permission store...
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.PermissionStore'
+Dec 26 02:22:52 reviveaero systemd[1332]: Started xdg-permission-store.service - sandboxed app permission store.
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.freedesktop.portal.Documents' unit='xdg-document-portal.service' requested by ':1.73' (uid=1000 pid=2514 comm="/usr/libexec/xdg-desktop-portal")
+Dec 26 02:22:52 reviveaero systemd[1332]: Starting xdg-document-portal.service - flatpak document portal service...
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.freedesktop.portal.Documents'
+Dec 26 02:22:52 reviveaero systemd[1332]: Started xdg-document-portal.service - flatpak document portal service.
+Dec 26 02:22:52 reviveaero qemu-ga[1255]: info: guest-exec-status called, pid: 2434
+Dec 26 02:22:52 reviveaero xdg-desktop-por[2514]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+Dec 26 02:22:52 reviveaero xdg-desktop-por[2514]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+Dec 26 02:22:52 reviveaero xdg-desktop-por[2514]: Failed to load RealtimeKit property: GDBus.Error:org.freedesktop.DBus.Error.ServiceUnknown: The name org.freedesktop.RealtimeKit1 was not provided by any .service files
+Dec 26 02:22:52 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.freedesktop.impl.portal.desktop.kde' unit='plasma-xdg-desktop-portal-kde.service' requested by ':1.73' (uid=1000 pid=2514 comm="/usr/libexec/xdg-desktop-portal")
+Dec 26 02:22:52 reviveaero kwin_wayland_wrapper[2506]: No backend specified, automatically choosing drm
+Dec 26 02:22:52 reviveaero kwin_wayland_wrapper[2506]: kwin_core: Failed to open drm node: ""
+Dec 26 02:22:52 reviveaero kwin_wayland_wrapper[2506]: kwin_scene_opengl: couldn't find dev node for drm device
+Dec 26 02:22:53 reviveaero kcminit_startup[2510]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_fonts.so"
+Dec 26 02:22:53 reviveaero ksplashqml[2509]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:53 reviveaero ksplashqml[2509]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2559]: Refusing to try glamor on llvmpipe
+Dec 26 02:22:53 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.kde.KSplash'
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2559]: XWAYLAND: Disabling GLAMOR support
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2559]: EGL setup failed, disabling glamor
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2559]: Failed to initialize glamor, falling back to sw
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2587]: The XKEYBOARD keymap compiler (xkbcomp) reports:
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2587]: > Warning:          Unsupported maximum keycode 708, clipping.
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2587]: >                   X11 cannot support keycodes above 255.
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2587]: > Warning:          Could not resolve keysym XF86KbdInputAssistPrevgrou
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2587]: > Warning:          Could not resolve keysym XF86KbdInputAssistNextgrou
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2587]: Errors from xkbcomp are not fatal to the X server
+Dec 26 02:22:53 reviveaero kcminit_startup[2510]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_mouse.so"
+Dec 26 02:22:53 reviveaero kcminit_startup[2510]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_style.so"
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-kcminit.service - KDE Config Module Initialization.
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-kded6.service - KDE Daemon 6...
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-ksmserver.service - KDE Session Management Server...
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2588]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_fonts.so"
+Dec 26 02:22:53 reviveaero kwin_wayland_wrapper[2588]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_style.so"
+Dec 26 02:22:53 reviveaero kded6[2596]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:53 reviveaero kded6[2596]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-ksmserver.service - KDE Session Management Server.
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-plasmashell.service - KDE Plasma Workspace...
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-kded6.service - KDE Daemon 6.
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-kcminit-phase1.service - KDE Configuration Module Initialization (Phase 1)...
+Dec 26 02:22:53 reviveaero kcminit_startup[2510]: Initializing  "/usr/lib/x86_64-linux-gnu/qt6/plugins/plasma/kcms/systemsettings/kcm_touchpad.so"
+Dec 26 02:22:53 reviveaero systemd[1332]: Finished plasma-kcminit-phase1.service - KDE Configuration Module Initialization (Phase 1).
+Dec 26 02:22:53 reviveaero kded6[2596]: org.kde.colorcorrectlocationupdater: Geolocator stopped
+Dec 26 02:22:53 reviveaero plasmashell[2627]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:53 reviveaero plasmashell[2627]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:53 reviveaero NetworkManager[1265]: <info>  [1798251773.8293] agent-manager: agent[581e1381291f070c,:1.71/org.kde.plasma.networkmanagement/1000]: agent registered
+Dec 26 02:22:53 reviveaero kded6[2596]: QDBusObjectPath: invalid path "/modules/oom-notifier"
+Dec 26 02:22:53 reviveaero kded6[2596]: kf.dbusaddons: The kded module name "oom-notifier" is invalid!
+Dec 26 02:22:53 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Activating via systemd: service name='org.kde.ActivityManager' unit='plasma-kactivitymanagerd.service' requested by ':1.81' (uid=1000 pid=2627 comm="/usr/bin/plasmashell --no-respawn")
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-kactivitymanagerd.service - KActivityManager Activity manager Service...
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-plasmashell.service - KDE Plasma Workspace.
+Dec 26 02:22:53 reviveaero systemd[1332]: Reached target plasma-core.target - KDE Plasma Workspace Core.
+Dec 26 02:22:53 reviveaero systemd[1332]: Started drkonqi-coredump-pickup.service - Consume pending crashes using DrKonqi.
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-gmenudbusmenuproxy.service - Proxies GTK DBus menus to a Plasma readable format.
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-kaccess.service - KAccess.
+Dec 26 02:22:53 reviveaero kded6[2596]: QDBusObjectPath: invalid path "/modules/plasma-session-shortcuts"
+Dec 26 02:22:53 reviveaero kded6[2596]: kf.dbusaddons: The kded module name "plasma-session-shortcuts" is invalid!
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-polkit-agent.service - KDE PolicyKit Authentication Agent...
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-powerdevil.service - Powerdevil...
+Dec 26 02:22:53 reviveaero systemd[1332]: Starting plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE...
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-xembedsniproxy.service - Handle legacy xembed system tray icons.
+Dec 26 02:22:53 reviveaero kded6[2596]: QDBusObjectPath: invalid path "/modules/wpad-detector"
+Dec 26 02:22:53 reviveaero kded6[2596]: kf.dbusaddons: The kded module name "wpad-detector" is invalid!
+Dec 26 02:22:53 reviveaero kded6[2662]: kf.config.kconf_update: /usr/share/kconf_update/ark.upd defined Version=5 but Version=6 was expected
+Dec 26 02:22:53 reviveaero kactivitymanagerd[2650]: kf.windowsystem: virtual void KX11Extras::connectNotify(const QMetaMethod&) may only be used on X11
+Dec 26 02:22:53 reviveaero kactivitymanagerd[2650]: kf.windowsystem: virtual void KX11Extras::connectNotify(const QMetaMethod&) may only be used on X11
+Dec 26 02:22:53 reviveaero kded6[2662]: kf.config.kconf_update: /usr/share/kconf_update/dolphin_directorysizemode.upd defined Version=5 but Version=6 was expected
+Dec 26 02:22:53 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.kde.ActivityManager'
+Dec 26 02:22:53 reviveaero systemd[1332]: Started plasma-kactivitymanagerd.service - KActivityManager Activity manager Service.
+Dec 26 02:22:53 reviveaero kaccess[2656]: Xlib XKB extension major= 1  minor= 0
+Dec 26 02:22:54 reviveaero kded6[2596]: kf.modemmanagerqt: Failed enumerating MM objects: "org.freedesktop.DBus.Error.ServiceUnknown"
+Dec 26 02:22:54 reviveaero kded6[2596]:  "The name org.freedesktop.ModemManager1 was not provided by any .service files"
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Activating via systemd: service name='org.bluez' unit='dbus-org.bluez.service' requested by ':1.71' (uid=1000 pid=2596 comm="/usr/bin/kded6")
+Dec 26 02:22:54 reviveaero systemd[1]: bluetooth.service - Bluetooth service skipped, unmet condition check ConditionPathIsDirectory=/sys/class/bluetooth
+Dec 26 02:22:54 reviveaero kded6[2596]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: Starting libddcutil. library built Apr  7 2025 at 18:32:39. stdout_stderr_redirected=true
+Dec 26 02:22:54 reviveaero polkit-kde-authentication-agent-1[2657]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:54 reviveaero polkit-kde-authentication-agent-1[2657]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: Initializing libddcutil.  ddcutil version: 2.2.0-dev, shared library: /usr/lib/x86_64-linux-gnu/libddcutil.so.5.2.0
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2658] Options passed from client:
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2658] Applying combined libddcutil options:
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: Library initialization complete.
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2658] Watching for display connection changes, resolved watch mode = Watch_Mode_Xevent, poll loop interval = 100 millisec
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2658]                                          extra_stabilization_millisec: 0,  stabilization_poll_millisec: 100
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2658] libddcutil recheck thread (nil) started
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2658] libddcutil watch thread 0x55af20ff9c30 started
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Activating service name='org.kde.powerdevil.discretegpuhelper' requested by ':1.73' (uid=1000 pid=2658 comm="/usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdev") (using servicehelper)
+Dec 26 02:22:54 reviveaero xdg-desktop-portal-kde[2659]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:54 reviveaero org.kde.powerdevil.discretegpuhelper[2725]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Dec 26 02:22:54 reviveaero xdg-desktop-portal-kde[2659]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Successfully activated service 'org.kde.powerdevil.discretegpuhelper'
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Activating service name='org.kde.powerdevil.chargethresholdhelper' requested by ':1.73' (uid=1000 pid=2658 comm="/usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdev") (using servicehelper)
+Dec 26 02:22:54 reviveaero org.kde.powerdevil.chargethresholdhelper[2741]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Successfully activated service 'org.kde.powerdevil.chargethresholdhelper'
+Dec 26 02:22:54 reviveaero kaccess[2656]: X server XKB extension major= 1  minor= 0
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Activating service name='org.kde.powerdevil.backlighthelper' requested by ':1.73' (uid=1000 pid=2658 comm="/usr/lib/x86_64-linux-gnu/libexec/org_kde_powerdev") (using servicehelper)
+Dec 26 02:22:54 reviveaero org.kde.powerdevil.backlighthelper[2755]: org.kde.powerdevil: no kernel backlight interface found
+Dec 26 02:22:54 reviveaero org.kde.powerdevil.backlighthelper[2755]: Detected locale "C" with character encoding "ANSI_X3.4-1968", which is not UTF-8.
+Dec 26 02:22:54 reviveaero dbus-daemon[1252]: [system] Successfully activated service 'org.kde.powerdevil.backlighthelper'
+Dec 26 02:22:54 reviveaero polkit-kde-authentication-agent-1[2657]: New PolkitAgentListener  0x55a778b0de90
+Dec 26 02:22:54 reviveaero systemd[1332]: Started plasma-polkit-agent.service - KDE PolicyKit Authentication Agent.
+Dec 26 02:22:54 reviveaero polkit-kde-authentication-agent-1[2657]: Adding new listener  PolkitQt1::Agent::Listener(0x55a778b0db40) for  0x55a778b0de90
+Dec 26 02:22:54 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.freedesktop.impl.portal.desktop.kde'
+Dec 26 02:22:54 reviveaero systemd[1332]: Started plasma-xdg-desktop-portal-kde.service - Xdg Desktop Portal For KDE.
+Dec 26 02:22:54 reviveaero polkit-kde-authentication-agent-1[2657]: Listener online
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: org.kde.powerdevil: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: org.kde.powerdevil: org.kde.powerdevil.backlighthelper.brightness failed
+Dec 26 02:22:54 reviveaero polkitd[1281]: Registered Authentication Agent for unix-session:3 (system bus name :1.85 [/usr/lib/x86_64-linux-gnu/libexec/polkit-kde-authentication-agent-1], object path /org/kde/PolicyKit1/AuthenticationAgent, locale en_US.UTF-8)
+Dec 26 02:22:54 reviveaero polkit-kde-authentication-agent-1[2657]: Authentication agent result: true
+Dec 26 02:22:54 reviveaero plasmashell[2627]: kf.plasma.quick: Applet preload policy set to 1
+Dec 26 02:22:54 reviveaero plasmashell[2627]: file:///usr/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/main.qml:178:25: QML FolderViewDropArea (parent or ancestor of QQuickLayoutAttached): Binding loop detected for property "minimumWidth":
+Dec 26 02:22:54 reviveaero plasmashell[2627]: file:///usr/share/plasma/plasmoids/org.kde.desktopcontainment/contents/ui/main.qml:201:9
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: [  2722] (dw_recheck_displays_func) Recheck interval: Slept for 200 millisec
+Dec 26 02:22:54 reviveaero dbus-daemon[1352]: [session uid=1000 pid=1352 pidfd=5] Successfully activated service 'org.freedesktop.portal.Desktop'
+Dec 26 02:22:54 reviveaero systemd[1332]: Started xdg-desktop-portal.service - Portal service.
+Dec 26 02:22:54 reviveaero plasmashell[2627]: Toolbox not loading, toolbox package is either invalid or disabled.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started plasma-powerdevil.service - Powerdevil.
+Dec 26 02:22:54 reviveaero systemd[1332]: Reached target plasma-workspace.target - KDE Plasma Workspace.
+Dec 26 02:22:54 reviveaero systemd[1332]: Reached target graphical-session.target - Current graphical user session.
+Dec 26 02:22:54 reviveaero systemd[1332]: Reached target plasma-workspace-wayland.target.
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-org.kde.discover.notifier@autostart.service - Discover...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service - Plasma Session Restore...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-org.reviveaero.effects@autostart.service - ReviveAero effects (automatic)...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-org.reviveaero.login\x2dchime@autostart.service - ReviveAero login chime...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-org.reviveaero.welcome\x2dautostart@autostart.service - Welcome to ReviveAero...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-reviveaero\x2dsession\x2ddefaults@autostart.service - ReviveAero session defaults...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-spice\x2dvdagent@autostart.service - Spice vdagent...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting app-xdg\x2duser\x2ddirs@autostart.service - User folders update...
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting plasma-ksplash-ready.service - KSplash "ready" Stage...
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: org.kde.powerdevil: org.kde.powerdevil.chargethresholdhelper.getthreshold failed "Charge thresholds are not supported by the kernel for this hardware"
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: org.kde.powerdevil: org.kde.powerdevil.chargethresholdhelper.getconservationmode failed "Battery conservation mode is not supported"
+Dec 26 02:22:54 reviveaero org_kde_powerdevil[2658]: org.kde.powerdevil: org.kde.powerdevil.chargethresholdhelper.getconservationmode failed "Battery conservation mode is not supported"
+Dec 26 02:22:54 reviveaero systemd[1332]: Starting plasma-restoresession.service - KDE Session Restoration...
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-org.kde.plasma\x2dfallback\x2dsession\x2drestore@autostart.service - Plasma Session Restore.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-org.kde.discover.notifier@autostart.service - Discover.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-org.reviveaero.effects@autostart.service - ReviveAero effects (automatic).
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-org.reviveaero.login\x2dchime@autostart.service - ReviveAero login chime.
+Dec 26 02:22:54 reviveaero systemd[1332]: Finished plasma-ksplash-ready.service - KSplash "ready" Stage.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-xdg\x2duser\x2ddirs@autostart.service - User folders update.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-org.reviveaero.welcome\x2dautostart@autostart.service - Welcome to ReviveAero.
+Dec 26 02:22:54 reviveaero systemd[1332]: Finished plasma-restoresession.service - KDE Session Restoration.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-spice\x2dvdagent@autostart.service - Spice vdagent.
+Dec 26 02:22:54 reviveaero systemd[1332]: Started app-reviveaero\x2dsession\x2ddefaults@autostart.service - ReviveAero session defaults.
+Dec 26 02:22:54 reviveaero systemd[1332]: Reached target xdg-desktop-autostart.target - Startup of XDG autostart applications.
+Dec 26 02:22:54 reviveaero spice-vdagent[2807]: vdagent virtio channel /dev/virtio-ports/com.redhat.spice.0 does not exist, exiting
+Dec 26 02:22:55 reviveaero plasmashell[2627]: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/main.qml:310:13: QML Image: Cannot open: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/reviveaero
+Dec 26 02:22:55 reviveaero plasmashell[2627]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x5618baac74f0
+Dec 26 02:22:55 reviveaero plasmashell[2627]: org.kde.plasma.kicker: Entry is not valid "org.kde.kontact.desktop" 0x5618baac74f0
+Dec 26 02:22:55 reviveaero plasma-fallback-session-restore[2799]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:55 reviveaero DiscoverNotifier[2797]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:55 reviveaero plasma-fallback-session-restore[2799]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:55 reviveaero DiscoverNotifier[2797]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:55 reviveaero reviveaero-welcome[2804]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:55 reviveaero reviveaero-welcome[2804]: libEGL warning: egl: failed to create dri2 screen
+Dec 26 02:22:55 reviveaero kwin_wayland_wrapper[2506]: Module 'org.kde.kwin.decoration' does not contain a module identifier directive - it cannot be protected from external registrations.
+Dec 26 02:22:56 reviveaero plasmashell[2627]: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/main.qml:310:13: QML Image: Cannot open: file:///usr/share/plasma/plasmoids/org.kde.plasma.kickoff/contents/ui/reviveaero
+Dec 26 02:22:56 reviveaero systemd[1332]: Finished plasma-ksplash.service - Splash screen shown during boot.
+Dec 26 02:22:56 reviveaero systemd[1332]: plasma-ksplash.service: Consumed 1.324s CPU time, 110M memory peak.
+Dec 26 02:22:56 reviveaero plasmashell[2627]: org.kde.pulseaudio: No object for name "auto_null.monitor"
+Dec 26 02:22:58 reviveaero kded6[2596]: kf.kded: could not find kded module with id "kameleon"
+Dec 26 02:22:58 reviveaero kded6[2596]: kf.kded: attempted to load an invalid module.
+Dec 26 02:22:58 reviveaero plasmashell[2627]: org.kde.applets.brightness: error connecting to kameleon via dbus: "No such object path '/modules/kameleon'"
+Dec 26 02:23:05 reviveaero qemu-ga[1255]: info: guest-exec called: "/bin/sh -c journalctl -b --no-pager | grep -iE 'plasmashell|kwin|qml|sddm|aurorae|kvantum|reviveaero|calamares|python3' | tail -400"
