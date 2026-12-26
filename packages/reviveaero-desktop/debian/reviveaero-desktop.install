@@ -5,4 +5,5 @@ autostart/reviveaero-session-defaults.desktop etc/xdg/autostart/
 libexec/session-defaults                   usr/libexec/reviveaero/
 etc/xdg/konsolerc                          etc/xdg/
 etc/xdg/kscreenlockerrc                    etc/xdg/
+etc/xdg/ksplashrc                          etc/xdg/
 etc/sddm.conf.d/10-reviveaero.conf         etc/sddm.conf.d/

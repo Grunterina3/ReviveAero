@@ -101,7 +101,7 @@ def main():
     halo.save(OUT / "orb.png")
 
     # glass menu panel, selection highlight, countdown bar, scrollbar
-    nine("menu", glass_svg(64, 10, [(0, "#0E5788", 0.55), (1, "#06305E", 0.72)], "#021C33", "#8FE6FF"), 64, 16)
+    nine("menu", glass_svg(64, 10, [(0, "#0A3F6E", 0.66), (1, "#0A3F6E", 0.66)], "#021C33", "#8FE6FF", gloss=False), 64, 16)
     nine("select", glass_svg(48, 6, [(0, "#C4F3FF", 0.85), (0.48, "#52D4FA", 0.80), (0.52, "#0A90D0", 0.85), (1, "#3CC6F5", 0.85)],
                              "#04396B", "#FFFFFF", glow="#8FE6FF"), 48, 8)
     nine("progress_frame", glass_svg(24, 6, [(0, "#021C33", 0.55), (1, "#0B4C78", 0.55)], "#021C33", "#52D4FA", gloss=False), 24, 7)
@@ -173,9 +173,9 @@ message-color: "#E8FCFF"
     item_color = "#CFEFFF"
     selected_item_color = "#03294A"
     selected_item_pixmap_style = "select_*.png"
-    item_height = 40
+    item_height = 36
     item_padding = 8
-    item_spacing = 6
+    item_spacing = 16
     icon_width = 32
     icon_height = 32
     item_icon_space = 14

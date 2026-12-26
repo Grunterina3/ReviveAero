@@ -1,3 +1,5 @@
 desktoptheme/ReviveAero        usr/share/plasma/desktoptheme/
 look-and-feel/org.reviveaero.desktop usr/share/plasma/look-and-feel/
 color-schemes/ReviveAero.colors usr/share/color-schemes/
+_design/art/boot.jpg            usr/share/plasma/look-and-feel/org.reviveaero.desktop/contents/splash/images/
+_design/art/emblem.png          usr/share/plasma/look-and-feel/org.reviveaero.desktop/contents/splash/images/

@@ -42,4 +42,15 @@ set_gtk() {
 GTK_CUR=$(sed -n 's/^gtk-theme-name=//p' "$CFG/gtk-3.0/settings.ini" 2>/dev/null)
 case "$GTK_CUR" in ""|Breeze|Adwaita) set_gtk ;; esac
 
+# The classic desktop icons: Computer, Home and Trash.
+DESK=$(xdg-user-dir DESKTOP 2>/dev/null); [ -n "$DESK" ] && [ "$DESK" != "$HOME" ] || DESK="$HOME/Desktop"
+mkdir -p "$DESK"
+link() {    # file, name, address, icon, extra line
+    [ -e "$DESK/$1.desktop" ] || printf '[Desktop Entry]\nType=Link\nName=%s\nURL[$e]=%s\nIcon=%s\n%s' "$2" "$3" "$4" "${5:-}" > "$DESK/$1.desktop"
+}
+link computer Computer file:/// computer
+link home Home 'file://$HOME' user-home
+link trash Trash trash:/ user-trash-full 'EmptyIcon=user-trash
+'
+
 touch "$MARK"
