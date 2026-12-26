@@ -58,9 +58,9 @@ Try it in a virtual machine: `qemu-system-x86_64 -m 4096 -smp 2 -enable-kvm -cdr
 
 ```sh
 tools/gen-all.sh          # every theme, from design/tokens.json
-python3 tools/make-logo.py design/logo
-tools/wallpapers/render.sh hills 1600 1000 /tmp/hills.png   # any of design/scenes/*.c
-python3 tools/make-styleboard.py design/tokens.json design/logo/reviveaero-emblem.svg design/styleboard/styleboard.svg /tmp/hills.png
+python3 tools/make-emblem.py   # start button, wordmark, boot background from the 3D masters
+art/render-all.sh hills        # ray trace a wallpaper (needs: pip install bpy opencv-python-headless scipy)
+python3 art/blender/icons3d.py art/icons 384 36 folder   # one icon master
 ```
 
 ## License
