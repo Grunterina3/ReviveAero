@@ -10,6 +10,6 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
     fullRepresentation: MonthView {
         Layout.minimumWidth: 200; Layout.minimumHeight: 200
-        Layout.preferredWidth: 300; Layout.preferredHeight: 300
+        Layout.preferredWidth: 204; Layout.preferredHeight: 224
     }
 }

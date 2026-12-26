@@ -148,7 +148,10 @@ if up:
     ga.sh("pkill -f reviveaero-welcome")
     ga.sh("(kwriteconfig6 --file kwinrc --group Compositing --key LatencyPolicy Low; reviveaero-effects on) >/dev/null 2>&1", user=True)
     time.sleep(6)
-    shot("04-desktop-full-glass")
+    (out / "kwin.txt").write_text(ga.sh("dbus-send --session --print-reply --dest=org.kde.KWin /Effects org.freedesktop.DBus.Properties.Get string:org.kde.kwin.Effects string:loadedEffects; "
+        "for e in blur contrast; do dbus-send --session --print-reply --dest=org.kde.KWin /Effects org.kde.kwin.Effects.isEffectSupported string:$e; dbus-send --session --print-reply --dest=org.kde.KWin /Effects org.kde.kwin.Effects.loadEffect string:$e; done; "
+        "dbus-send --session --print-reply --dest=org.kde.KWin /KWin org.kde.KWin.supportInformation; cat ~/.config/kwinrc; ls ~/.local/share/kactivitymanagerd/resources; reviveaero-effects status", user=True))
+    time.sleep(3); shot("04-desktop-full-glass")
     click(24, H - 20); time.sleep(4); shot("05-start-menu")
     move(330, H - 300); time.sleep(1.5); shot("05b-start-menu-hover")
     click(80, H - 125); time.sleep(3); shot("05c-all-programs")
@@ -163,8 +166,8 @@ if up:
     click(800, 420, "right"); time.sleep(3); shot("10-context-menu"); key("esc")
     ga.sh("reviveaero-welcome >/dev/null 2>&1 &", user=True, wait=False); time.sleep(9); shot("11-welcome")
     ga.sh("pkill -f reviveaero-welcome")
-    ga.sh("reviveaero-install >/dev/null 2>&1 &", user=True, wait=False); time.sleep(20); shot("12-installer")
-    ga.sh("pkill calamares"); time.sleep(2)
+    ga.sh("WAYLAND_DEBUG=1 reviveaero-install 2>&1 | grep -iE \"app_id|qml|warn|error\" | head -60 >/tmp/cal.txt &", user=True, wait=False); time.sleep(20); shot("12-installer")
+    (out / "cal.txt").write_text(ga.sh("cat /tmp/cal.txt")); ga.sh("pkill calamares"); time.sleep(2)
     extra = pathlib.Path(__file__).with_name("boot-test-extra.py")
     if extra.exists():
         exec(extra.read_text())

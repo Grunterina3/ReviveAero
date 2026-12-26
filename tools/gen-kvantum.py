@@ -136,12 +136,12 @@ def build(lite):
             if kind == "checkbox":
                 round_check(at, f"checkbox-tristate-{st}", kind, st, "tristate")
     # scroll bars: aqua glass pill (gloss runs across the width)
-    for st, (a, b, c, d) in {"normal": ("#C4F3FF", "#7FD8F7", "#3CBDEB", "#86DDF9"),
-                             "focused": ("#E0FAFF", "#8FE6FF", "#1FBDF0", "#7EE0FF"),
+    for st, (a, b, c, d) in {"normal": ("#FFFFFF", "#E3F1F9", "#BFDDEE", "#DCEFF8"),
+                             "focused": ("#F2FDFF", "#BDEBFC", "#6CCBF2", "#A9E7FC"),
                              "pressed": ("#86D6F6", "#3DBDEB", "#0A90D0", "#45C2EE")}.items():
         body = [(0, a, 1), (0.48, b, 1), (0.52, c, 1), (1, d, 1)]
         glass_frame(at, kv_ids("scrollbarslider", st), B=4, r=4,
-                    rims=[("#0A6FA8", 0.9), ("#FFFFFF", 0.55)], body=[(o, col, al) for o, col, al in body],
+                    rims=[("#7FA6BF" if st == "normal" else "#1F7FB8", 0.95), ("#FFFFFF", 0.7)], body=[(o, col, al) for o, col, al in body],
                     top_fill=(a, 1), bottom_fill=(d, 1))
     # horizontal gloss for scrollbars: Kvantum rotates the vertical element
     frame(at, "scrollbargroove", "normal", [("#C9DCE6", 0.9), ("#FFFFFF", 0.0)], soft("#EAF4F9", "#F6FBFD"), B=3, r=3)

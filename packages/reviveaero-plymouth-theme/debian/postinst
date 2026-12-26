@@ -3,6 +3,11 @@ set -e
 if [ "$1" = configure ]; then
     update-alternatives --install /usr/share/plymouth/themes/default.plymouth default.plymouth \
         /usr/share/plymouth/themes/reviveaero/reviveaero.plymouth 150
+    # Plymouth takes the theme from plymouthd.conf and falls back to "text";
+    # select ours unless the administrator has chosen another one.
+    case "$(plymouth-set-default-theme 2>/dev/null || true)" in
+        ""|text|details|tribar|ceratopsian|emerald) plymouth-set-default-theme reviveaero || true ;;
+    esac
 fi
 #DEBHELPER#
 exit 0

@@ -24,6 +24,9 @@ var clock = panel.addWidget("org.kde.plasma.digitalclock");
 clock.currentConfigGroup = ["Appearance"];
 clock.writeConfig("showDate", true);
 clock.writeConfig("dateFormat", "shortDate");
+clock.writeConfig("autoFontAndSize", false);
+clock.writeConfig("fontFamily", "Open Sans");
+clock.writeConfig("fontSize", 9);
 
 panel.addWidget("org.kde.plasma.showdesktop");
 
@@ -37,8 +40,8 @@ for (var i = 0; i < allDesktops.length; i++) {
     if (d.screen !== 0) continue;
     var g = screenGeometry(d.screen);
     if (g.width < 1200 || g.height < 700) continue;
-    var x = g.width - 236;
-    d.addWidget("org.reviveaero.glassclock", x + 20, 20, 180, 212);
-    d.addWidget("org.reviveaero.glasscalendar", x, 244, 220, 220);
-    if (g.height >= 850) d.addWidget("org.reviveaero.glassmonitor", x - 40, 476, 260, 112);
+    var x = g.width - 244;
+    d.addWidget("org.reviveaero.glassclock", x + 20, 16, 180, 180);
+    d.addWidget("org.reviveaero.glasscalendar", x, 212, 224, 244);
+    d.addWidget("org.reviveaero.glassmonitor", x, 472, 224, 104);
 }

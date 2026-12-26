@@ -454,7 +454,7 @@ OBJECTS = {
     "folder": {"places": "folder inode-directory", "mimetypes": "inode-directory", "apps": "system-file-manager org.kde.dolphin"},
     "folder-open": {"places": "folder-open"},
     "folder-home": {"places": "user-home"},
-    "folder-desktop": {"places": "user-desktop desktop"},
+    "folder-desktop": {"places": "folder-desktop"},
     "folder-documents": {"places": "folder-documents folder-text"},
     "folder-download": {"places": "folder-download folder-downloads"},
     "folder-music": {"places": "folder-music folder-sound"},
@@ -470,7 +470,7 @@ OBJECTS = {
     "folder-search": {"places": "folder-search folder-saved-search", "apps": "kfind baloo"},
     "trash": {"places": "user-trash user-trash-symbolic trash-empty"},
     "trash-full": {"places": "user-trash-full"},
-    "computer": {"devices": "computer computer-laptop", "places": "computer user-home-computer"},
+    "computer": {"devices": "computer computer-laptop", "places": "computer user-desktop desktop"},
     "monitor": {"devices": "video-display", "apps": "preferences-desktop-display preferences-desktop-display-randr utilities-system-monitor "
                 "org.kde.plasma-systemmonitor hwinfo org.kde.kinfocenter preferences-system-performance"},
     "globe": {"apps": "internet-web-browser web-browser applications-internet preferences-system-network preferences-desktop-locale "

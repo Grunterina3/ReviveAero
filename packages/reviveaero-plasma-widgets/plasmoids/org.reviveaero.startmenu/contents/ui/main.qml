@@ -31,10 +31,9 @@ PlasmoidItem {
         showFavoritesPlaceholder: true
         Component.onCompleted: {
             favoritesModel.initForClient("org.reviveaero.startmenu.favorites.instance-" + Plasmoid.id)
-            if (favoritesModel.count === 0) {
-                favoritesModel.favorites = ["firefox-esr.desktop", "org.kde.dolphin.desktop", "org.kde.konsole.desktop",
-                                            "org.kde.kate.desktop", "org.kde.gwenview.desktop", "org.kde.okular.desktop",
-                                            "org.kde.kcalc.desktop", "org.kde.discover.desktop"]
+            if (!Plasmoid.configuration.pinnedDone) {
+                if (favoritesModel.count < 1) favoritesModel.portOldFavorites(Plasmoid.configuration.pinned)
+                Plasmoid.configuration.pinnedDone = true
             }
         }
     }

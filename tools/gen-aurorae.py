@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Generate the ReviveAero Aurorae window decoration.
 
-Glass title bar with a hard gloss split, glass side borders, an aqua glow
-around the active window, and rounded-rectangle caption buttons
+Glass title bar with a hard gloss split, glass side borders, a soft shadow, and rounded-rectangle caption buttons
 (minimize/maximize in aqua, a wider red close button), spaced apart.
 
 Output: <out>/ReviveAero/{decoration,minimize,maximize,restore,close}.svg,
@@ -13,11 +12,11 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from aerolib import Atlas, write_svg, streak_png
 
 OUTROOT = pathlib.Path(sys.argv[1])
-VERSION = "0.2.0"
+VERSION = "0.6.0"
 
 # ---- geometry (logical px) ----------------------------------------------
-PAD_L = PAD_R = 16       # shadow/glow padding
-PAD_T, PAD_B = 12, 20
+PAD_L = PAD_R = 24       # shadow padding
+PAD_T, PAD_B = 18, 30
 BORDER = 8               # glass side/bottom border
 TITLE_EDGE_T, TITLE_H, TITLE_EDGE_B = 4, 22, 5
 TITLEBAR = TITLE_EDGE_T + TITLE_H + TITLE_EDGE_B     # 30
@@ -40,11 +39,11 @@ STYLES = {
     "active": dict(
         title=[(0, "#F0FAFF", 0.74), (0.45, "#B4E0F8", 0.46), (0.47, "#58B0E4", 0.42), (1, "#A2DBF7", 0.52)],
         border=("#8CCEF2", 0.50), rim_out=("#042B4A", 0.80), rim_in=("#FFFFFF", 0.82),
-        inner=("#06304F", 0.45), glow=("#52D4FA", 0.80), shadow=("#06305E", 0.50), streaks=0.75),
+        inner=("#06304F", 0.45), glow=None, shadow=("#00121F", 0.72), streaks=0.75),
     "inactive": dict(
         title=[(0, "#F4FAFD", 0.62), (0.45, "#D9E9F2", 0.42), (0.47, "#B4CFDF", 0.38), (1, "#CFE3EE", 0.46)],
         border=("#AFC6D5", 0.56), rim_out=("#3E5A70", 0.50), rim_in=("#FFFFFF", 0.55),
-        inner=("#4A6478", 0.32), glow=None, shadow=("#06305E", 0.26), streaks=0.35),
+        inner=("#4A6478", 0.32), glow=None, shadow=("#00121F", 0.36), streaks=0.35),
 }
 
 
@@ -96,12 +95,12 @@ def frame_svg(st):
   <linearGradient id="title" gradientUnits="userSpaceOnUse" x1="0" y1="{fy}" x2="0" y2="{fy+TITLEBAR}">{stops}</linearGradient>
   <pattern id="streaks" patternUnits="userSpaceOnUse" x="{SIDE_W}" y="0" width="{STREAK_TILE}" height="{STREAK_TILE}">
     <image width="{STREAK_TILE}" height="{STREAK_TILE}" href="data:image/png;base64,{streak}"/></pattern>
-  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="5.5"/></filter>
+  <filter id="shadow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="8"/></filter>
   <filter id="glow" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="3.4"/></filter>
   <mask id="outside" maskUnits="userSpaceOnUse" x="0" y="0" width="{W}" height="{H}">
     <rect width="{W}" height="{H}" fill="#fff"/><path d="{shape}" fill="#000"/></mask>
 </defs>
-<path d="{shape}" transform="translate(0 3)" fill="{s["shadow"][0]}" fill-opacity="{s["shadow"][1]}" filter="url(#shadow)" mask="url(#outside)"/>
+<path d="{shape}" transform="translate(0 5)" fill="{s["shadow"][0]}" fill-opacity="{s["shadow"][1]}" filter="url(#shadow)" mask="url(#outside)"/>
 {glow}
 <path d="{shape} {client}" fill-rule="evenodd" fill="{s["border"][0]}" fill-opacity="{s["border"][1]}"/>
 <path d="{tb}" fill="url(#title)"/>
@@ -176,7 +175,6 @@ PALETTE = {
     "redHot":  ("#FFE0DA", "#FF8A80", "#D8383C", "#FF8A80", "#8A1A1E", "#FF9A8E"),
     "redDown": ("#E07A72", "#C23A38", "#8A1418", "#C23A38", "#5A0A0E", "#E5484D"),
     "idle":    ("#F4F9FB", "#CFE1EA", "#A9C3D1", "#C7DCE6", "#5E7A8E", None),
-    "idleRed": ("#FAEDEC", "#E3B8B6", "#C58C8B", "#DDB0AE", "#7A4A4C", None),
     "ghost":   ("#FFFFFF", "#E6EEF2", "#D2DEE5", "#E0E9EE", "#9DB3C4", None),
 }
 
@@ -234,7 +232,7 @@ def button_svg(kind):
         ("active-center",               "red" if red else "aqua",        0.6, 0, "#FFFFFF"),
         ("hover-center",                "redHot" if red else "aquaHot",  1.0, 0, "#FFFFFF"),
         ("pressed-center",              "redDown" if red else "aquaDown", 0.8, 1, "#F0F0F0"),
-        ("inactive-center",             "idleRed" if red else "idle",    0,   0, "#FFFFFF"),
+        ("inactive-center",             "idle",    0,   0, "#FFFFFF"),
         ("hover-inactive-center",       "red" if red else "aqua",        0.6, 0, "#FFFFFF"),
         ("pressed-inactive-center",     "redDown" if red else "aquaDown", 0.6, 1, "#F0F0F0"),
         ("deactivated-center",          "ghost",                          0,   0, "#B8C8D3"),

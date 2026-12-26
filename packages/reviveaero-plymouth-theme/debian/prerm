@@ -1,6 +1,9 @@
 #!/bin/sh
 set -e
 if [ "$1" = remove ] || [ "$1" = deconfigure ]; then
+    if [ "$(plymouth-set-default-theme 2>/dev/null || true)" = reviveaero ]; then
+        plymouth-set-default-theme --reset || true
+    fi
     update-alternatives --remove default.plymouth \
         /usr/share/plymouth/themes/reviveaero/reviveaero.plymouth
 fi

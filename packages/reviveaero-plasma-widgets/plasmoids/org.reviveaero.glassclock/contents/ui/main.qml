@@ -9,7 +9,7 @@ PlasmoidItem {
     preferredRepresentation: fullRepresentation
     fullRepresentation: ClockFace {
         Layout.minimumWidth: 120; Layout.minimumHeight: 140
-        Layout.preferredWidth: 220; Layout.preferredHeight: 260
+        Layout.preferredWidth: 170; Layout.preferredHeight: 170
         showSeconds: Plasmoid.configuration.showSeconds
         showDigital: Plasmoid.configuration.showDigital
         use24h: Plasmoid.configuration.use24h

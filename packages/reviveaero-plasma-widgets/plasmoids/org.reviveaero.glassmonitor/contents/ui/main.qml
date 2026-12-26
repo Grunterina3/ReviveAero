@@ -16,9 +16,9 @@ PlasmoidItem {
     Sensors.Sensor { id: disk; sensorId: "disk/all/usedPercent"; updateRateLimit: 10000 }
 
     fullRepresentation: RowLayout {
-        Layout.minimumWidth: 260; Layout.minimumHeight: 110
-        Layout.preferredWidth: 380; Layout.preferredHeight: 150
-        spacing: 4
+        Layout.minimumWidth: 200; Layout.minimumHeight: 76
+        Layout.preferredWidth: 204; Layout.preferredHeight: 84
+        spacing: 2
         Gauge { Layout.fillWidth: true; Layout.fillHeight: true; label: i18n("CPU"); value: cpu.value || 0 }
         Gauge { Layout.fillWidth: true; Layout.fillHeight: true; label: i18n("Memory"); value: mem.value || 0
                 detail: memUsed.formattedValue || "" }
