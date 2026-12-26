@@ -12,8 +12,9 @@ Item {
 
     Canvas {
         id: canvas
-        anchors { top: parent.top; horizontalCenter: parent.horizontalCenter }
-        width: Math.min(g.width, g.height * 1.6); height: width * 0.62
+        anchors { top: parent.top; horizontalCenter: parent.horizontalCenter
+                  topMargin: Math.max(0, (g.height - height - 32) / 2) }
+        width: Math.min(g.width, g.height * 1.2); height: width * 0.62
         antialiasing: true
         onPaint: {
             var ctx = getContext("2d")

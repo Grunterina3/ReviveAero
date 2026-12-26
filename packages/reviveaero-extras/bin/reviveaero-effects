@@ -59,6 +59,11 @@ apply() {   # $1 = full | reduced
 
     # tell the running session
     dbus-send --session --type=method_call --dest=org.kde.KWin /KWin org.kde.KWin.reconfigure 2>/dev/null || true
+    # reconfigure alone does not start or stop an effect that is already decided
+    [ "$blur" = true ] && verb=loadEffect || verb=unloadEffect
+    for e in blur contrast; do
+        dbus-send --session --type=method_call --dest=org.kde.KWin /Effects "org.kde.kwin.Effects.$verb" "string:$e" 2>/dev/null || true
+    done
     dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:0 int32:0 2>/dev/null || true
     dbus-send --session --type=signal /KGlobalSettings org.kde.KGlobalSettings.notifyChange int32:2 int32:0 2>/dev/null || true
     echo "$1" > "$CFG/reviveaero/effects.applied"

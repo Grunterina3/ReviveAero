@@ -38,7 +38,7 @@ def panel_background(solid):
     """The taskbar: clear tinted glass, a bright upper half with a hard
     horizon, deep below it, light welling up from the bottom."""
     at = Atlas(); B, W, H = 4, 104, 56
-    body = [(0, "#EAF8FF", .66), (.45, "#4FA6DC", .60), (.47, "#04335E", .74), (.80, "#0A5590", .68), (1, "#2F9FE0", .70)]
+    body = [(0, "#EAF8FF", .72), (.45, "#4BA6E0", .70), (.47, "#043A6B", .82), (.80, "#0A5A99", .77), (1, "#2F9FE0", .78)]
     svg = glass_svg(W, H, 0, body, [(DARK, .62), (LIGHT, .72)], under=("#2B7FBC", .97) if solid else None)
     raster_frame(at, ids(), svg, B, W, H); masks(at, B, 0, W, H)
     shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=12, strength=.42)
@@ -49,7 +49,7 @@ def panel_background(solid):
 def dialog_background(solid, B=8, r=7, S=20):
     """Menus and popups: the same glass with light falling from the top left."""
     at = Atlas(); W = H = 16 * B
-    body = [(0, "#D3F0FF", .66), (.16, "#5FB4E6", .62), (.30, "#1F7FC0", .66), (.72, "#0B568F", .72), (1, "#1C7DBC", .72)]
+    body = [(0, "#D3F0FF", .72), (.16, "#5FB4E6", .72), (.30, "#1F7FC0", .75), (.72, "#0B568F", .80), (1, "#1C7DBC", .80)]
     svg = glass_svg(W, H, r, body, [(DARK, .78), (LIGHT, .62)], under=("#2A78B2", .97) if solid else None, inner=(LIGHT, .22))
     raster_frame(at, ids(), svg, B, W, H); masks(at, B, r, W, H)
     shadow_frame(at, {s: f"shadow-{s}" for s in SIDES if s != "center"}, S=S, strength=.55)
@@ -149,7 +149,7 @@ def main():
         "X-Plasma-API-Minimum-Version": "6.0",
     }, indent=2) + "\n")
     (OUT / "plasmarc").write_text(
-        "[ContrastEffect]\nenabled=true\ncontrast=0.35\nintensity=1.15\nsaturation=1.7\n\n"
+        "[ContrastEffect]\nenabled=true\ncontrast=1\nintensity=1\nsaturation=1\n\n"
         "[AdaptiveTransparency]\nenabled=false\n\n"
         "[Settings]\nFallbackTheme=default\n")
     subprocess.run([sys.executable, str(pathlib.Path(__file__).parent / "gen-colors.py"),

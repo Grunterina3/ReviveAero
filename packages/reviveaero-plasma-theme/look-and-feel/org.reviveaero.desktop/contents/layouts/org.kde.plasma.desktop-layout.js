@@ -41,7 +41,7 @@ for (var i = 0; i < allDesktops.length; i++) {
     var g = screenGeometry(d.screen);
     if (g.width < 1200 || g.height < 700) continue;
     var x = g.width - 244;
-    d.addWidget("org.reviveaero.glassclock", x + 20, 16, 180, 180);
+    d.addWidget("org.reviveaero.glassclock", x + 28, 16, 180, 180);
     d.addWidget("org.reviveaero.glasscalendar", x, 212, 224, 244);
     d.addWidget("org.reviveaero.glassmonitor", x, 472, 224, 104);
 }

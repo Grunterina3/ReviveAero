@@ -381,7 +381,7 @@ def actions():
     put(A, "edit-redo", flip(undo()))
     put(A, "edit-cut", scissors())
     put(A, "edit-copy", copies())
-    put(A, "edit-paste", clipboard())
+    put(A, "edit-paste klipper klipper-symbolic clipboard", clipboard())
     put(A, "edit-find search system-search", lens())
     put(A, "edit-find-replace", pencil(lens(), "translate(22 18) scale(0.68)"))
     put(A, "edit-clear edit-clear-history edit-clear-locationbar-rtl edit-clear-locationbar-ltr", ball(STEEL, cross.replace("#FFFFFF", "#3F5A6E")))
