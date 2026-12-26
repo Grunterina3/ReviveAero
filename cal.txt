@@ -1,0 +1,6 @@
+libEGL warning: egl: failed to create dri2 screen
+libEGL warning: egl: failed to create dri2 screen
+[1868434.841] {Default Queue}  -> xdg_toplevel#45.set_app_id("io.calamares.calamares")
+WARNING: Running setxkbmap against an Xwayland server
+[1869368.481] {Default Queue}  -> xdg_toplevel#46.set_app_id("io.calamares.calamares")
+[1871112.236] {Default Queue}  -> xdg_toplevel#63.set_app_id("io.calamares.calamares")
